@@ -1,11 +1,5 @@
 [
   {
-    "name": "BoneFish_RtD",
-    "minExp": 290,
-    "maxExp": 360,
-    "level": 68
-  },
-  {
     "name": "Neck_RtD",
     "minExp": 290,
     "maxExp": 360,
@@ -16,30 +10,6 @@
     "minExp": 250,
     "maxExp": 400,
     "level": 25
-  },
-  {
-    "name": "MurkPod_RtD",
-    "minExp": 310,
-    "maxExp": 380,
-    "level": 26
-  },
-  {
-    "name": "LuminousLooker_RtD",
-    "minExp": 310,
-    "maxExp": 380,
-    "level": 74
-  },
-  {
-    "name": "BoneSquid_RtD",
-    "minExp": 320,
-    "maxExp": 390,
-    "level": 77
-  },
-  {
-    "name": "Shark_RtD",
-    "minExp": 340,
-    "maxExp": 410,
-    "level": 63
   },
   {
     "name": "Mirmaid_RtD",

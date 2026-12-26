@@ -25,10 +25,16 @@ internal static class LegendsMuninPatch
     internal static void Install(Harmony harmony)
     {
         harmony.Patch(AccessTools.Method(typeof(Player), "OnSpawned"),
+            prefix: new HarmonyMethod(typeof(LegendsMuninPatch), nameof(RemoveIntroduction)),
             postfix: new HarmonyMethod(typeof(LegendsMuninPatch), nameof(Update)) { priority = Priority.Last });
         harmony.Patch(AccessTools.Method(typeof(Player), nameof(Player.ShowTutorial)),
             prefix: new HarmonyMethod(typeof(LegendsMuninPatch), nameof(Update)));
     }
+
+    // Dekas checks for its introduction by reference, so every spawn adds another copy.
+    // Drop the previous one here; its OnSpawned postfix adds it back once.
+    private static void RemoveIntroduction() =>
+        Tutorial.instance?.m_texts?.RemoveAll(tutorial => tutorial?.m_name == "Valheim_Legends");
 
     private static void Update()
     {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.28 — 2026-12-26
+
+- Fixed the duplicate Enchanter Zone Shock hook that aborted the caster damage patch, so the Metavoker damage formulas and Charm attacker were never applied.
+- Stopped the Legends introduction from being added to the tutorial list again on every spawn, which flooded the log.
+- Preloader: fixed DynamicLocations 1.2.0 (ValheimRAFT 6.0.4) failing with AmbiguousMatchException beside Valheim10Compatibility, which kept the player from spawning.
+
 ## 0.2.27 — 2026-09-30
 
 - Restored ItemRequiresSkillLevel checks for BowsBeforeHoes quiver ammo without requiring arrows to be in the main inventory.

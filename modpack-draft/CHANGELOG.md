@@ -1,3 +1,17 @@
+<h3>Changelog 1.4.18</h3>
+<ul>
+<li>Updated for Valheim 1.0.32. The server and every client should update together.</li>
+<li>Fixed characters failing to spawn with ValheimRAFT 6 and Valheim10Compatibility installed together.</li>
+<li>Fixed the Metavoker damage formulas for Force Wave, Warp and Light, which were never applied. Their damage now scales with attributes as intended.</li>
+<li>Fixed the Valheim Legends introduction being added to the tutorial list again on every spawn, which flooded the log.</li>
+<li>Converted all 140 lootboxes to the format required by LootBox 1.2, keeping the same rewards and chances. Previously every box was discarded. Repeated box names are now numbered because the mod requires unique names, and the Ashlands and Deep North boxes received their own names.</li>
+<li>Warrior armor recipes now require Eitr. The ingredient was misspelled and ignored before.</li>
+<li>Removed duplicate EpicMMO creature entries without changing any XP or level, and removed 49 WackysDatabase entries for pieces and items that no longer exist or were disabled.</li>
+<li>Replaced two outdated settings in the ValheimRAFT and Server devcommands configurations.</li>
+<li>Updated 58 dependencies: AAA Crafting 2.1.12, AdvancedPortals 1.3.0, AdventureBackpacks 2.4.12, AutoFeedRedux 2.0.16, AutomaticFuel 1.6.5, AzuCraftyBoxes 1.8.28, balrond shipyard 1.8.5, BeastsOfBurden 1.0.8, BepInExPack Valheim 5.4.2360, BetterUI 1.0.24, BowsBeforeHoes 2.0.2, Build Camera Custom Hammers Edition 1.3.4, CameraTweaks 1.4.1, ChestHelper 2.1.1, Computer Traps 0.0.57, ConditionalConfigSync 1.0.11, ConfigurationManager 1.1.28, CreatureLevelAndLootControl 5.0.7, DamageSplash 0.2.0, Drop That 3.1.7, ExtraSlots 1.2.25, FearNoSpear 1.1.4, FiresGhettoNetworking 1.6.131, Instantly Destroy Boats And Carts 1.0.5, Intermission 1.10.0, Jewelcrafting 2.0.11, Jotunn 2.30.3, Judes Equipment 3.0.1, LootBox 1.2.1, Marketplace And Server NPCs Revamped 10.0.13, MerchantSignposts 0.2.1, MinimalStatusEffects 1.0.8, MoonPhases 2.0.1, MountUpRestored 3.6.0, NoAFKEvents 1.0.3, OdinBanners 1.1.15, OdinCampsite 1.6.7, PlanBuild 0.20.0, PlantEasily 2.3.1, PlantEverything 1.21.4, PotionPlus 4.4.0, PrecisionBuild 1.5.0, RecipePinner 1.7.0, RecycleItemsIntoParts 1.8.13, RoutePlanner 1.0.3, SafetyStatus 1.3.3, Sailing 1.1.12, Seasons 1.11.0, Server devcommands 1.120.0, ServerConnect 1.0.14, SkillFloors 1.3.0, TradersExtended 2.0.6, Valheim10Compatibility 1.4.4, ValheimHotKeys 1.5.0, ValheimRAFT 6.0.4, WackyEpicMMOSystem 1.9.78, WackysDatabase 2.6.16, WiresNotificationOverhaul 1.1.12.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.28.</li>
+</ul>
+
 <h3>Changelog 1.4.17</h3>
 <ul>
 <li>Restored ItemRequiresSkillLevel compatibility with BowsBeforeHoes quiver ammo while retaining attribute requirements.</li>

@@ -42,6 +42,8 @@ public static class LegendsCompatibility
 
     public static Assembly LoadPlugin(string path)
     {
+        if (string.Equals(Path.GetFileName(path), "DynamicLocations.dll", StringComparison.OrdinalIgnoreCase))
+            return LoadDynamicLocations(path);
         if (!string.Equals(Path.GetFileName(path), "ValheimLegends.dll", StringComparison.OrdinalIgnoreCase))
             return Assembly.LoadFile(path);
 
@@ -65,6 +67,90 @@ public static class LegendsCompatibility
                 return Assembly.Load(buffer.ToArray());
             }
         }
+    }
+
+    private static Assembly LoadDynamicLocations(string path)
+    {
+        var log = BepInEx.Logging.Logger.CreateLogSource("Perspex DynamicLocations compatibility");
+        byte[] patched;
+        try
+        {
+            using (var resolver = new DefaultAssemblyResolver())
+            {
+                // Writing needs the enum types behind constants, which live beside the game and plugins.
+                resolver.AddSearchDirectory(Paths.ManagedPath);
+                resolver.AddSearchDirectory(Paths.BepInExAssemblyDirectory);
+                resolver.AddSearchDirectory(Path.GetDirectoryName(path));
+                using (var plugin = AssemblyDefinition.ReadAssembly(path, new ReaderParameters { AssemblyResolver = resolver }))
+                using (var game = AssemblyDefinition.ReadAssembly(Path.Combine(Paths.ManagedPath, "assembly_valheim.dll")))
+                using (var buffer = new MemoryStream())
+                {
+                    if (!RewriteDynamicLocations(plugin, game))
+                    {
+                        log.LogInfo("No ambiguous PokeLocalZone lookup found; loading the original DLL.");
+                        return Assembly.LoadFile(path);
+                    }
+                    plugin.Write(buffer);
+                    patched = buffer.ToArray();
+                }
+            }
+        }
+        catch (Exception error)
+        {
+            log.LogWarning("Could not patch DynamicLocations; loading the original DLL: " + error);
+            return Assembly.LoadFile(path);
+        }
+        log.LogInfo("Patched the PokeLocalZone lookup in memory.");
+        return Assembly.Load(patched);
+    }
+
+    // Valheim10Compatibility adds PokeLocalZone(Vector2i) beside the native overload, so the
+    // name-only reflection in PlayerSpawnController's static constructor becomes ambiguous and
+    // every spawn fails. Name the native parameter type in that lookup.
+    public static bool RewriteDynamicLocations(AssemblyDefinition plugin, AssemblyDefinition game)
+    {
+        var module = plugin.MainModule;
+        var constructor = module.GetType("DynamicLocations.Controllers.PlayerSpawnController")?
+            .Methods.SingleOrDefault(m => m.Name == ".cctor");
+        if (constructor == null) return false;
+        var lookups = constructor.Body.Instructions.Where(i => i.Operand is MethodReference call &&
+            call.DeclaringType.FullName == "System.Type" && call.Name == "GetMethod" && call.Parameters.Count == 2 &&
+            call.Parameters[1].ParameterType.FullName == "System.Reflection.BindingFlags" &&
+            i.Previous?.Previous?.Operand as string == "PokeLocalZone").ToArray();
+        if (lookups.Length != 1) return false;
+
+        var zone = module.ImportReference(game.MainModule.GetType("ZoneSystem").Methods
+            .Single(m => m.Name == "PokeLocalZone").Parameters[0].ParameterType);
+        var old = (MethodReference)lookups[0].Operand;
+        var type = old.DeclaringType;
+        var scope = type.Scope;
+        TypeReference Reference(string space, string name) => new TypeReference(space, name, module, scope);
+        var typed = new MethodReference("GetMethod", old.ReturnType, type) { HasThis = true };
+        typed.Parameters.Add(new ParameterDefinition(module.TypeSystem.String));
+        typed.Parameters.Add(new ParameterDefinition(old.Parameters[1].ParameterType));
+        typed.Parameters.Add(new ParameterDefinition(Reference("System.Reflection", "Binder")));
+        typed.Parameters.Add(new ParameterDefinition(new ArrayType(type)));
+        typed.Parameters.Add(new ParameterDefinition(new ArrayType(
+            new TypeReference("System.Reflection", "ParameterModifier", module, scope, true))));
+        var fromHandle = new MethodReference("GetTypeFromHandle", type, type);
+        fromHandle.Parameters.Add(new ParameterDefinition(
+            new TypeReference("System", "RuntimeTypeHandle", module, scope, true)));
+
+        var processor = constructor.Body.GetILProcessor();
+        foreach (var instruction in new[]
+        {
+            processor.Create(Mono.Cecil.Cil.OpCodes.Ldnull),
+            processor.Create(Mono.Cecil.Cil.OpCodes.Ldc_I4_1),
+            processor.Create(Mono.Cecil.Cil.OpCodes.Newarr, type),
+            processor.Create(Mono.Cecil.Cil.OpCodes.Dup),
+            processor.Create(Mono.Cecil.Cil.OpCodes.Ldc_I4_0),
+            processor.Create(Mono.Cecil.Cil.OpCodes.Ldtoken, zone),
+            processor.Create(Mono.Cecil.Cil.OpCodes.Call, fromHandle),
+            processor.Create(Mono.Cecil.Cil.OpCodes.Stelem_Ref),
+            processor.Create(Mono.Cecil.Cil.OpCodes.Ldnull)
+        }) processor.InsertBefore(lookups[0], instruction);
+        lookups[0].Operand = typed;
+        return true;
     }
 
     public static (int status, int message, int effect) Rewrite(AssemblyDefinition legends, AssemblyDefinition game)

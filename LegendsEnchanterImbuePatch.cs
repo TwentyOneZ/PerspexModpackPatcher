@@ -38,8 +38,6 @@ internal static class LegendsEnchanterImbuePatch
             postfix: new HarmonyMethod(typeof(LegendsEnchanterImbuePatch), nameof(AfterInput)));
         harmony.Patch(AccessTools.Method(typeof(Class_Enchanter), nameof(Class_Enchanter.HasZoneBuffTime)),
             prefix: new HarmonyMethod(typeof(LegendsEnchanterImbuePatch), nameof(FindZoneBuff)));
-        harmony.Patch(AccessTools.Method(typeof(Class_Enchanter), "Execute_Attack"),
-            transpiler: new HarmonyMethod(typeof(LegendsEnchanterImbuePatch), nameof(ShockDamageCall)));
         harmony.Patch(AccessTools.Method(typeof(Character), nameof(Character.Damage), new[] { typeof(HitData) }),
             prefix: new HarmonyMethod(typeof(LegendsEnchanterImbuePatch), nameof(OnDamage)));
         harmony.Patch(AccessTools.PropertyGetter(typeof(VL_Utility), "GetZoneChargeCostPerUpdate"),
@@ -81,40 +79,6 @@ internal static class LegendsEnchanterImbuePatch
             yield return instruction;
         }
         if (count != 3) throw new InvalidOperationException($"Unexpected Enchanter touch sites: {count}");
-    }
-
-    private static IEnumerable<CodeInstruction> ShockDamageCall(IEnumerable<CodeInstruction> source)
-    {
-        var count = 0;
-        foreach (var instruction in source)
-        {
-            if (instruction.operand is MethodInfo method && method.DeclaringType == typeof(Character) &&
-                method.Name == nameof(Character.Damage))
-            {
-                instruction.opcode = OpCodes.Call;
-                instruction.operand = AccessTools.Method(typeof(LegendsEnchanterImbuePatch), nameof(ShockDamage));
-                count++;
-            }
-            yield return instruction;
-        }
-        if (count != 1) throw new InvalidOperationException($"Unexpected Zone Shock damage sites: {count}");
-    }
-
-    private static void ShockDamage(Character target, HitData hit)
-    {
-        var player = Player.m_localPlayer;
-        var buff = player == null ? null : Class_Enchanter.HasZoneBuffTime(player);
-        if (buff != null)
-        {
-            var attributes = LevelSystem.Instance;
-            var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill);
-            var amount = LegendsEconomyPatch.Magic(skill, attributes.getParameter(Parameter.Special), 0.80f,
-                VL_GlobalConfigs.c_enchanterBiomeShock);
-            hit.m_damage.m_lightning = amount *
-                (1f + Mathf.Clamp01(buff.GetRemaningTime() / Mathf.Max(1f, buff.m_ttl)));
-            hit.SetAttacker(player);
-        }
-        target.Damage(hit);
     }
 
     private static void Register(ObjectDB __instance)
