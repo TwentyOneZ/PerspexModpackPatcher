@@ -1,6 +1,6 @@
 {
   "name": "PerspexModpack",
-  "version_number": "1.4.18",
+  "version_number": "1.4.19",
   "website_url": "https://github.com/twentyonez",
   "description": "This modpack focus on diversity of gameplay styles, choices, exploration and rewards. Balanced, slightly harder experience than vanilla. Jewecrafting, character classes, magic, mounts, hardcore exploration, ship building, potions and economy.",
   "dependencies": [
@@ -26,6 +26,7 @@
 		"Balrond-balrond_runerails-1.1.2",
 		"Gathering_Team-CraftyCartsRemake_1_0_Fix-1.0.1",
 		"sighsorry-FearNoSpear-1.1.4",
+		"sighsorry-TerrainMistile-1.1.3",
 		"Zenox-BetterUI-1.0.24",
 		"Zenox-ServerConnect-1.0.14",
 		"Muindor-TidyChests-1.5.0",
