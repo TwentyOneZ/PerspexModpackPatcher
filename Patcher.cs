@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.28")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.29")]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
 public sealed class Patcher : BaseUnityPlugin
@@ -44,7 +44,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.28 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.29 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -122,7 +122,10 @@ public sealed class Patcher : BaseUnityPlugin
             else Logger.LogError($"Valheim Legends {version?.ToString() ?? "unknown"} is installed; Perspex patches require Dekas 0.7.10.");
         }
         if (loaded.Contains("Professions"))
+        {
             Install("Professions", () => ProfessionsPatch.Install(harmony));
+            Install("Professions menu", () => ProfessionsMenuPatch.Install(harmony));
+        }
     }
 
     private bool Install(string name, Action action)

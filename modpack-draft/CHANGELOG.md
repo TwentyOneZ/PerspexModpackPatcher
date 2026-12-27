@@ -2,6 +2,8 @@
 <ul>
 <li>Added TerrainMistile 1.1.3. Ranged hits from a raised mound, or against a creature in a dug pit, can now draw an Earth Warden that flies to the edited ground and restores it. Destroy it before impact to keep the terrain. Digging alone does not call one.</li>
 <li>The server and every client must install this version together. TerrainMistile is required on both sides, and the connection is refused if either one is missing it.</li>
+<li>Fixed an error that repeated every frame in the main menu after leaving a world or failing to connect, caused by Professions and ChestHelper together.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.29.</li>
 </ul>
 
 <h3>Changelog 1.4.18</h3>

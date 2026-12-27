@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.29 — 2026-12-27
+
+- Fixed Professions reading its destroyed panel after leaving a world, which threw every frame in the main menu when ChestHelper was installed.
+
 ## 0.2.28 — 2026-12-26
 
 - Fixed the duplicate Enchanter Zone Shock hook that aborted the caster damage patch, so the Metavoker damage formulas and Charm attacker were never applied.
