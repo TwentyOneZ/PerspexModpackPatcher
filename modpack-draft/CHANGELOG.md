@@ -6,7 +6,8 @@
 <li>Fixed the large map and the inventory getting stuck open together. Opening the inventory over the map now closes the map.</li>
 <li>Fixed the map key not closing the large map for characters who selected Exploration but have not unlocked the minimap yet. Previously only Esc closed it.</li>
 <li>Cooked food now stays on cooking stations until you take it (AutomaticFuel: AutoPopCookedFood off). As in the base game, food left too long still burns.</li>
-<li>Updated the integrated PerspexModpackPatcher to 0.2.30.</li>
+<li>Fixed the frost cloud of enemies frozen by the Mage (Frost Nova, Blizzard) staying in the world after they thaw or die.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.31.</li>
 </ul>
 
 <h3>Changelog 1.4.21</h3>

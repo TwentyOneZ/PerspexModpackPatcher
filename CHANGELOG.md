@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.31 — 2026-12-28
+
+- Fixed the frost cloud of frozen enemies staying in the world after Frost Nova and Blizzard. Clouds left by older versions are removed when they load.
+
 ## 0.2.30 — 2026-12-28
 
 - Fixed the large map and the inventory locking each other open: opening the inventory over the map now closes the map.

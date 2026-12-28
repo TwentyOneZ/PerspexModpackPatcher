@@ -31,6 +31,19 @@ internal static class LegendsMageFrostPatch
             prefix: new HarmonyMethod(typeof(LegendsMageFrostPatch), nameof(OnDamage)));
         harmony.Patch(AccessTools.Method(typeof(Projectile), "OnHit"),
             prefix: new HarmonyMethod(typeof(LegendsMageFrostPatch), nameof(OnShardHit)));
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(ZNetScene), "CreateObject", new[] { typeof(ZDO) }),
+            postfix: new HarmonyMethod(typeof(LegendsMageFrostPatch), nameof(RemoveOrphanFrost)));
+    }
+
+    // The owner's effect is attached to a character and never rebuilt from its ZDO, so one that is
+    // rebuilt by its owner, or has no owner, was left behind by patcher 0.2.30 or older.
+    private static void RemoveOrphanFrost(ZDO zdo, GameObject __result)
+    {
+        if (__result == null || zdo.GetPrefab() != PerspexFrozen.EffectHash || zdo.HasOwner() && !zdo.IsOwner()) return;
+        var view = __result.GetComponent<ZNetView>();
+        if (view == null || !view.IsValid()) return;
+        view.ClaimOwnership();
+        view.Destroy();
     }
 
     private static void Register(ObjectDB __instance)
@@ -316,6 +329,9 @@ internal static class LegendsMageFrostPatch
 
 internal sealed class PerspexFrozen : StatusEffect
 {
+    private const string EffectName = "vfx_Freezing";
+    internal static readonly int EffectHash = EffectName.GetStableHashCode();
+
     public PerspexFrozen()
     {
         name = "SE_VL_Frozen";
@@ -335,13 +351,12 @@ internal sealed class PerspexFrozen : StatusEffect
 
     public override void Setup(Character character)
     {
+        // Start effects are removed with the status. Only the owner's copy of the status expires.
+        var prefab = ZNetScene.instance?.GetPrefab(EffectName);
+        m_startEffects = new EffectList();
+        if (prefab != null && prefab.GetComponent<ZNetView>() != null && character.IsOwner())
+            m_startEffects.m_effectPrefabs = new[] { new EffectList.EffectData { m_prefab = prefab, m_attach = true } };
         base.Setup(character);
         if (m_icon == null) m_icon = MageVisuals.Icon("FreezeGland");
-        var prefab = ZNetScene.instance?.GetPrefab("vfx_Freezing");
-        if (prefab != null && character != null)
-        {
-            var effect = Object.Instantiate(prefab, character.transform);
-            effect.transform.localPosition = Vector3.up;
-        }
     }
 }
