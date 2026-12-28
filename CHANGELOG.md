@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.34 — 2026-12-28
+
+- Fixed the Inventory Expansion, Quick Slots and Lightweight trophies. They were consumed without unlocking anything, because their keys did not match ExtraSlots and the trader.
+- Characters that already used those trophies receive the matching unlocks when they enter the world.
+
 ## 0.2.33 — 2026-12-28
 
 - Rogue: Fade now trains Illusion instead of Evocation, and the Throwing Knife trains Discipline instead of Alteration.

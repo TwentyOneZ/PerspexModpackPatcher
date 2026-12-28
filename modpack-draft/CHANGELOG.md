@@ -24,7 +24,10 @@
 <li>Placing plans with PlanBuild gives no Building experience. Finishing a plan by hand gives full experience, and a Plan Totem gives 20% to every player nearby.</li>
 <li>Creatures stuck in place that ignore damage now recover after a few hits.</li>
 <li>The Ranger's Shadow Wolf now keeps the name you gave it every time you summon it.</li>
-<li>Updated the integrated PerspexModpackPatcher to 0.2.33. The server and every player should update together.</li>
+<li>Fixed the slot trophies sold by the trader. Quick Slots, Inventory Expansion, Lightweight, Ammo, Food, Misc and Utility trophies now unlock their slots in ExtraSlots. Trophies you already used count when you enter the world.</li>
+<li>Enabled up to four extra utility slots, unlocked with the Utility Slot Trophy.</li>
+<li>The ServerConnect button no longer includes the server password. The game asks for it when you connect.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.34. The server and every player should update together.</li>
 </ul>
 
 <h3>Changelog 1.4.21</h3>

@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.33")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.34")]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
 public sealed class Patcher : BaseUnityPlugin
@@ -46,7 +46,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.33 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.34 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -266,6 +266,7 @@ internal static class ConsumablePatch
         return false;
     }
 
+    // These keys must match shudnal.ExtraSlots.cfg and the trader's common.buy.json.
     private static string TrophyKey(string name, Player player)
     {
         switch (name)
@@ -275,11 +276,11 @@ internal static class ConsumablePatch
             case "Food Slot Trophy": return Next(player, "FoodSlots", 1);
             case "Utility Slot Trophy": return Next(player, "UtilitySlot", 4);
             case "Inventory Expansion Trophy":
-            case "$item_extrarowtrophy": return Next(player, "PlayerKeyExtraRow", 5);
+            case "$item_extrarowtrophy": return Next(player, "ExtraRow", 5);
             case "Quick Slots Trophy":
-            case "$item_quickslotstrophy": return Next(player, "PlayerKeyQuickSlots", 6);
+            case "$item_quickslotstrophy": return Next(player, "QuickSlots", 6);
             case "Lightweight Trophy":
-            case "$item_lightenedslotstrophy": return Next(player, "PlayerKeyLightenedSlots", 1);
+            case "$item_lightenedslotstrophy": return Next(player, "LightenedSlots", 1);
             default: return null;
         }
     }
@@ -290,6 +291,25 @@ internal static class ConsumablePatch
             if (!player.HaveUniqueKey(prefix + level))
                 return prefix + level;
         return "";
+    }
+
+    // Up to 0.2.33 these trophies granted "PlayerKey..." keys that nothing reads.
+    internal static void RestoreConsumedTrophies(Player player)
+    {
+        foreach (var (prefix, max) in new[] { ("ExtraRow", 5), ("QuickSlots", 6), ("LightenedSlots", 1) })
+            for (var level = 1; level <= max; level++)
+                if (player.RemoveUniqueKey("PlayerKey" + prefix + level))
+                    player.AddUniqueKey(Next(player, prefix, max));
+    }
+}
+
+[HarmonyPatch(typeof(Player), nameof(Player.OnSpawned))]
+internal static class ConsumedTrophyKeysPatch
+{
+    private static void Postfix(Player __instance)
+    {
+        if (__instance == Player.m_localPlayer)
+            ConsumablePatch.RestoreConsumedTrophies(__instance);
     }
 }
 
