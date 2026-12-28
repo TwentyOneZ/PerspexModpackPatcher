@@ -102,8 +102,10 @@ internal static class ExplorationPatch
             if (player == null || Game.m_noMap) return;
             if (mode == Minimap.MapMode.Small && !Small(player))
             {
-                mode = Large(player) && MapPressed() ? Minimap.MapMode.Large : Minimap.MapMode.None;
-                if (mode == Minimap.MapMode.None && MapPressed()) Denied(player);
+                // Without the minimap, the map key toggles between hidden and large.
+                mode = __instance.m_mode != Minimap.MapMode.Large && Large(player) && MapPressed()
+                    ? Minimap.MapMode.Large : Minimap.MapMode.None;
+                if (mode == Minimap.MapMode.None && MapPressed() && !Large(player)) Denied(player);
             }
             else if (mode == Minimap.MapMode.Large && !Large(player))
             {

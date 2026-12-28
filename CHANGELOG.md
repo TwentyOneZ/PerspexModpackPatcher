@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.30 — 2026-12-28
+
+- Fixed the large map and the inventory locking each other open: opening the inventory over the map now closes the map.
+- Fixed the map key not closing the large map for characters with Exploration selected but without the minimap unlocked.
+
 ## 0.2.29 — 2026-12-27
 
 - Fixed Professions reading its destroyed panel after leaving a world, which threw every frame in the main menu when ChestHelper was installed.

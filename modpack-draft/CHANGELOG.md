@@ -1,3 +1,11 @@
+<h3>Changelog 1.4.22</h3>
+<ul>
+<li>Fixed the large map and the inventory getting stuck open together. Opening the inventory over the map now closes the map.</li>
+<li>Fixed the map key not closing the large map for characters who selected Exploration but have not unlocked the minimap yet. Previously only Esc closed it.</li>
+<li>Cooked food now stays on cooking stations until you take it (AutomaticFuel: AutoPopCookedFood off). As in the base game, food left too long still burns.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.30.</li>
+</ul>
+
 <h3>Changelog 1.4.21</h3>
 <ul>
 <li>Reduced creature damage in Creature Level and Loot Control so blocking and parrying stay viable on Hard in late biomes such as the Ashlands: base damage from 125% to 100%, and damage gained per star from 62.5% to 50%. Creature health is unchanged.</li>
