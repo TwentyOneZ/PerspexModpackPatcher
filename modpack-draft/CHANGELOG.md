@@ -1,4 +1,4 @@
-<h3>Changelog 1.4.23</h3>
+<h3>Changelog 1.4.22</h3>
 <ul>
 <li>Party coin sharing: coins dropped by creatures are divided automatically between the members of your Groups party within 50 meters. The remainder stays with whoever picked them up.</li>
 <li>Punching always deals at least 1 damage before armor, even with no Unarmed skill. The damage at maximum skill is the same as before.</li>
@@ -11,11 +11,6 @@
 <li><b>Metavoker:</b> Force Wave no longer fails when certain projectiles are nearby.</li>
 <li><b>Shaman:</b> Spirit Guide returned its stamina twice for each death. It now returns it once.</li>
 <li>In multiplayer, freezes, slows, roots and Weaken now work on every creature, no matter whose game controls it.</li>
-<li>Updated the integrated PerspexModpackPatcher to 0.2.33. All players should update together.</li>
-</ul>
-
-<h3>Changelog 1.4.22</h3>
-<ul>
 <li>Added Marketplace_Bridge_EpicMMO 1.0.0. It restores the level requirements and EpicMMO experience rewards of the Marketplace quests, which showed "Unknown condition: EpicMMOLevelMore" and "Wrong reward 'EpicMMO_EXP'".</li>
 <li>Added Marketplace_Bridge_Groups 1.0.0, so members of a Groups party share kill progress in Marketplace quests again.</li>
 <li>Disabled BetterUI's own party system. Use Groups to play in a party.</li>
@@ -29,7 +24,7 @@
 <li>Placing plans with PlanBuild gives no Building experience. Finishing a plan by hand gives full experience, and a Plan Totem gives 20% to every player nearby.</li>
 <li>Creatures stuck in place that ignore damage now recover after a few hits.</li>
 <li>The Ranger's Shadow Wolf now keeps the name you gave it every time you summon it.</li>
-<li>Updated the integrated PerspexModpackPatcher to 0.2.32.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.33. The server and every player should update together.</li>
 </ul>
 
 <h3>Changelog 1.4.21</h3>
