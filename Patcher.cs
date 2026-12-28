@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.32")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.33")]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
 public sealed class Patcher : BaseUnityPlugin
@@ -38,13 +38,15 @@ public sealed class Patcher : BaseUnityPlugin
         RepairPatch.CoinMultiplier = Config.Bind("Repair", "CoinMultiplier", 0.5f, "Fraction of the recipe's coin cost used for a full repair, scaled by wear.");
         TrophyXpPatch.Configure(Config);
         ExplorationPatch.Configure(Config);
+        LegendsMageFrostPatch.Configure(Config);
+        GroupCoinSharePatch.Configure(Config);
         HotbarDiagnostics.Configure(Config, Logger);
         harmony = new Harmony("twentyonez.perspex.patcher");
         foreach (var type in AccessTools.GetTypesFromAssembly(typeof(Patcher).Assembly))
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.32 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.33 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -86,6 +88,8 @@ public sealed class Patcher : BaseUnityPlugin
                 Install("Legends Mage Frost", () => LegendsMageFrostPatch.Install(harmony));
                 Install("Legends Mage Arcane", () => LegendsMageArcanePatch.Install(harmony));
                 Install("Legends Enchanter imbuements", () => LegendsEnchanterImbuePatch.Install(harmony));
+                Install("Legends remote statuses", () => LegendsRemoteStatusPatch.Install(harmony));
+                Install("Legends class fixes", () => LegendsClassFixesPatch.Install(harmony));
                 Install("Legends Charm", () => LegendsCharmPatch.Install(harmony));
                 Install("Legends effect prefabs", () => LegendsEffectPrefabsPatch.Install(harmony));
                 Install("Legends Windfury", () => LegendsWindfuryPatch.Install(harmony));
@@ -127,6 +131,8 @@ public sealed class Patcher : BaseUnityPlugin
         Install("Map and inventory", () => MapInventoryPatch.Install(harmony));
         if (loaded.Contains("Building") && loaded.Contains("PlanBuild") && !loaded.Contains("PlanBuild_Building"))
             Install("Building and PlanBuild", () => PlanBuildBuildingPatch.Install(harmony));
+        if (loaded.Contains("Groups"))
+            Install("Party coin sharing", () => GroupCoinSharePatch.Install(harmony));
         if (loaded.Contains("Professions"))
         {
             Install("Professions", () => ProfessionsPatch.Install(harmony));

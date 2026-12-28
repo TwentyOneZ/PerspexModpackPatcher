@@ -115,7 +115,8 @@ internal static class LegendsMageFirePatch
             if (fx != null) UnityEngine.Object.Instantiate(fx, player.transform.position, Quaternion.identity);
             MageVisuals.Animate(player, "gpower", 0.5f);
         }
-        else if (charging && VL_Utility.Ability3_Input_Up) Finish(player);
+        // The release itself is missed when a menu was open.
+        else if (charging) Finish(player);
     }
 
     private static void Finish(Player player)

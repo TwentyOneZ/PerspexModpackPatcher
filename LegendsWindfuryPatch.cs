@@ -81,7 +81,7 @@ internal static class LegendsWindfuryPatch
         if (player == null || ValheimLegends.ValheimLegends.vl_player?.vl_class !=
             ValheimLegends.ValheimLegends.PlayerClass.Shaman ||
             Vector3.Distance(player.transform.position, __instance.transform.position) > 10f) return;
-        player.AddStamina(25f * VL_GlobalConfigs.c_shamanBonusSpiritGuide);
+        // Legends itself already returns the stamina.
         Clear(player);
         for (var slot = 1; slot <= 3; slot++)
             if (player.GetSEMan().GetStatusEffect(("SE_VL_Ability" + slot + "_CD").GetStableHashCode()) is { } cd)

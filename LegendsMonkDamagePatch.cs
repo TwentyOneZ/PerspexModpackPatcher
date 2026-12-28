@@ -12,7 +12,6 @@ namespace PerspexModpackPatcher;
 internal static class LegendsMonkDamagePatch
 {
     private static readonly int MonkHash = "SE_VL_Monk".GetStableHashCode();
-    private static readonly FieldInfo MaxHitCount = AccessTools.Field(typeof(SE_Monk), "maxHitCount");
 
     internal static void Install(Harmony harmony)
     {
@@ -21,7 +20,7 @@ internal static class LegendsMonkDamagePatch
             BindingFlags.Public | BindingFlags.NonPublic), "Prefix");
         var blockPatch = AccessTools.Method(legends.GetNestedType("BaseBlockPower_Bulwark_Patch",
             BindingFlags.Public | BindingFlags.NonPublic), "Postfix");
-        if (damagePatch == null || blockPatch == null || MaxHitCount == null)
+        if (damagePatch == null || blockPatch == null)
             throw new MissingMethodException("Dekas 0.7.10 Monk damage or block patch missing");
         harmony.Patch(damagePatch,
             transpiler: new HarmonyMethod(typeof(LegendsMonkDamagePatch), nameof(NeutralizeBonus)),
@@ -96,9 +95,7 @@ internal static class LegendsMonkDamagePatch
     {
         if (!Eligible(__1, out var player)) return;
         if (player.GetSEMan().GetStatusEffect(MonkHash) is not SE_Monk monk) return;
-        var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill);
-        var cap = 5 + Mathf.RoundToInt(0.4f * Mathf.Sqrt(skill));
-        MaxHitCount.SetValue(monk, cap);
+        var cap = LegendsMonkSurgePatch.ChargeCap(player, monk);
         monk.hitCount = Mathf.Clamp(monk.hitCount, 0, cap);
         player.RaiseSkill(ValheimLegends.ValheimLegends.DisciplineSkill,
             0.001f * VL_GlobalConfigs.g_SkillGainModifer *

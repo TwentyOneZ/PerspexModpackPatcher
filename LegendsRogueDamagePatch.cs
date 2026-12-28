@@ -22,8 +22,14 @@ internal static class LegendsRogueDamagePatch
     private static IEnumerable<CodeInstruction> ThrowCalls(IEnumerable<CodeInstruction> instructions)
     {
         var count = 0;
+        var alteration = 0;
         foreach (var instruction in instructions)
         {
+            // The third one is the Throwing Knife, a Discipline ability.
+            if (instruction.operand is FieldInfo { Name: nameof(ValheimLegends.ValheimLegends.AlterationSkill) } skill &&
+                skill.DeclaringType == typeof(ValheimLegends.ValheimLegends) && ++alteration == 3)
+                instruction.operand = AccessTools.Field(typeof(ValheimLegends.ValheimLegends),
+                    nameof(ValheimLegends.ValheimLegends.DisciplineSkill));
             if (instruction.operand is MethodInfo method && method.DeclaringType == typeof(Projectile) &&
                 method.Name == nameof(Projectile.Setup))
             {
@@ -33,6 +39,7 @@ internal static class LegendsRogueDamagePatch
             }
             yield return instruction;
         }
+        if (alteration != 3) throw new InvalidOperationException($"Unexpected Rogue projectile skills: {alteration}");
         if (count != 2) throw new InvalidOperationException($"Unexpected Rogue projectile sites: {count}");
     }
 
@@ -40,8 +47,17 @@ internal static class LegendsRogueDamagePatch
     {
         var count = 0;
         var ability = 0;
+        var fade = 0;
         foreach (var instruction in instructions)
         {
+            // Fade is an illusion; Legends trained Evocation with it.
+            if (instruction.operand is FieldInfo { Name: nameof(ValheimLegends.ValheimLegends.EvocationSkill) } skill &&
+                skill.DeclaringType == typeof(ValheimLegends.ValheimLegends))
+            {
+                instruction.operand = AccessTools.Field(typeof(ValheimLegends.ValheimLegends),
+                    nameof(ValheimLegends.ValheimLegends.IllusionSkill));
+                fade++;
+            }
             if (instruction.operand is MethodInfo getter && getter == AccessTools.PropertyGetter(typeof(VL_Utility), "Ability1_Input_Down"))
             {
                 instruction.opcode = OpCodes.Call;
@@ -58,6 +74,7 @@ internal static class LegendsRogueDamagePatch
             yield return instruction;
         }
         if (count != 1) throw new InvalidOperationException($"Unexpected Rogue backstab sites: {count}");
+        if (fade != 1) throw new InvalidOperationException($"Unexpected Rogue Fade skill sites: {fade}");
         if (ability != 1) throw new InvalidOperationException($"Unexpected Rogue Ability 1 sites: {ability}");
     }
 
@@ -84,15 +101,7 @@ internal static class LegendsRogueDamagePatch
             UnityEngine.Object.Instantiate(ZNetScene.instance.GetPrefab("fx_VL_Shadowburst"),
                 player.transform.position + player.transform.up * 0.5f,
                 Quaternion.LookRotation(player.GetLookDir()));
-            var nearby = new List<Character>();
-            Character.GetCharactersInRange(player.GetCenterPoint(), 500f, nearby);
-            foreach (var target in nearby)
-            {
-                if (target.GetBaseAI() is not MonsterAI monster || !monster.IsEnemy(player) ||
-                    monster.GetTargetCreature() != player) continue;
-                Traverse.Create(monster).Field("m_alerted").SetValue(false);
-                Traverse.Create(monster).Field("m_targetCreature").SetValue(null);
-            }
+            LegendsRemoteStatusPatch.LoseTarget(player);
             player.Message(MessageHud.MessageType.Center, "Smoke Bomb!");
             player.RaiseSkill(ValheimLegends.ValheimLegends.IllusionSkill, VL_Utility.GetFadeSkillGain);
         }

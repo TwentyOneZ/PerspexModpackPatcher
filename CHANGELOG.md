@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.33 — 2026-12-28
+
+- Rogue: Fade now trains Illusion instead of Evocation, and the Throwing Knife trains Discipline instead of Alteration.
+- Mage: affinity charges now recharge up to the maximum shown (it could stop at 11/12). Blizzard draws far fewer particles, lights and impact effects without changing damage or hits; see `BlizzardEffectInterval`. Blizzard and Meteor end when the key was released while a menu was open. An Eitr Shield that broke for lack of charges now goes on its 20 second cooldown.
+- Valkyrie: Bulwark's reduction now scales with Abjuration, from 25% up to 75%. It was always 25%.
+- Monk: unarmed hits no longer remove the Chi charges above an older, lower limit.
+- Enchanter: Zone Charge no longer locks until relog after a dodge or a missed key release. The Ice Weapon burst slows for 4 to 10 seconds instead of several minutes. Hitting a charmed creature no longer leaves it tamed forever.
+- Druid: Shadow works in the Fenring form. It only spent stamina and cooldown before.
+- Metavoker: Force Wave no longer aborts when certain projectiles are nearby.
+- Shaman: Spirit Guide returns 25 stamina per nearby death instead of paying it twice.
+- Freezes, slows, roots and Weaken now work on creatures controlled by another player's game, and their markers expire. Smoke Bomb and Shadow Stalk also calm those creatures.
+- Weakened or charmed creatures now take damage that has no attacker, such as falls and fire.
+- Fist damage starts at 1 with no Unarmed skill instead of 0. The damage at maximum skill is unchanged.
+- Added party coin sharing: coins dropped by creatures are divided between Groups party members within 50 m when picked up (`ShareCreatureCoins`, `ShareRange`).
+
 ## 0.2.32 — 2026-12-28
 
 - Registered the Valheim Legends hit effects that the mod left out, such as those of the Ice Dagger. Other players nearby logged "Missing prefab hash" continuously and lost performance.

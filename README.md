@@ -32,6 +32,7 @@ To build, install .NET SDK and set `ValheimPath` to your Valheim directory. The 
 - Enchanter biome effects for Meadows, Black Forest, Swamp, Mountain, Plains, Ocean, Mist and Ash.
 - Enchanter charm taming, expiry immunity and Charm Control; Shaman Windfury bonus strikes and cooldown reset; Druid root projectile immobilization.
 - Local Berserker low-health damage curve, Priest club spirit damage, Ranger ranged criticals and Duelist one-handed melee criticals; the published Enchanter random elemental touch is disabled in favor of the reconstructed imbues.
+- Party coin sharing: coins dropped by creatures are divided between nearby Groups party members when picked up.
 - Duelist Challenge coin stakes and completion rewards, coin-cost Quick Shot, and Rogue Snatch rewards on eligible melee hits.
 - CraftyCarts crafting station network view lookup through its parent cart when necessary.
 

@@ -1,3 +1,19 @@
+<h3>Changelog 1.4.23</h3>
+<ul>
+<li>Party coin sharing: coins dropped by creatures are divided automatically between the members of your Groups party within 50 meters. The remainder stays with whoever picked them up.</li>
+<li>Punching always deals at least 1 damage before armor, even with no Unarmed skill. The damage at maximum skill is the same as before.</li>
+<li><b>Mage:</b> affinity charges now recharge up to the maximum shown (they could stop at 11/12). Blizzard draws far fewer particles and lights, with the same damage. Blizzard and Meteor no longer get stuck if you open a menu while casting. A broken Eitr Shield now has its cooldown.</li>
+<li><b>Rogue:</b> Fade now trains Illusion, and the Throwing Knife trains Discipline.</li>
+<li><b>Valkyrie:</b> Bulwark now gets stronger with Abjuration, from 25% up to 75% damage reduction.</li>
+<li><b>Monk:</b> unarmed hits no longer remove Chi charges you had already earned.</li>
+<li><b>Enchanter:</b> Zone Charge no longer gets locked until you relog. The Ice Weapon burst now slows for 4 to 10 seconds instead of minutes. Hitting a charmed creature no longer leaves it tamed forever.</li>
+<li><b>Druid:</b> Shadow now works in the Fenring form.</li>
+<li><b>Metavoker:</b> Force Wave no longer fails when certain projectiles are nearby.</li>
+<li><b>Shaman:</b> Spirit Guide returned its stamina twice for each death. It now returns it once.</li>
+<li>In multiplayer, freezes, slows, roots and Weaken now work on every creature, no matter whose game controls it.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.33. All players should update together.</li>
+</ul>
+
 <h3>Changelog 1.4.22</h3>
 <ul>
 <li>Added Marketplace_Bridge_EpicMMO 1.0.0. It restores the level requirements and EpicMMO experience rewards of the Marketplace quests, which showed "Unknown condition: EpicMMOLevelMore" and "Wrong reward 'EpicMMO_EXP'".</li>

@@ -1,3 +1,4 @@
+using BepInEx.Configuration;
 using EpicMMOSystem;
 using HarmonyLib;
 using UnityEngine;
@@ -11,8 +12,17 @@ internal static class LegendsMageFrostPatch
     private static float chargeTimer;
     private static float shardTimer;
     private static int ticks;
+    private static int shards;
+    private static float lastRefreezeFx;
+    private static readonly int ShardKey = "Perspex_BlizzardShard".GetStableHashCode();
+    private static ConfigEntry<int> effectInterval;
     private static readonly int Mask = LayerMask.GetMask("Default", "static_solid", "Default_small",
         "piece_nonsolid", "terrain", "vehicle", "piece", "viewblock", "character", "character_net", "character_ghost");
+
+    internal static void Configure(ConfigFile config) =>
+        effectInterval = config.Bind("Mage", "BlizzardEffectInterval", 4, new ConfigDescription(
+            "One in this many Blizzard shards shows particles, light and impact effects. 1 shows all of them. Damage is not affected.",
+            new AcceptableValueRange<int>(1, 20)));
 
     internal static void Cancel()
     {
@@ -31,6 +41,8 @@ internal static class LegendsMageFrostPatch
             prefix: new HarmonyMethod(typeof(LegendsMageFrostPatch), nameof(OnDamage)));
         harmony.Patch(AccessTools.Method(typeof(Projectile), "OnHit"),
             prefix: new HarmonyMethod(typeof(LegendsMageFrostPatch), nameof(OnShardHit)));
+        harmony.Patch(AccessTools.Method(typeof(Projectile), "Awake"),
+            postfix: new HarmonyMethod(typeof(LegendsMageFrostPatch), nameof(ReduceRemote)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(ZNetScene), "CreateObject", new[] { typeof(ZDO) }),
             postfix: new HarmonyMethod(typeof(LegendsMageFrostPatch), nameof(RemoveOrphanFrost)));
     }
@@ -124,8 +136,36 @@ internal static class LegendsMageFrostPatch
         hit.m_skill = ValheimLegends.ValheimLegends.EvocationSkill;
         hit.SetAttacker(player);
         LegendsMageArcanePatch.AddElemental(player, hit);
+        if (falling) ReduceEffects(instance, projectile);
         projectile.Setup(player, direction * (falling ? 6f : 55f), -1f, hit, null, null);
         Traverse.Create(projectile).Field("m_skill").SetValue(ValheimLegends.ValheimLegends.EvocationSkill);
+    }
+
+    // Blizzard drops 20 shards per second. Each one carried about 100 particles and a light, and
+    // spawned two impact bursts. Only one in every few keeps them; damage and hits are the same.
+    private static void ReduceEffects(GameObject instance, Projectile projectile)
+    {
+        var full = shards++ % Mathf.Max(1, effectInterval.Value) == 0;
+        var view = instance.GetComponent<ZNetView>();
+        if (view != null && view.IsValid()) view.GetZDO().Set(ShardKey, full ? 1 : 2);
+        if (effectInterval.Value <= 1) return;
+        HideParticles(instance, full);
+        if (!full) projectile.m_hitEffects = new EffectList();
+    }
+
+    private static void HideParticles(GameObject instance, bool full)
+    {
+        foreach (var child in full ? new[] { "sparcs_world" } : new[] { "sparcs_world", "flames", "Point light" })
+            instance.transform.Find(child)?.gameObject.SetActive(false);
+    }
+
+    // The other players' copies of the shards.
+    private static void ReduceRemote(Projectile __instance)
+    {
+        var view = __instance.GetComponent<ZNetView>();
+        if (view == null || !view.IsValid() || effectInterval.Value <= 1) return;
+        var mark = view.GetZDO().GetInt(ShardKey);
+        if (mark != 0) HideParticles(__instance.gameObject, mark == 1);
     }
 
     private static void Nova(Player player)
@@ -187,7 +227,8 @@ internal static class LegendsMageFrostPatch
                 MageVisuals.Animate(player, "gpower", 0.8f);
             }
         }
-        else if (blizzard && VL_Utility.Ability3_Input_Up) End();
+        // The release itself is missed when a menu was open.
+        else if (blizzard) End();
     }
 
     private static void End()
@@ -217,10 +258,7 @@ internal static class LegendsMageFrostPatch
         if (frozen != null)
         {
             var ttl = Mathf.Min(frozen.m_ttl * 1.2f, 6f + 9f * level / 150f);
-            effects.RemoveStatusEffect(frozenId, false);
-            var refresh = ScriptableObject.CreateInstance<PerspexFrozen>();
-            refresh.m_ttl = ttl;
-            effects.AddStatusEffect(refresh);
+            LegendsRemoteStatusPatch.Refreeze(__instance, frozen, ttl);
             MageVisuals.Spawn("fx_DvergerMage_Ice_hit", hit.m_point);
         }
         else if (slow != null)
@@ -249,7 +287,6 @@ internal static class LegendsMageFrostPatch
         if (__instance == null || ___m_owner is not Player player || player != Player.m_localPlayer) return;
         if (__instance.name == "BlizzardShard")
         {
-            MageVisuals.Spawn("vfx_ice_hit", hitPoint);
             var targets = new System.Collections.Generic.List<Character>();
             Character.GetCharactersInRange(hitPoint, 6f, targets);
             foreach (var target in targets)
@@ -303,10 +340,9 @@ internal static class LegendsMageFrostPatch
         if (frozen != null)
         {
             var ttl = Mathf.Min(frozen.m_ttl * 1.2f, 6f + 9f * level / 150f);
-            effects.RemoveStatusEffect(frozen, false);
-            var effect = ScriptableObject.CreateInstance<PerspexFrozen>();
-            effect.m_ttl = ttl;
-            effects.AddStatusEffect(effect);
+            LegendsRemoteStatusPatch.Refreeze(target, frozen, ttl);
+            if (Time.time - lastRefreezeFx < 0.2f) return;
+            lastRefreezeFx = Time.time;
             MageVisuals.Spawn("fx_DvergerMage_Ice_hit", target.GetCenterPoint());
         }
         else if (slow != null)

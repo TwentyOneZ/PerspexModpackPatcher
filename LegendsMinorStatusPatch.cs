@@ -14,6 +14,7 @@ internal static class LegendsMinorStatusPatch
         harmony.Patch(AccessTools.Constructor(typeof(SE_Weaken)),
             postfix: new HarmonyMethod(typeof(LegendsMinorStatusPatch), nameof(WeakenDefaults)));
         harmony.Patch(AccessTools.Method(typeof(SE_Weaken), nameof(SE_Weaken.OnDamaged)),
+            prefix: new HarmonyMethod(typeof(LegendsMinorStatusPatch), nameof(HasAttacker)),
             transpiler: new HarmonyMethod(typeof(LegendsMinorStatusPatch), nameof(WeakenCalls)));
         harmony.Patch(AccessTools.Method(typeof(Character), nameof(Character.Damage), new[] { typeof(HitData) }),
             prefix: new HarmonyMethod(typeof(LegendsMinorStatusPatch), nameof(WeakenVictim)) { priority = Priority.First });
@@ -41,6 +42,9 @@ internal static class LegendsMinorStatusPatch
         }
         if (count != 1) throw new InvalidOperationException($"Unexpected Dekas Weaken refund calls: {count}");
     }
+
+    // Falls and fire have no attacker, which threw an error and cancelled the damage.
+    private static bool HasAttacker(Character __1) => __1 != null;
 
     private static void NoStaminaRefund(Character target, float amount) { }
 

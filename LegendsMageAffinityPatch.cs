@@ -322,7 +322,7 @@ internal static class LegendsMageAffinityPatch
         {
             var candidates = new List<PerspexMageAffinity>();
             foreach (var other in new[] { Focus.Fire, Focus.Frost })
-                if (Get(player, other) is { } status && status.Charges < status.RegenMax && status.Timer >= 1f)
+                if (Get(player, other) is { } status && status.Charges < status.MaxCharges && status.Timer >= 1f)
                     candidates.Add(status);
             if (candidates.Count > 0)
             {
@@ -332,7 +332,7 @@ internal static class LegendsMageAffinityPatch
             }
             else if (Get(player, Focus.Arcane) is { } arcane)
             {
-                if (arcane.Charges < arcane.RegenMax && arcane.Timer >= 1f) arcane.Timer = 30f;
+                if (arcane.Charges < arcane.MaxCharges && arcane.Timer >= 1f) arcane.Timer = 30f;
                 else if (arcane.Charges >= 1)
                 {
                     arcane.Consume(1);
@@ -351,9 +351,8 @@ internal sealed class PerspexMageAffinity : StatusEffect
     internal int Charges = 5;
     internal float Timer;
     internal bool Focused;
+    // One maximum for display, regeneration and every other recharge.
     internal int MaxCharges => Math.Min(30, 10 + Mathf.FloorToInt(
-        LegendsMageAffinityPatch.Evocation((Player)m_character) / 7.5f));
-    internal int RegenMax => Math.Min(30, 10 + Mathf.FloorToInt(
         ((Player)m_character).GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.EvocationSkill) * 0.2f));
 
     public override void UpdateStatusEffect(float dt)
@@ -361,14 +360,14 @@ internal sealed class PerspexMageAffinity : StatusEffect
         if (m_icon == null) m_icon = MageVisuals.Icon(Kind == LegendsMageAffinityPatch.Focus.Fire ?
             "StaffFireball" : Kind == LegendsMageAffinityPatch.Focus.Frost ? "StaffIceShards" : "StaffShield");
         if (m_character is not Player player || player != Player.m_localPlayer) return;
-        if (Charges < RegenMax)
+        if (Charges < MaxCharges)
         {
             Timer += dt;
             var interval = player.GetSEMan().HaveStatusEffect(SEMan.s_statusEffectResting) ? 1f :
                 Focused ? 10f : 30f;
             if (Timer >= interval) { Add(1); Timer = 0f; }
         }
-        m_name = Kind + " Affinity: " + Charges + "/" + RegenMax + (Focused ? " *" : "");
+        m_name = Kind + " Affinity: " + Charges + "/" + MaxCharges + (Focused ? " *" : "");
         base.UpdateStatusEffect(dt);
     }
 

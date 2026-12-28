@@ -57,7 +57,7 @@ internal static class LegendsClassStatusPatch
         var bonus = attributes == null ? 0f : Mathf.Clamp(
             attributes.getAddHp() / 400f + attributes.getAddStamina() / 200f, 0f, 0.5f);
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AbjurationSkill);
-        hit.m_damage.Modify(Mathf.Clamp(0.75f - skill * (1f + bonus) / 200f, 0.75f, 0.25f) *
+        hit.m_damage.Modify(Mathf.Clamp(0.75f - skill * (1f + bonus) / 200f, 0.25f, 0.75f) *
                             VL_GlobalConfigs.c_valkyrieBulwark);
         return false;
     }
@@ -72,9 +72,16 @@ internal static class LegendsClassStatusPatch
         if (character != null && character.IsSneaking()) speed *= 1f + MartialModifier();
     }
 
-    private static void ShadowCanAdd(ref bool __result) =>
-        __result &= ValheimLegends.ValheimLegends.vl_player?.vl_class ==
-                    ValheimLegends.ValheimLegends.PlayerClass.Ranger;
+    private static void ShadowCanAdd(ref bool __result) => __result &= CanShadow();
+
+    // The Druid's Fenring form uses the Ranger's Shadow Stalk.
+    private static bool CanShadow() => ValheimLegends.ValheimLegends.vl_player?.vl_class switch
+    {
+        ValheimLegends.ValheimLegends.PlayerClass.Ranger => true,
+        ValheimLegends.ValheimLegends.PlayerClass.Druid => Player.m_localPlayer?.GetSEMan()?
+            .HaveStatusEffect(LegendsFenringPatch.FormName.GetStableHashCode()) == true,
+        _ => false
+    };
 
     private static void ExecuteDefaults(SE_Execute __instance)
     {
@@ -92,7 +99,7 @@ internal static class LegendsClassStatusPatch
     {
         var playerClass = ValheimLegends.ValheimLegends.vl_player?.vl_class;
         if (__instance is SE_Bulwark && playerClass == ValheimLegends.ValheimLegends.PlayerClass.Valkyrie ||
-            __instance is SE_ShadowStalk && playerClass == ValheimLegends.ValheimLegends.PlayerClass.Ranger ||
+            __instance is SE_ShadowStalk && CanShadow() ||
             __instance is SE_Execute && playerClass == ValheimLegends.ValheimLegends.PlayerClass.Berserker) return true;
         if (__instance is not (SE_Bulwark or SE_ShadowStalk or SE_Execute))
             return true;

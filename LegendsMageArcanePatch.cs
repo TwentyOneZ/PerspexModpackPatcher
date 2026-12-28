@@ -164,7 +164,7 @@ internal static class LegendsMageArcanePatch
             MageVisuals.Spawn("fx_VL_ParticleLightburst", player.GetCenterPoint(),
                 Quaternion.LookRotation(Vector3.up));
             player.GetSEMan().RemoveStatusEffect(Names[(int)Buff.Shield].GetStableHashCode(), false);
-            LegendsMageAffinityPatch.Cooldown("ManaShield", 20f *
+            LegendsMageAffinityPatch.Cooldown(Names[(int)Buff.Shield], 20f *
                 LegendsEconomyPatch.Reduction(LevelSystem.Instance.getParameter(Parameter.Intellect)));
             return;
         }

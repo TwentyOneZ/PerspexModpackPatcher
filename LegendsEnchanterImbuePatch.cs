@@ -341,7 +341,7 @@ internal static class LegendsEnchanterImbuePatch
                 if (kind == Kind.IceWeapon)
                 {
                     var slow = ScriptableObject.CreateInstance<SE_Slow>();
-                    slow.m_ttl = 4f + 6f * evo;
+                    slow.m_ttl = 4f + 6f * evo / 150f;
                     slow.speedAmount = 0.01f;
                     target.GetSEMan().AddStatusEffect(slow);
                 }
