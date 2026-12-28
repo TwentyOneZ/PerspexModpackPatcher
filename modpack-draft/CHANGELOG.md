@@ -27,7 +27,9 @@
 <li>Fixed the slot trophies sold by the trader. Quick Slots, Inventory Expansion, Lightweight, Ammo, Food, Misc and Utility trophies now unlock their slots in ExtraSlots. Trophies you already used count when you enter the world.</li>
 <li>Enabled up to four extra utility slots, unlocked with the Utility Slot Trophy.</li>
 <li>The ServerConnect button no longer includes the server password. The game asks for it when you connect.</li>
-<li>Updated the integrated PerspexModpackPatcher to 0.2.34. The server and every player should update together.</li>
+<li>Corrected the loading screen tips about the map, class gemstones, professions, the Plan Totem, Charm and trophies.</li>
+<li>Opening the Professions window from the inventory now closes the inventory, so you can use the window right away.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.35. The server and every player should update together.</li>
 </ul>
 
 <h3>Changelog 1.4.21</h3>

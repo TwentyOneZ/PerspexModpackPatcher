@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.34")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.35")]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
 public sealed class Patcher : BaseUnityPlugin
@@ -46,7 +46,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.34 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.35 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -137,6 +137,8 @@ public sealed class Patcher : BaseUnityPlugin
         {
             Install("Professions", () => ProfessionsPatch.Install(harmony));
             Install("Professions menu", () => ProfessionsMenuPatch.Install(harmony));
+            if (loaded.Contains("EpicMMOSystem"))
+                Install("Professions button", () => ProfessionsMenuPatch.InstallInventoryButton(harmony));
         }
     }
 

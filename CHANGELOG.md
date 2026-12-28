@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.35 — 2026-12-28
+
+- Opening the Professions window from the inventory now closes the inventory, which was covering it and taking its clicks.
+
 ## 0.2.34 — 2026-12-28
 
 - Fixed the Inventory Expansion, Quick Slots and Lightweight trophies. They were consumed without unlocking anything, because their keys did not match ExtraSlots and the trader.

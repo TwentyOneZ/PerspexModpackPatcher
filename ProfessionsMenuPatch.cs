@@ -22,6 +22,22 @@ internal static class ProfessionsMenuPatch
         harmony.Patch(store, prefix: prefix);
     }
 
+    // The inventory covers the panel and takes its clicks, so the EpicMMO button closes it first,
+    // as its Guilds button already does.
+    internal static void InstallInventoryButton(Harmony harmony)
+    {
+        var click = AccessTools.DeclaredMethod(AccessTools.TypeByName("EpicMMOSystem.MyUI"), "ClickProfessionsPanel");
+        if (Panel == null || click == null)
+            throw new MissingMethodException("EpicMMO professions button was not found.");
+        harmony.Patch(click, postfix: new HarmonyMethod(typeof(ProfessionsMenuPatch), nameof(CloseInventory)));
+    }
+
+    private static void CloseInventory()
+    {
+        if (Panel.GetValue(null) is GameObject panel && panel != null && panel.activeSelf && InventoryGui.IsVisible())
+            InventoryGui.instance.Hide();
+    }
+
     // Professions treats a null panel as closed; the next world's HUD creates a new one.
     private static void ForgetDestroyedPanel()
     {
