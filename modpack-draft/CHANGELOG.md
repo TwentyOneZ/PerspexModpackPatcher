@@ -1,5 +1,8 @@
 <h3>Changelog 1.4.22</h3>
 <ul>
+<li>Added Marketplace_Bridge_EpicMMO 1.0.0. It restores the level requirements and EpicMMO experience rewards of the Marketplace quests, which showed "Unknown condition: EpicMMOLevelMore" and "Wrong reward 'EpicMMO_EXP'".</li>
+<li>Added Marketplace_Bridge_Groups 1.0.0, so members of a Groups party share kill progress in Marketplace quests again.</li>
+<li>Disabled BetterUI's own party system. Use Groups to play in a party.</li>
 <li>Fixed the large map and the inventory getting stuck open together. Opening the inventory over the map now closes the map.</li>
 <li>Fixed the map key not closing the large map for characters who selected Exploration but have not unlocked the minimap yet. Previously only Esc closed it.</li>
 <li>Cooked food now stays on cooking stations until you take it (AutomaticFuel: AutoPopCookedFood off). As in the base game, food left too long still burns.</li>
