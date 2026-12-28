@@ -1,3 +1,13 @@
+<h3>Changelog 1.4.21</h3>
+<ul>
+<li>Reduced creature damage in Creature Level and Loot Control so blocking and parrying stay viable on Hard in late biomes such as the Ashlands: base damage from 125% to 100%, and damage gained per star from 62.5% to 50%. Creature health is unchanged.</li>
+</ul>
+
+<h3>Changelog 1.4.20</h3>
+<ul>
+<li>The ServerConnect button in the main menu now comes configured for the Perspex server, so you can join with one click. No other mod or setting changed since 1.4.19.</li>
+</ul>
+
 <h3>Changelog 1.4.19</h3>
 <ul>
 <li>Added TerrainMistile 1.1.3. Ranged hits from a raised mound, or against a creature in a dug pit, can now draw an Earth Warden that flies to the edited ground and restores it. Destroy it before impact to keep the terrain. Digging alone does not call one.</li>

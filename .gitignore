@@ -9,6 +9,7 @@
 /tests/obj/
 /tests/bin/
 /release/
+/modpack-draft/BepInEx/config/zenox.serverconnect.cfg
 /audit/
 /prepare-modpack-draft.py
 *.dll
