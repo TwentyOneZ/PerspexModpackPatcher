@@ -7,7 +7,13 @@
 <li>Fixed the map key not closing the large map for characters who selected Exploration but have not unlocked the minimap yet. Previously only Esc closed it.</li>
 <li>Cooked food now stays on cooking stations until you take it (AutomaticFuel: AutoPopCookedFood off). As in the base game, food left too long still burns.</li>
 <li>Fixed the frost cloud of enemies frozen by the Mage (Frost Nova, Blizzard) staying in the world after they thaw or die.</li>
-<li>Updated the integrated PerspexModpackPatcher to 0.2.31.</li>
+<li>Fixed the lag and the "Missing prefab hash" messages while another player nearby used the Mage's Ice Dagger.</li>
+<li>Fixed errors when a status effect ended itself, such as the Mage's Arcane buffs running out of charges, and when interacting with a plant that was already removed.</li>
+<li>Brought back the Building profession (Building 1.2.7), missing since 1.3.0. Its skill is needed to craft the Plan Totem blueprint. Every player and the server must install it.</li>
+<li>Placing plans with PlanBuild gives no Building experience. Finishing a plan by hand gives full experience, and a Plan Totem gives 20% to every player nearby.</li>
+<li>Creatures stuck in place that ignore damage now recover after a few hits.</li>
+<li>The Ranger's Shadow Wolf now keeps the name you gave it every time you summon it.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.32.</li>
 </ul>
 
 <h3>Changelog 1.4.21</h3>

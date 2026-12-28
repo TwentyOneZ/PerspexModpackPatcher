@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.31")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.32")]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
 public sealed class Patcher : BaseUnityPlugin
@@ -44,7 +44,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.31 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.32 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -87,6 +87,7 @@ public sealed class Patcher : BaseUnityPlugin
                 Install("Legends Mage Arcane", () => LegendsMageArcanePatch.Install(harmony));
                 Install("Legends Enchanter imbuements", () => LegendsEnchanterImbuePatch.Install(harmony));
                 Install("Legends Charm", () => LegendsCharmPatch.Install(harmony));
+                Install("Legends effect prefabs", () => LegendsEffectPrefabsPatch.Install(harmony));
                 Install("Legends Windfury", () => LegendsWindfuryPatch.Install(harmony));
                 Install("Legends Rooted", () => LegendsRootedPatch.Install(harmony));
                 Install("Legends environment", () => LegendsEnvironmentPatch.Install(harmony));
@@ -121,7 +122,11 @@ public sealed class Patcher : BaseUnityPlugin
             }
             else Logger.LogError($"Valheim Legends {version?.ToString() ?? "unknown"} is installed; Perspex patches require Dekas 0.7.10.");
         }
+        Install("Runtime errors", () => RuntimeErrorPatch.Install(harmony));
+        Install("Creature rescue", () => CreatureRescuePatch.Install(harmony));
         Install("Map and inventory", () => MapInventoryPatch.Install(harmony));
+        if (loaded.Contains("Building") && loaded.Contains("PlanBuild") && !loaded.Contains("PlanBuild_Building"))
+            Install("Building and PlanBuild", () => PlanBuildBuildingPatch.Install(harmony));
         if (loaded.Contains("Professions"))
         {
             Install("Professions", () => ProfessionsPatch.Install(harmony));

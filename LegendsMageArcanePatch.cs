@@ -230,6 +230,7 @@ internal sealed class PerspexArcaneBuff : StatusEffect
 {
     internal LegendsMageArcanePatch.Buff Kind;
     private float timer;
+    private bool spent;
 
     public override void Setup(Character character)
     {
@@ -264,12 +265,12 @@ internal sealed class PerspexArcaneBuff : StatusEffect
         {
             MageVisuals.Spawn("vfx_HitSparks", player.GetCenterPoint(), Quaternion.LookRotation(Vector3.up));
             MageVisuals.Spawn("sfx_lootspawn", player.GetCenterPoint(), Quaternion.LookRotation(Vector3.up));
-            player.GetSEMan().RemoveStatusEffect(name.GetStableHashCode(), false);
+            spent = true;
         }
     }
 
     public override bool CanAdd(Character character) => character is Player &&
         ValheimLegends.ValheimLegends.vl_player?.vl_class == ValheimLegends.ValheimLegends.PlayerClass.Mage;
-    public override bool IsDone() => ValheimLegends.ValheimLegends.vl_player?.vl_class !=
+    public override bool IsDone() => spent || ValheimLegends.ValheimLegends.vl_player?.vl_class !=
         ValheimLegends.ValheimLegends.PlayerClass.Mage;
 }

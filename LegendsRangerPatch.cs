@@ -16,10 +16,28 @@ internal static class LegendsRangerPatch
         internal bool ShadowPresent;
     }
 
-    internal static void Install(Harmony harmony) => harmony.Patch(
-        AccessTools.Method(typeof(Class_Ranger), nameof(Class_Ranger.Process_Input)),
-        prefix: new HarmonyMethod(typeof(LegendsRangerPatch), nameof(BeforeInput)),
-        postfix: new HarmonyMethod(typeof(LegendsRangerPatch), nameof(AfterInput)));
+    private const string WolfNameKey = "Perspex_ShadowWolfName";
+
+    internal static void Install(Harmony harmony)
+    {
+        harmony.Patch(AccessTools.Method(typeof(Class_Ranger), nameof(Class_Ranger.Process_Input)),
+            prefix: new HarmonyMethod(typeof(LegendsRangerPatch), nameof(BeforeInput)),
+            postfix: new HarmonyMethod(typeof(LegendsRangerPatch), nameof(AfterInput)));
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(Tameable), nameof(Tameable.SetText), new[] { typeof(string) }),
+            postfix: new HarmonyMethod(typeof(LegendsRangerPatch), nameof(AfterRename)));
+    }
+
+    // Runs only for the player who typed the name. It is kept in the character's save.
+    private static void AfterRename(Tameable __instance, string text)
+    {
+        var player = Player.m_localPlayer;
+        var zdo = __instance.GetComponent<ZNetView>()?.GetZDO();
+        if (player == null || zdo == null ||
+            !__instance.name.StartsWith("VL_ShadowWolf", StringComparison.Ordinal) ||
+            zdo.GetZDOID("VL_Companion_Summoner") != player.GetZDOID()) return;
+        if (string.IsNullOrWhiteSpace(text)) player.m_customData.Remove(WolfNameKey);
+        else player.m_customData[WolfNameKey] = text;
+    }
 
     private static bool BeforeInput(Player player, out InputState __state)
     {
@@ -73,6 +91,9 @@ internal static class LegendsRangerPatch
                         attributes.getParameter(Parameter.Body), 0.30f, VL_GlobalConfigs.c_rangerShadowWolf));
                     view.GetZDO().Set("VL_Companion_Summoner", player.GetZDOID());
                     view.GetZDO().Set("VL_Companion_Scale", 0.5f + 0.015f * level);
+                    if (player == Player.m_localPlayer &&
+                        player.m_customData.TryGetValue(WolfNameKey, out var wolfName))
+                        wolf.GetComponent<Tameable>()?.SetText(wolfName);
                 }
                 if (wolf.GetSEMan().GetStatusEffect("SE_VL_Companion".GetStableHashCode()) is SE_Companion companion)
                     companion.damageModifier = 1f;

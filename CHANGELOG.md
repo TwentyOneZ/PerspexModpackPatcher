@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.32 — 2026-12-28
+
+- Registered the Valheim Legends hit effects that the mod left out, such as those of the Ice Dagger. Other players nearby logged "Missing prefab hash" continuously and lost performance.
+- Fixed an ArgumentOutOfRangeException when a status effect ends itself while updating, such as the Mage's Arcane buffs running out of charges.
+- Interacting with a plant that was already removed no longer throws an error.
+- Creatures that stand still and ignore damage because the game controlling them stopped processing them are now taken over by the attacker after several hits without a reaction. The log names the previous owner.
+- The Ranger's Shadow Wolf keeps the name its summoner gave it the next time it is summoned.
+- Added Building and PlanBuild compatibility, replacing the old PlanBuild_Building.dll: placing plans gives no Building experience, and finished plans get the bonuses and experience of the builder or totem that completed them. Totem experience now also reaches other players, and demolishing a finished plan always returns its materials.
+
 ## 0.2.31 — 2026-12-28
 
 - Fixed the frost cloud of frozen enemies staying in the world after Frost Nova and Blizzard. Clouds left by older versions are removed when they load.
