@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.36 — 2026-12-28
+
+- Reviewed the raven texts of all 12 classes against the current mechanics. They now describe the passives and secondary abilities that were missing, such as the Rogue's Pickpocket and trick charges, the Shaman's Windfury, the Priest's Dying Light and the biome buffs of the Enchanter.
+- Corrected the Spirit Shock cooldown (30s, not 45s) and the attribute names, which now match the ones shown in the attributes window.
+- Class texts already saved in the Compendium are updated when the character enters the world. The game kept the first version forever.
+
 ## 0.2.35 — 2026-12-28
 
 - Opening the Professions window from the inventory now closes the inventory, which was covering it and taking its clicks.

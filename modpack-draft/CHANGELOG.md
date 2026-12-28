@@ -29,7 +29,8 @@
 <li>The ServerConnect button no longer includes the server password. The game asks for it when you connect.</li>
 <li>Corrected the loading screen tips about the map, class gemstones, professions, the Plan Totem, Charm and trophies.</li>
 <li>Opening the Professions window from the inventory now closes the inventory, so you can use the window right away.</li>
-<li>Updated the integrated PerspexModpackPatcher to 0.2.35. The server and every player should update together.</li>
+<li>Updated the raven texts of all 12 classes with the missing passives and secondary abilities, such as the Rogue's Pickpocket. Entries already in the Compendium are updated too.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.36. The server and every player should update together.</li>
 </ul>
 
 <h3>Changelog 1.4.21</h3>
