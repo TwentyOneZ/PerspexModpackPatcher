@@ -128,7 +128,7 @@ internal static class LegendsMageFrostPatch
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.EvocationSkill);
         var damage = LegendsEconomyPatch.Magic(skill,
             LevelSystem.Instance.getParameter(falling ? Parameter.Body : Parameter.Agility),
-            falling ? 0.1f : 0.4f, VL_GlobalConfigs.c_mageFrostDagger);
+            falling ? 0.2f : 0.4f, VL_GlobalConfigs.c_mageFrostDagger);
         var hit = new HitData();
         hit.m_damage.m_frost = damage * 0.5f;
         hit.m_damage.m_pierce = damage * 0.5f;

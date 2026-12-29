@@ -31,7 +31,32 @@ internal static class LegendsMartialDamagePatch
     private static IEnumerable<CodeInstruction> ShamanCalls(IEnumerable<CodeInstruction> source) =>
         Replace(source, nameof(SpiritBomb), null, 1, 0);
     private static IEnumerable<CodeInstruction> BerserkerCalls(IEnumerable<CodeInstruction> source) =>
-        Replace(source, nameof(Dash), null, 1, 0);
+        SkipExecuteLookup(Replace(source, nameof(Dash), null, 1, 0));
+
+    // VL_Damage_Patch already applies Execute and spends its charge on every Discipline weapon hit.
+    // Dekas also does it inside Execute_Dash, so each enemy cost two charges and the last one gave no bonus.
+    private static IEnumerable<CodeInstruction> SkipExecuteLookup(IEnumerable<CodeInstruction> source)
+    {
+        var lastString = false;
+        var count = 0;
+        foreach (var instruction in source)
+        {
+            if (instruction.opcode == OpCodes.Ldstr)
+                lastString = Equals(instruction.operand, "SE_VL_Execute");
+            if (lastString && instruction.operand is MethodInfo method && method.DeclaringType == typeof(SEMan) &&
+                method.Name == nameof(SEMan.GetStatusEffect))
+            {
+                instruction.opcode = OpCodes.Call;
+                instruction.operand = AccessTools.Method(typeof(LegendsMartialDamagePatch), nameof(NoExecute));
+                lastString = false;
+                count++;
+            }
+            yield return instruction;
+        }
+        if (count != 1) throw new InvalidOperationException($"Unexpected Dekas Dash Execute lookups: {count}");
+    }
+
+    private static StatusEffect NoExecute(SEMan effects, int hash) => null;
 
     private static IEnumerable<CodeInstruction> Replace(IEnumerable<CodeInstruction> source, string directName,
         string projectileName, int expectedDirect, int expectedProjectiles)
@@ -109,7 +134,7 @@ internal static class LegendsMartialDamagePatch
     {
         var caster = Player.m_localPlayer;
         hit.m_damage = LegendsEconomyPatch.Physical(caster,
-            Skill(caster, ValheimLegends.ValheimLegends.DisciplineSkill), 50f, 1.8f,
+            Skill(caster, ValheimLegends.ValheimLegends.DisciplineSkill), 50f, 1f,
             VL_GlobalConfigs.c_berserkerDash);
         var berserk = caster.GetSEMan().GetStatusEffect("SE_VL_Berserk".GetStableHashCode()) as SE_Berserk;
         if (berserk != null) hit.ApplyModifier(berserk.damageModifier);

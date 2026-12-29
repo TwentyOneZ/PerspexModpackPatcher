@@ -58,17 +58,42 @@ internal static class LegendsMonkDamagePatch
     {
         RoguePoison(hit);
         if (!Eligible(hit, out var player)) return;
+        var baseDamage = FistPower(player);
+        if (!BareHanded(player)) hit.m_damage.m_spirit += baseDamage * 0.4f;
+        // Chi abilities already carry their own share of the fist power (AbilityDamage).
+        else if (hit.m_skill != ValheimLegends.ValheimLegends.DisciplineSkill)
+            hit.m_damage = Split(baseDamage);
+    }
+
+    private static HitData.DamageTypes Split(float damage) =>
+        new HitData.DamageTypes { m_blunt = damage * 0.6f, m_spirit = damage * 0.4f };
+
+    private static bool BareHanded(Player player)
+    {
+        var weapon = player.GetCurrentWeapon();
+        return weapon?.m_shared?.m_name == "Unarmed" && !player.GetInventory().ContainsItem(weapon);
+    }
+
+    private static float FistPower(Player player)
+    {
         var level = LevelSystem.Instance;
         var unarmed = player.GetSkills().GetSkillLevel(Skills.SkillType.Unarmed);
         var discipline = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill);
-        var baseDamage = (4f + 0.9f * level.getLevel()) *
-            (0.75f + 0.005f * Mathf.Clamp(unarmed, 0f, 100f)) *
-            (0.75f + 0.005f * Mathf.Clamp(discipline, 0f, 100f)) *
-            (1f + level.getAddPhysicDamage() / 100f);
-        var weapon = player.GetCurrentWeapon();
-        if (weapon?.m_shared?.m_name == "Unarmed" && !player.GetInventory().ContainsItem(weapon))
-            hit.m_damage = new HitData.DamageTypes { m_blunt = baseDamage * 0.6f, m_spirit = baseDamage * 0.4f };
-        else hit.m_damage.m_spirit += baseDamage * 0.4f;
+        return (4f + 0.9f * level.getLevel()) *
+               (0.75f + 0.005f * Mathf.Clamp(unarmed, 0f, 100f)) *
+               (0.75f + 0.005f * Mathf.Clamp(discipline, 0f, 100f)) *
+               (1f + level.getAddPhysicDamage() / 100f);
+    }
+
+    // Bare hands use the Iron Fist damage as the weapon; Discipline and Strength are already in it.
+    internal static HitData.DamageTypes AbilityDamage(Player player, float secondary, float coefficient, float config)
+    {
+        if (!player.GetSEMan().HaveStatusEffect(MonkHash) || !BareHanded(player))
+            return LegendsEconomyPatch.Physical(player,
+                player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill),
+                secondary, coefficient, config);
+        return Split(FistPower(player) * (0.75f + 0.005f * Mathf.Clamp(secondary, 0f, 100f)) *
+                     coefficient * VL_GlobalConfigs.g_DamageModifer * config);
     }
 
     private static void RoguePoison(HitData hit)
@@ -91,10 +116,20 @@ internal static class LegendsMonkDamagePatch
             0.001f * VL_GlobalConfigs.g_SkillGainModifer * (1f + level.getAddMagicDamage() / 16f));
     }
 
+    // The Flying Kick costs no Chi, so each contact still gives 1.
+    internal static bool Kicking;
+    private static int refundFrame = -1;
+
     private static void AfterHit(ref HitData __1)
     {
         if (!Eligible(__1, out var player)) return;
         if (player.GetSEMan().GetStatusEffect(MonkHash) is not SE_Monk monk) return;
+        // Legends gives 1 Chi per enemy hit. An ability that spends Chi hits everyone in one frame and gives back 1.
+        if (__1.m_skill == ValheimLegends.ValheimLegends.DisciplineSkill && !Kicking)
+        {
+            if (refundFrame == Time.frameCount) monk.hitCount--;
+            refundFrame = Time.frameCount;
+        }
         var cap = LegendsMonkSurgePatch.ChargeCap(player, monk);
         monk.hitCount = Mathf.Clamp(monk.hitCount, 0, cap);
         player.RaiseSkill(ValheimLegends.ValheimLegends.DisciplineSkill,

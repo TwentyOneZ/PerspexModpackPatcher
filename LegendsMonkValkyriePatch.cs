@@ -33,7 +33,30 @@ internal static class LegendsMonkValkyriePatch
     private static IEnumerable<CodeInstruction> MonkImpactCalls(IEnumerable<CodeInstruction> source) =>
         Replace(source, nameof(ChiSlam), null, 1, 0);
     private static IEnumerable<CodeInstruction> MonkAttackCalls(IEnumerable<CodeInstruction> source) =>
-        Replace(source, nameof(MonkAttack), nameof(PsiBolt), 3, 1);
+        AddTargetOnce(Replace(source, nameof(MonkAttack), nameof(PsiBolt), 3, 1));
+
+    // Chi Strike lists every enemy in the area and then adds the aimed one again, hitting it twice.
+    private static IEnumerable<CodeInstruction> AddTargetOnce(IEnumerable<CodeInstruction> source)
+    {
+        var count = 0;
+        foreach (var instruction in source)
+        {
+            if (instruction.operand is MethodInfo { Name: "Add" } method &&
+                method.DeclaringType == typeof(List<Character>))
+            {
+                instruction.opcode = OpCodes.Call;
+                instruction.operand = AccessTools.Method(typeof(LegendsMonkValkyriePatch), nameof(AddOnce));
+                count++;
+            }
+            yield return instruction;
+        }
+        if (count != 1) throw new InvalidOperationException($"Unexpected Dekas Chi Strike target lists: {count}");
+    }
+
+    private static void AddOnce(List<Character> targets, Character target)
+    {
+        if (!targets.Contains(target)) targets.Add(target);
+    }
     private static IEnumerable<CodeInstruction> ValkyrieImpactCalls(IEnumerable<CodeInstruction> source) =>
         Replace(source, nameof(Leap), null, 1, 0);
     private static IEnumerable<CodeInstruction> ValkyrieAttackCalls(IEnumerable<CodeInstruction> source) =>
@@ -75,7 +98,7 @@ internal static class LegendsMonkValkyriePatch
     private static void ChiSlam(Character target, HitData hit)
     {
         var caster = Player.m_localPlayer;
-        hit.m_damage = Physical(caster, Attribute(Parameter.Vigour), 2.5f, VL_GlobalConfigs.c_monkChiSlam);
+        hit.m_damage = LegendsMonkDamagePatch.AbilityDamage(caster, Attribute(Parameter.Vigour), 1.5f, VL_GlobalConfigs.c_monkChiSlam);
         hit.m_damage.Modify(1f + Mathf.Clamp01(3f * monkAltitude / Mathf.Max(1f, hit.m_damage.GetTotalDamage())));
         hit.SetAttacker(caster);
         target.Damage(hit);
@@ -85,12 +108,14 @@ internal static class LegendsMonkValkyriePatch
     {
         var caster = Player.m_localPlayer;
         if (hit.m_pushForce >= 40f)
-            hit.m_damage = Physical(caster, Attribute(Parameter.Special), 1.5f, VL_GlobalConfigs.c_monkChiPunch);
+            hit.m_damage = LegendsMonkDamagePatch.AbilityDamage(caster, Attribute(Parameter.Special), 1.5f, VL_GlobalConfigs.c_monkChiPunch);
         else
-            hit.m_damage = Physical(caster, Attribute(Parameter.Agility), hit.m_pushForce >= 9f ? 0.55f : 0.22f,
+            hit.m_damage = LegendsMonkDamagePatch.AbilityDamage(caster, Attribute(Parameter.Agility), hit.m_pushForce >= 9f ? 0.55f : 0.22f,
                 VL_GlobalConfigs.c_monkFlyingKick);
         hit.SetAttacker(caster);
-        target.Damage(hit);
+        LegendsMonkDamagePatch.Kicking = hit.m_pushForce < 40f;
+        try { target.Damage(hit); }
+        finally { LegendsMonkDamagePatch.Kicking = false; }
     }
 
     private static void PsiBolt(Projectile projectile, Character owner, Vector3 velocity, float noise,
@@ -99,7 +124,7 @@ internal static class LegendsMonkValkyriePatch
         var caster = (Player)owner;
         var monk = caster.GetSEMan().GetStatusEffect("SE_VL_Monk".GetStableHashCode()) as SE_Monk;
         var count = monk?.hitCount ?? 0;
-        hit.m_damage = Physical(caster, Attribute(Parameter.Special), 0.30f * count, VL_GlobalConfigs.c_monkChiBlast);
+        hit.m_damage = LegendsMonkDamagePatch.AbilityDamage(caster, Attribute(Parameter.Special), 0.30f * count, VL_GlobalConfigs.c_monkChiBlast);
         hit.SetAttacker(owner);
         projectile.Setup(owner, velocity, noise, hit, item, ammo);
     }

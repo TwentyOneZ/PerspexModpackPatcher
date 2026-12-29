@@ -36,8 +36,8 @@ internal static class LegendsPowerShotPatch
         var player = (Player)___m_character;
         var school = Mathf.Clamp(player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill), 0f, 100f);
         var agility = Mathf.Clamp(LevelSystem.Instance.getParameter(Parameter.Agility), 0f, 100f);
-        ___m_damageMultiplier = baseDamage * (0.75f + 0.005f * school) *
-            (0.75f + 0.005f * agility) * 1.15f *
+        ___m_damageMultiplier = baseDamage * (1f + 0.0025f * school) *
+            (1f + 0.0025f * agility) * 1.15f *
             VL_GlobalConfigs.g_DamageModifer * VL_GlobalConfigs.c_rangerPowerShot;
         ___m_projectileVel = baseVelocity * 2f;
     }

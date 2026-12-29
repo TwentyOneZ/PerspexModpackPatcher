@@ -1,3 +1,22 @@
+<h3>Changelog 1.4.23</h3>
+<ul>
+<li><b>Berserker:</b> Dash dealt 80% more damage than intended. It now deals 0.75x to 1.25x weapon damage, growing with Discipline (it was 1.35x to 2.25x). Berserk, Execute, Rage and critical hits still add to it.</li>
+<li><b>Berserker:</b> Dash now uses one Execute charge per enemy instead of two, and the last charge gives its bonus too.</li>
+<li><b>Berserker:</b> the damage bonus of Berserk was applied on top of itself in attacks that strike more than once, such as dual wielding or dual axes. Every strike now receives it once.</li>
+<li><b>Berserker:</b> Execute now deals 1.5x to 2x damage, growing with Discipline (it was 1.5x to 3x). It still doubles the damage against targets below 20% health.</li>
+<li><b>Berserker:</b> Berserk now adds 15% to 50% damage, growing with Alteration (it was 20% to 80%).</li>
+<li><b>Ranger:</b> Power Shot now deals 1.15x to 1.8x damage, growing with Discipline and Dexterity. At low levels it was making your shots weaker.</li>
+<li><b>Mage:</b> Blizzard deals twice as much damage.</li>
+<li><b>Monk:</b> with bare hands, every Chi ability dealt the damage of a plain punch. Chi Strike, Chi Slam, Chi Blast and Flying Kick now have their own damage. Chi Slam gets stronger with height, and Chi Blast with the Chi you hold. Each contact of the Flying Kick is weaker than before, because it hits the same enemy several times.</li>
+<li><b>Monk:</b> Chi Strike hit the aimed enemy twice. It now hits each enemy once, and gives back 1 Chi for it instead of 2.</li>
+<li><b>Monk:</b> Chi Slam's base damage was reduced by 40%. Chi Strike, Chi Slam and Chi Blast now give back 1 Chi at most, instead of 1 for each enemy hit.</li>
+<li>Updated the raven texts of the Berserker, Monk, Ranger and Mage.</li>
+<li>Deer now show the exclamation mark when they are the target of a kill quest.</li>
+<li>Kill quests now count the creature for the player who killed it. In multiplayer, the kill could go to another nearby player.</li>
+<li>The stars of creatures show their special effect by color again: white for Splitting (splits in two when it dies), red for Aggressive, magenta for Quick, green for Regenerating, cyan for Curious and blue for Armored. BetterUI was painting them all yellow.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.37. The server and every player should update together.</li>
+</ul>
+
 <h3>Changelog 1.4.22</h3>
 <ul>
 <li>Party coin sharing: coins dropped by creatures are divided automatically between the members of your Groups party within 50 meters. The remainder stays with whoever picked them up.</li>

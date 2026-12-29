@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.37 — 2026-12-28
+
+- Berserker's Dash used a 1.8 weapon coefficient instead of the 1.0 in the balance table. It now deals 0.75x to 1.25x weapon damage with Discipline (it was 1.35x to 2.25x), before Berserk, Execute, Rage and critical hits.
+- Dash spent two Execute charges per enemy and gave no bonus on the last charge. It now spends one and always gives the bonus.
+- Berserk multiplied itself on every strike of the same attack. With two weapons or dual axes, the second strike received the bonus twice, and each further strike once more. Every strike now receives it once.
+- Execute now deals 1.5x to 2x damage with Discipline (it was 1.5x to 3x). The double damage against targets below 20% health is unchanged.
+- Berserk now adds 15% to 50% damage with Alteration (it was 20% to 80%).
+- Monk: Chi Slam's coefficient went from 2.5 to 1.5. Height still adds to it.
+- Monk: Chi Strike, Chi Slam and Chi Blast give back 1 Chi at most. They gave 1 per enemy hit, so they were free against three or more. Flying Kick, which costs no Chi, is unchanged.
+- Ranger: Power Shot deals 1.15x to 1.8x damage with Discipline and Dexterity. It started at 0.65x, so it lowered the damage until both were around 37.
+- Mage: Blizzard's coefficient went from 0.10 to 0.20 per hit.
+- Updated the raven texts of the Berserker, Monk, Ranger and Mage.
+- Monk: Iron Fist replaced the damage of every bare-handed Chi ability with that of a plain punch. Chi Strike, Chi Slam, Chi Blast and Flying Kick now use their own coefficients, attributes, held Chi and height over the Iron Fist damage. Fist weapons keep their damage.
+- Monk: Chi Strike hit the aimed enemy twice, and gave Chi back twice. It now hits each enemy once.
+- Marketplace: kill quest targets that are not humanoids, such as the Deer, now show the quest mark.
+- Marketplace: a kill is credited to the player who dealt the hit. When a creature had just changed owner, the network mod resent the hit and the previous owner received the credit.
+
 ## 0.2.36 — 2026-12-28
 
 - Reviewed the raven texts of all 12 classes against the current mechanics. They now describe the passives and secondary abilities that were missing, such as the Rogue's Pickpocket and trick charges, the Shaman's Windfury, the Priest's Dying Light and the biome buffs of the Enchanter.

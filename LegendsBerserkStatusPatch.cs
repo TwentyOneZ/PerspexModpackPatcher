@@ -12,6 +12,11 @@ internal static class LegendsBerserkStatusPatch
 {
     internal static void Install(Harmony harmony)
     {
+        // Dekas: Execute 1.5x to 3x and Berserk 1.2x to 1.8x. They multiply each other and Rage.
+        Class_Berserker.execute_damagebonus = 1.5f;
+        Class_Berserker.execute_damagebonus_scaling = 0.005f;
+        Class_Berserker.berserk_damagebonus_base = 1.15f;
+        Class_Berserker.berserk_damagebonus_scaling = 0.0035f;
         harmony.Patch(AccessTools.Constructor(typeof(SE_Berserk)),
             postfix: new HarmonyMethod(typeof(LegendsBerserkStatusPatch), nameof(Defaults)));
         harmony.Patch(AccessTools.Method(typeof(SE_Berserk), nameof(SE_Berserk.ModifySpeed)),
@@ -22,12 +27,21 @@ internal static class LegendsBerserkStatusPatch
             prefix: new HarmonyMethod(typeof(LegendsBerserkStatusPatch), nameof(Done)));
         harmony.Patch(AccessTools.Method(typeof(SE_Berserk), nameof(SE_Berserk.CanAdd)),
             postfix: new HarmonyMethod(typeof(LegendsBerserkStatusPatch), nameof(CanAdd)));
+        harmony.Patch(AccessTools.Method(typeof(Attack), "DoMeleeAttack"),
+            prefix: new HarmonyMethod(typeof(LegendsBerserkStatusPatch), nameof(BeforeMelee)) { priority = Priority.First },
+            finalizer: new HarmonyMethod(typeof(LegendsBerserkStatusPatch), nameof(AfterMelee)));
     }
+
+    // Dekas multiplies the attack's own multiplier by Berserk on every strike and never undoes it. An attack that
+    // strikes more than once (dual wield, dual axes) applied Berserk again on top of itself at each strike.
+    private static void BeforeMelee(float ___m_damageMultiplier, out float __state) => __state = ___m_damageMultiplier;
+
+    private static void AfterMelee(ref float ___m_damageMultiplier, float __state) => ___m_damageMultiplier = __state;
 
     private static void Defaults(SE_Berserk __instance)
     {
         __instance.speedModifier = 1.2f;
-        __instance.damageModifier = 1.2f;
+        __instance.damageModifier = 1.15f;
         __instance.healthAbsorbPercent = 0.15f;
         __instance.m_tooltip = "Drains health to boost damage and speed. Restores stamina from damage dealt.";
     }
