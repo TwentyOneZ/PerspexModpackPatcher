@@ -16,10 +16,31 @@ internal static class LegendsDruidPatch
         harmony.Patch(AccessTools.Method(typeof(Class_Druid), "Process_Input"),
             prefix: new HarmonyMethod(typeof(LegendsDruidPatch), nameof(FirstAbility)),
             transpiler: new HarmonyMethod(typeof(LegendsDruidPatch), nameof(RootCalls)));
+        harmony.Patch(AccessTools.Method(typeof(Class_Druid), "Process_Input"),
+            prefix: new HarmonyMethod(typeof(LegendsDruidPatch), nameof(BeforeDefenders)) { priority = Priority.First },
+            postfix: new HarmonyMethod(typeof(LegendsDruidPatch), nameof(AfterDefenders)));
         harmony.Patch(AccessTools.Method(typeof(StatusEffect), nameof(StatusEffect.SetLevel)),
             postfix: new HarmonyMethod(typeof(LegendsDruidPatch), nameof(RegenerationLevel)));
         harmony.Patch(AccessTools.Method(typeof(SE_Regeneration), nameof(SE_Regeneration.UpdateStatusEffect)),
             prefix: new HarmonyMethod(typeof(LegendsDruidPatch), nameof(RegenerationTick)));
+    }
+
+    private static void BeforeDefenders(out (CharacterTimedDestruction Timer, float Min, float Max, bool Awake, bool Enabled) __state)
+    {
+        __state = default;
+        if (!VL_Utility.Ability2_Input_Down) return;
+        var timer = ZNetScene.instance?.GetPrefab("TentaRoot")?.GetComponent<CharacterTimedDestruction>();
+        if (timer != null) __state = (timer, timer.m_timeoutMin, timer.m_timeoutMax, timer.m_triggerOnAwake, timer.enabled);
+    }
+
+    // Legends sets the defenders' duration on the prefab, which the Elder's own roots share.
+    private static void AfterDefenders((CharacterTimedDestruction Timer, float Min, float Max, bool Awake, bool Enabled) __state)
+    {
+        if (__state.Timer == null) return;
+        __state.Timer.m_timeoutMin = __state.Min;
+        __state.Timer.m_timeoutMax = __state.Max;
+        __state.Timer.m_triggerOnAwake = __state.Awake;
+        __state.Timer.enabled = __state.Enabled;
     }
 
     private static IEnumerable<CodeInstruction> RootCalls(IEnumerable<CodeInstruction> instructions)

@@ -27,10 +27,35 @@
 - Priest: the Heal pulses followed the frame rate, so the same stamina healed twice as much at 120 FPS as at 60. There is now one pulse per second.
 - Priest: Heal's first touch went from a base of 15 to 12 and its pulses from 15 to 8, about 40% less in a full channel at 60 FPS.
 - Druid: Regeneration heals 25% more.
+- Shaman: Shell reduces elemental damage by 40% to 80% with the caster's Abjuration, for every ally. It reached full immunity at level 60 or Abjuration 100, and negative damage above level 60.
+- Shaman: Spirit Guide cuts 30% of the time left on each cooldown. It cut 30% of the full cooldown per death, so a few deaths cleared everything.
+- Shaman: Windfury also recharges by itself in 6 seconds, and each of its two strikes deals 40% to 120% of the hit with Evocation (it was 30% to 92%). It has a 25% chance to clear the cooldown shared by Spirit Shock and Chain Healing.
+- Shaman: Spirit Guide has a 10% chance to clear the cooldowns of all three abilities.
+- Shaman: Enrage gives 5 to 10 stamina per second instead of up to 15 at level 60 and 22 at level 100. Its speed is unchanged.
+- Shaman: Water Glide costs 18 stamina per second at any frame rate. It was charged per frame.
+- Shaman: the two Windfury strikes shared one hit, so bonuses such as Shell's applied again on the second.
 - Shaman: Chain Healing skips targets at full health and heals players first, then tames, the most wounded first. It followed the game's internal order.
 - Enchanter: the Meadows buff now shows its real healing from damage dealt, instead of a fixed 5%.
+- Rogue and Berserker: EpicMMO writes the player's level over the hit field that carried our marks, so they never arrived. Venom and Poison Bomb did not add up, and Execute did not double damage below 20% health. Both now work.
+- Mage: Blizzard's shards could also trigger the Frost affinity's slow and freeze, for the same reason. They no longer do.
+- All classes: the six Legends skills are created if the character lacks one. Abilities that read a missing skill failed halfway, so Berserk started its cooldown and did nothing.
 - All classes: holding an ability key no longer counts as pressing it again and again. Legends reads one-letter hotkeys from the typed text, where the system repeats a held key. A long Warp showed "Not enough stamina to initiate Warp" with enough stamina, and abilities could start again on their own when the cooldown ended.
-- Updated the raven texts of the Berserker, Monk, Ranger, Mage, Metavoker, Priest, Druid and Shaman.
+- Enchanter: the Ocean buff weakened blocks by up to 80%. It now strengthens them by 20% or more.
+- Enchanter: with a high skill, the Plains buff made dodges free. They now cost 20% to 60% less.
+- Enchanter: the stamina, Eitr and cooldown reduction of a weapon burst, and the Thunderstone, only worked on the Enchanter. They now reach the other players.
+- Enchanter: weapon enchantments add at most 30% of the hit and biome buffs at most 20% (it was 50%). Bursts deal 40% less damage, restore half the stamina or Eitr, cut 10% of the time left on cooldowns and happen at most once every 6 seconds. Weaken returns about half the stamina per hit, and the Meadows buff regenerates half as much.
+- Shaman: Spirit Guide missed creatures that died under another player's game. It now counts every death within 10m.
+- Mage and Metavoker: Eitr Shield and Reactive Armor did nothing against creatures controlled by another player's game. They now absorb every hit.
+- Metavoker: Warp grew and Safe Fall cost stamina by frame. Both now follow the clock, at the pace of 60 frames per second. Safe Fall also creates far fewer effects.
+- Metavoker: a Warp aimed at the sky near the centre of the world stopped short.
+- Metavoker: Light deals about 50% more damage.
+- Priest: Heal removed only one effect, and only on the Priest. It now removes burning, poison, cold, wet and smoke from everyone in range.
+- Priest: Holy Weapon adds 25% to 50% of the hit as spirit damage, with Discipline, instead of a fixed amount.
+- Druid: Root Defenders return 3 to 6 stamina per second in total (it was up to 16.5), and no longer change how long the Elder's roots last.
+- Summons (Shadow Wolf, Root Defenders, Drusquitos and Replicas) no longer gain the world's enemy damage bonus. On Hard they dealt 50% more.
+- Mage: bosses stay frozen for half the time.
+- Metavoker: Translocation now has a cast animation, and light effects while it waits, on departure and on arrival.
+- Updated the raven texts of the Berserker, Enchanter, Monk, Ranger, Mage, Metavoker, Priest, Druid and Shaman.
 - Monk: Iron Fist replaced the damage of every bare-handed Chi ability with that of a plain punch. Chi Strike, Chi Slam, Chi Blast and Flying Kick now use their own coefficients, attributes, held Chi and height over the Iron Fist damage. Fist weapons keep their damage.
 - Monk: Chi Strike hit the aimed enemy twice, and gave Chi back twice. It now hits each enemy once.
 - Marketplace: kill quest targets that are not humanoids, such as the Deer, now show the quest mark.

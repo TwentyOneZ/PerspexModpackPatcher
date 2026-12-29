@@ -193,7 +193,7 @@ internal static class LegendsMageFrostPatch
             var effects = target.GetSEMan();
             effects.RemoveStatusEffect("SE_VL_Slow".GetStableHashCode(), false);
             var frozen = ScriptableObject.CreateInstance<PerspexFrozen>();
-            frozen.m_ttl = 6f + 9f * level / 150f;
+            frozen.m_ttl = FreezeTime(target, level);
             effects.AddStatusEffect(frozen);
             MageVisuals.Spawn("fx_DvergerMage_Ice_hit", target.GetCenterPoint());
         }
@@ -238,10 +238,13 @@ internal static class LegendsMageFrostPatch
         LegendsMageAffinityPatch.Cooldown("Blizzard", ticks * VL_Utility.GetMeteorCooldownTime);
     }
 
+    // The tool tier cannot tell: EpicMMO has already written the player's level over it.
+    private static bool shardHit;
+
     private static void OnDamage(Character __instance, HitData hit)
     {
         if (hit == null || __instance == null || hit.m_damage.m_frost <= 0f) return;
-        if (hit.m_toolTier == 137) { hit.m_toolTier = 0; return; }
+        if (shardHit) return;
         if (hit.GetAttacker() is not Player player || player != Player.m_localPlayer ||
             ValheimLegends.ValheimLegends.vl_player?.vl_class != ValheimLegends.ValheimLegends.PlayerClass.Mage ||
             LegendsMageAffinityPatch.Get(player, LegendsMageAffinityPatch.Focus.Frost) is not { Focused: true, Charges: > 0 })
@@ -257,7 +260,7 @@ internal static class LegendsMageFrostPatch
         var slow = effects.GetStatusEffect(slowId);
         if (frozen != null)
         {
-            var ttl = Mathf.Min(frozen.m_ttl * 1.2f, 6f + 9f * level / 150f);
+            var ttl = Mathf.Min(frozen.m_ttl * 1.2f, FreezeTime(__instance, level));
             LegendsRemoteStatusPatch.Refreeze(__instance, frozen, ttl);
             MageVisuals.Spawn("fx_DvergerMage_Ice_hit", hit.m_point);
         }
@@ -265,7 +268,7 @@ internal static class LegendsMageFrostPatch
         {
             effects.RemoveStatusEffect(slowId, false);
             var freeze = ScriptableObject.CreateInstance<PerspexFrozen>();
-            freeze.m_ttl = 6f + 9f * level / 150f;
+            freeze.m_ttl = FreezeTime(__instance, level);
             effects.AddStatusEffect(freeze);
             MageVisuals.Spawn("fx_DvergerMage_Ice_hit", hit.m_point);
         }
@@ -294,9 +297,10 @@ internal static class LegendsMageFrostPatch
                 if (target == null || !BaseAI.IsEnemy(player, target) ||
                     target.GetSEMan().HaveStatusEffect("SE_VL_BlizzardImmunity".GetStableHashCode())) continue;
                 var hit = ShardHit(__instance, player, target.GetCenterPoint());
-                hit.m_toolTier = 137;
                 ApplyBlizzardFrost(target, LegendsMageAffinityPatch.Evocation(player));
-                target.Damage(hit);
+                shardHit = true;
+                try { target.Damage(hit); }
+                finally { shardHit = false; }
                 var immunity = ScriptableObject.CreateInstance<StatusEffect>();
                 immunity.name = "SE_VL_BlizzardImmunity";
                 immunity.m_ttl = 0.5f;
@@ -332,6 +336,10 @@ internal static class LegendsMageFrostPatch
         return hit;
     }
 
+    // Bosses thaw in half the time.
+    private static float FreezeTime(Character target, float level) =>
+        (6f + 9f * level / 150f) * (target.IsBoss() ? 0.5f : 1f);
+
     private static void ApplyBlizzardFrost(Character target, float level)
     {
         var effects = target.GetSEMan();
@@ -339,7 +347,7 @@ internal static class LegendsMageFrostPatch
         var slow = effects.GetStatusEffect("SE_VL_Slow".GetStableHashCode());
         if (frozen != null)
         {
-            var ttl = Mathf.Min(frozen.m_ttl * 1.2f, 6f + 9f * level / 150f);
+            var ttl = Mathf.Min(frozen.m_ttl * 1.2f, FreezeTime(target, level));
             LegendsRemoteStatusPatch.Refreeze(target, frozen, ttl);
             if (Time.time - lastRefreezeFx < 0.2f) return;
             lastRefreezeFx = Time.time;
@@ -349,7 +357,7 @@ internal static class LegendsMageFrostPatch
         {
             effects.RemoveStatusEffect(slow, false);
             var effect = ScriptableObject.CreateInstance<PerspexFrozen>();
-            effect.m_ttl = 6f + 9f * level / 150f;
+            effect.m_ttl = FreezeTime(target, level);
             effects.AddStatusEffect(effect);
             MageVisuals.Spawn("fx_DvergerMage_Ice_hit", target.GetCenterPoint());
         }

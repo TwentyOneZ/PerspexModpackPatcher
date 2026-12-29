@@ -89,7 +89,13 @@ internal static class LegendsSummonPatch
         zdo.Set(DamageKey, LegendsEconomyPatch.Magic(caster.GetSkills().GetSkillLevel(school),
             LevelSystem.Instance.getParameter(Parameter.Body), coefficient, config));
         if (__0 is SE_RootsBuff rootsEffect) rootsEffect.damageModifier = 1f;
-        if (__result is SE_RootsBuff appliedRoots) appliedRoots.damageModifier = 1f;
+        if (__result is SE_RootsBuff appliedRoots)
+        {
+            appliedRoots.damageModifier = 1f;
+            // Three roots together gave up to 16.5 stamina per second. Now 3 to 6.
+            appliedRoots.staminaRegen = 1f + 0.01f * UnityEngine.Mathf.Clamp(
+                caster.GetSkills().GetSkillLevel(school), 0f, 100f);
+        }
         if (__0 is SE_Companion companionEffect) companionEffect.damageModifier = 1f;
         if (__result is SE_Companion appliedCompanion) appliedCompanion.damageModifier = 1f;
     }
@@ -113,6 +119,8 @@ internal static class LegendsSummonPatch
             expected = LegendsEconomyPatch.Magic(
                 caster.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.ConjurationSkill),
                 LevelSystem.Instance.getParameter(Parameter.Body), 0.30f, VL_GlobalConfigs.c_rangerShadowWolf);
+        // The world's enemy damage applies to every attacker that is not a player, summons included.
+        expected /= UnityEngine.Mathf.Max(0.1f, Game.m_enemyDamageRate);
         var total = hit.m_damage.GetTotalDamage();
         if (total > 0f && expected > 0f) hit.m_damage.Modify(expected / total);
     }

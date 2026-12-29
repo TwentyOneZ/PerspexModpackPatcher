@@ -32,9 +32,9 @@
     <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(Managed)\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UI"><HintPath>$(Managed)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Unity.TextMeshPro"><HintPath>$(Managed)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Jotunn"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\Perspex\BepInEx\plugins\ValheimModding-Jotunn\Jotunn.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Jotunn"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\PerspexModpack\BepInEx\plugins\ValheimModding-Jotunn\Jotunn.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="ValheimLegends"><HintPath>$(MSBuildProjectDirectory)\obj\reference\ValheimLegends.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Professions"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\Perspex\BepInEx\plugins\Smoothbrain-Professions\Professions.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="EpicMMOSystem"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\Perspex\BepInEx\plugins\WackyMole-WackyEpicMMOSystem\EpicMMOSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Professions"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\PerspexModpack\BepInEx\plugins\Smoothbrain-Professions\Professions.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="EpicMMOSystem"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\PerspexModpack\BepInEx\plugins\WackyMole-WackyEpicMMOSystem\EpicMMOSystem.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

@@ -132,14 +132,15 @@ internal static class LegendsEnvironmentPatch
         if (biome == "Ash") state.Field("fireDamageOffset").SetValue(0f);
         var damage = (5f + level / 2f * (1f + power / 300f)) *
                      ValheimLegends.VL_GlobalConfigs.g_DamageModifer;
+        const string cap = ", at most 20% of the hit";
         __instance.m_tooltip = biome switch
         {
-            "Swamp" => $"Adds up to {damage:0.#} Poison damage. Poison resistance. Keeps you dry.",
-            "Mountain" => $"Adds up to {damage:0.#} Frost damage. Frost resistance. Cold immunity.",
+            "Swamp" => $"Adds up to {damage:0.#} Poison damage{cap}. Poison resistance. Keeps you dry.",
+            "Mountain" => $"Adds up to {damage:0.#} Frost damage{cap}. Frost resistance. Cold immunity.",
             "Plains" => "Faster movement, cheaper dodges and a chance to reduce ability cooldowns on hit.",
-            "Ocean" => $"Adds up to {damage:0.#} Spirit damage. Physical resistance, block and swim speed.",
-            "Mist" => $"Adds up to {damage:0.#} Lightning damage. Lightning resistance and Eitr regeneration.",
-            _ => $"Adds up to {damage:0.#} Fire damage. Fire resistance and light."
+            "Ocean" => $"Adds up to {damage:0.#} Spirit damage{cap}. Physical resistance, block and swim speed.",
+            "Mist" => $"Adds up to {damage:0.#} Lightning damage{cap}. Lightning resistance and Eitr regeneration.",
+            _ => $"Adds up to {damage:0.#} Fire damage{cap}. Fire resistance and light."
         };
     }
 
@@ -196,7 +197,8 @@ internal static class LegendsEnvironmentPatch
     {
         __state = __instance.m_dodgeStaminaUsage;
         if (__instance.GetSEMan().HaveStatusEffect("SE_VL_BiomePlains".GetStableHashCode()))
-            __instance.m_dodgeStaminaUsage *= 0.8f - 0.008f * BiomeScale(__instance, "Plains").scale;
+            __instance.m_dodgeStaminaUsage *=
+                0.8f - 0.004f * Mathf.Min(BiomeScale(__instance, "Plains").scale, 100f);
     }
 
     private static void AfterDodge(Player __instance, float __state) => __instance.m_dodgeStaminaUsage = __state;
@@ -205,7 +207,7 @@ internal static class LegendsEnvironmentPatch
     {
         var player = Player.m_localPlayer;
         if (player?.GetSEMan()?.HaveStatusEffect("SE_VL_BiomeOcean".GetStableHashCode()) == true)
-            __result *= 0.2f + 0.002f * BiomeScale(player, "Ocean").scale;
+            __result *= 1.2f + 0.002f * Mathf.Min(BiomeScale(player, "Ocean").scale, 150f);
     }
 
     private static float MeadowsScale(Character character)
@@ -246,7 +248,7 @@ internal static class LegendsEnvironmentPatch
         RemoveOtherBiomes(__instance, character);
         __instance.doOnce = false;
         __instance.m_ttl = ValheimLegends.SE_BiomeMeadows.m_baseTTL + 3f * amount;
-        __instance.regenBonus = (3f + 0.3f * amount) * ValheimLegends.VL_GlobalConfigs.g_DamageModifer;
+        __instance.regenBonus = (1.5f + 0.15f * amount) * ValheimLegends.VL_GlobalConfigs.g_DamageModifer;
         __instance.m_name = "Biome: Meadows";
         __instance.m_tooltip = $"Increases Carry Weight by {50f + amount:0}\n" +
             $"Regenerates {__instance.regenBonus:0.#} Health scaled by current Health every 5 seconds\n" +
@@ -338,7 +340,8 @@ internal static class LegendsEnvironmentPatch
             }
             var amount = (5f + level / 2f * (1f + power / 300f)) *
                          ValheimLegends.VL_GlobalConfigs.g_DamageModifer;
-            var cap = hit.GetTotalDamage() * 0.5f;
+            // The whole group has this for as long as the buff lasts.
+            var cap = hit.GetTotalDamage() * 0.2f;
             switch (biome)
             {
                 case "Swamp": hit.m_damage.m_poison += Mathf.Clamp(amount * UnityEngine.Random.Range(0.8f, 1.2f), 0f, cap); break;

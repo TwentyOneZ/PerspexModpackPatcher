@@ -23,7 +23,7 @@ internal static class LegendsReactiveArmorPatch
         if (ObjectDB.instance != null) Register(ObjectDB.instance);
         harmony.Patch(AccessTools.Method(typeof(Class_Metavoker), "Process_Input"),
             prefix: new HarmonyMethod(typeof(LegendsReactiveArmorPatch), nameof(Input)) { priority = Priority.First });
-        harmony.Patch(AccessTools.Method(typeof(Character), nameof(Character.Damage), new[] { typeof(HitData) }),
+        harmony.Patch(AccessTools.Method(typeof(Character), "RPC_Damage"),
             prefix: new HarmonyMethod(typeof(LegendsReactiveArmorPatch), nameof(Absorb)) { priority = Priority.First });
     }
 
@@ -106,7 +106,7 @@ internal static class LegendsReactiveArmorPatch
     {
         if (__instance is not Player player || player != Player.m_localPlayer || hit == null ||
             player.GetSEMan().GetStatusEffect(ArmorHash) is not PerspexReactiveArmor armor ||
-            armor.Charges <= 0) return;
+            armor.Charges <= 0 || !LegendsAllyPatch.WillLand(player, hit)) return;
         var damage = hit.m_damage.GetTotalDamage();
         if (damage <= 0f) return;
         var cost = damage * 2f * armor.StaminaModifier *

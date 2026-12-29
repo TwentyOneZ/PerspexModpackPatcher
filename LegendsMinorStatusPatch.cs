@@ -53,7 +53,7 @@ internal static class LegendsMinorStatusPatch
         if (hit?.GetAttacker() is not Player attacker ||
             __instance.GetSEMan()?.GetStatusEffect("SE_VL_Weaken".GetStableHashCode()) is not SE_Weaken weaken)
             return;
-        attacker.AddStamina(5f + hit.GetTotalDamage() * weaken.staminaDrain);
+        attacker.AddStamina(3f + hit.GetTotalDamage() * weaken.staminaDrain * 0.5f);
     }
 
     private static void PowerShotDefaults(SE_PowerShot __instance)

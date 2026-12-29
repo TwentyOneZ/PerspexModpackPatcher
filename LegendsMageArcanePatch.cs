@@ -30,7 +30,7 @@ internal static class LegendsMageArcanePatch
             postfix: new HarmonyMethod(typeof(LegendsMageArcanePatch), nameof(HaveEitr)));
         harmony.Patch(AccessTools.Method(typeof(Player), nameof(Player.UseEitr), new[] { typeof(float) }),
             prefix: new HarmonyMethod(typeof(LegendsMageArcanePatch), nameof(UseEitr)));
-        harmony.Patch(AccessTools.Method(typeof(Character), nameof(Character.Damage), new[] { typeof(HitData) }),
+        harmony.Patch(AccessTools.Method(typeof(Character), "RPC_Damage"),
             prefix: new HarmonyMethod(typeof(LegendsMageArcanePatch), nameof(ShieldDamage)) { priority = Priority.First });
         var block = AccessTools.Method(typeof(Humanoid), "BlockAttack", new[] { typeof(HitData), typeof(Character) });
         if (block != null) harmony.Patch(block,
@@ -155,7 +155,7 @@ internal static class LegendsMageArcanePatch
     private static void ShieldDamage(Character __instance, HitData hit)
     {
         if (__instance is not Player player || player != Player.m_localPlayer || hit == null ||
-            !Has(player, Buff.Shield)) return;
+            !Has(player, Buff.Shield) || !LegendsAllyPatch.WillLand(player, hit)) return;
         var total = hit.m_damage.GetTotalDamage();
         if (total <= 0.1f) return;
         var affinity = LegendsMageAffinityPatch.Get(player, LegendsMageAffinityPatch.Focus.Arcane);

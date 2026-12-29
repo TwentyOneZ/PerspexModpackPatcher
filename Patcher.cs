@@ -107,6 +107,9 @@ public sealed class Patcher : BaseUnityPlugin
                 Install("Legends Reactive Armor", () => LegendsReactiveArmorPatch.Install(harmony));
                 Install("Legends martial damage", () => LegendsMartialDamagePatch.Install(harmony));
                 Install("Dual wield balance", () => LegendsDualWieldBalancePatch.Install(harmony));
+                Install("Legends Metavoker motion", () => LegendsMetavokerMotionPatch.Install(harmony));
+                Install("Legends ally support", () => LegendsAllyPatch.Install(harmony));
+                Install("Legends hit marks", () => LegendsHitMarks.Install(harmony));
                 Install("Legends Venom", () => LegendsVenomPatch.Install(harmony));
                 Install("Legends dual wield stamina", () => LegendsDualWieldStaminaPatch.Install(harmony));
                 Install("Legends Monk and Valkyrie", () => LegendsMonkValkyriePatch.Install(harmony));

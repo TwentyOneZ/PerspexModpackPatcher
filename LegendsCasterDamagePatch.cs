@@ -146,7 +146,7 @@ internal static class LegendsCasterDamagePatch
         if (hit.m_damage.GetTotalDamage() > 0f)
         {
             var amount = LegendsEconomyPatch.Magic(Skill((Player)owner, ValheimLegends.ValheimLegends.IllusionSkill),
-                0.65f, VL_GlobalConfigs.c_meteavokerLight);
+                1f, VL_GlobalConfigs.c_meteavokerLight);
             hit.m_damage.m_lightning = amount * 0.5f;
             hit.m_damage.m_pierce = amount * 0.5f;
         }

@@ -17,6 +17,8 @@ internal static class LegendsEnchanterImbuePatch
         "SE_VL_FlameWeapon", "SE_VL_IceWeapon", "SE_VL_ThunderWeapon",
         "SE_VL_FlameArmor", "SE_VL_IceArmor", "SE_VL_ThunderArmor"
     };
+    // Armor and weapon share it: one burst every 6 seconds.
+    private static float nextBurst;
     private static bool chaining;
 
     private static void Effect(string name, Vector3 position, Quaternion? rotation = null)
@@ -129,7 +131,7 @@ internal static class LegendsEnchanterImbuePatch
         if (Get(player, weapon) is not { } effect) return;
         effect.Stacks = Mathf.Min(100, effect.Stacks + 1);
         var evo = Evo(player);
-        if (UnityEngine.Random.Range(0f, 100f) <= effect.Stacks + 1f + evo / 100f)
+        if (Time.time >= nextBurst && UnityEngine.Random.Range(0f, 100f) <= effect.Stacks + 1f + evo / 100f)
         {
             effect.Stacks = 0;
             Proc(player, weapon, point, evo, Abj(player));
@@ -153,12 +155,9 @@ internal static class LegendsEnchanterImbuePatch
             if (cooldown != null && thunderstone != null)
             {
                 player.GetInventory().RemoveOneItem(thunderstone);
-                foreach (var character in Character.GetAllCharacters())
-                    if (character != null && character.IsPlayer() &&
-                        Vector3.Distance(character.transform.position, player.transform.position) <= 60f)
-                        foreach (var slot in new[] { 1, 2, 3 })
-                            if (character.GetSEMan().GetStatusEffect(("SE_VL_Ability" + slot + "_CD").GetStableHashCode()) is { } cd)
-                                cd.m_ttl *= 0.01f;
+                foreach (var ally in Player.GetAllPlayers())
+                    if (ally != null && Vector3.Distance(ally.transform.position, player.transform.position) <= 60f)
+                        LegendsAllyPatch.Support(ally, 0f, 0f, 1f);
                 player.Message(MessageHud.MessageType.TopLeft, "Consumed one Thunderstone.");
                 Effect("fx_VL_ParticleLightburst", player.GetEyePoint(), Quaternion.LookRotation(player.GetLookDir()));
                 Effect("fx_VL_Shock", player.GetEyePoint() + player.GetLookDir() * 2.5f,
@@ -269,21 +268,23 @@ internal static class LegendsEnchanterImbuePatch
         var level = LevelSystem.Instance.getLevel();
         var evo = Evo(player);
         var factor = (1f + evo / 150f) * VL_GlobalConfigs.g_DamageModifer;
+        // A flat amount per hit nearly doubled fast weapons and pairs.
+        var cap = hit.GetTotalDamage() * 0.3f;
         switch (kind)
         {
             case Kind.FlameWeapon:
-                hit.m_damage.m_fire += level / 6f * UnityEngine.Random.Range(1f, 2f) * factor;
+                hit.m_damage.m_fire += Mathf.Min(level / 6f * UnityEngine.Random.Range(1f, 2f) * factor, cap);
                 break;
             case Kind.IceWeapon:
-                hit.m_damage.m_frost += level / 6f * UnityEngine.Random.Range(0.5f, 1.5f) * factor;
+                hit.m_damage.m_frost += Mathf.Min(level / 6f * UnityEngine.Random.Range(0.5f, 1.5f) * factor, cap);
                 break;
             case Kind.ThunderWeapon:
-                hit.m_damage.m_lightning += level / 8f * UnityEngine.Random.Range(0.5f, 1.5f) * factor;
+                hit.m_damage.m_lightning += Mathf.Min(level / 8f * UnityEngine.Random.Range(0.5f, 1.5f) * factor, cap);
                 break;
         }
         player.RaiseSkill(ValheimLegends.ValheimLegends.EvocationSkill, VL_Utility.GetFireballSkillGain * 0.03f);
         effect.Stacks = Mathf.Min(100, effect.Stacks + 1);
-        if (UnityEngine.Random.Range(0f, 100f) > effect.Stacks + 1f + evo / 100f) return;
+        if (Time.time < nextBurst || UnityEngine.Random.Range(0f, 100f) > effect.Stacks + 1f + evo / 100f) return;
         effect.Stacks = 0;
         Proc(player, kind, __instance.GetEyePoint(), evo, Abj(player));
     }
@@ -293,7 +294,9 @@ internal static class LegendsEnchanterImbuePatch
         try
         {
             chaining = true;
+            nextBurst = Time.time + 6f;
             var level = LevelSystem.Instance.getLevel();
+            var energy = 5f + level * 0.25f * (1f + abj / 75f);
             var friends = new List<Character>();
             Character.GetCharactersInRange(player.transform.position, 30f, friends);
             foreach (var friend in friends)
@@ -306,15 +309,12 @@ internal static class LegendsEnchanterImbuePatch
                         Effect("vfx_Potion_health_medium", friend.GetCenterPoint());
                         break;
                     case Kind.IceWeapon:
-                        friend.AddEitr(10f + level * 0.5f * (1f + abj / 75f));
                         friend.GetSEMan().RemoveStatusEffect("Burning".GetStableHashCode(), false);
                         break;
-                    case Kind.ThunderWeapon: friend.AddStamina(10f + level * 0.5f * (1f + abj / 75f)); break;
                 }
-                if (friend.IsPlayer())
-                    for (var slot = 1; slot <= 3; slot++)
-                        if (friend.GetSEMan().GetStatusEffect(("SE_VL_Ability" + slot + "_CD").GetStableHashCode()) is { } cooldown)
-                            cooldown.m_ttl *= 0.9f;
+                if (friend is Player ally)
+                    LegendsAllyPatch.Support(ally, kind == Kind.ThunderWeapon ? energy : 0f,
+                        kind == Kind.IceWeapon ? energy : 0f, 0.1f);
             }
             var targets = new List<Character>();
             Character.GetCharactersInRange(point, kind == Kind.ThunderWeapon ? 30f : 15f, targets);
@@ -323,7 +323,7 @@ internal static class LegendsEnchanterImbuePatch
             {
                 if (target == null || !BaseAI.IsEnemy(player, target) || !VL_Utility.LOS_IsValid(target, point)) continue;
                 var hit = new HitData();
-                var amount = (10f + level * UnityEngine.Random.Range(0.8f, 1.8f) * (1f + evo / 150f)) *
+                var amount = 0.6f * (10f + level * UnityEngine.Random.Range(0.8f, 1.8f) * (1f + evo / 150f)) *
                              VL_GlobalConfigs.g_DamageModifer;
                 switch (kind)
                 {

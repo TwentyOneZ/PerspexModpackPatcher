@@ -39,7 +39,8 @@ internal static class LegendsClassPassivesPatch
                 var discipline = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill) *
                     (1f + Mathf.Clamp(mmo.getAddPhysicDamage() / 40f +
                                       mmo.getAddAttackSpeed() / 40f, 0f, 0.5f));
-                hit.m_damage.m_spirit += mmo.getLevel() * (1f + discipline / 80f) * 0.5f;
+                hit.m_damage.m_spirit += hit.GetTotalDamage() *
+                    (0.25f + 0.0025f * Mathf.Clamp(discipline, 0f, 100f));
                 player.RaiseSkill(ValheimLegends.ValheimLegends.DisciplineSkill,
                     0.001f * VL_GlobalConfigs.g_SkillGainModifer * (1f + mmo.getAddMagicDamage() / 16f));
                 break;

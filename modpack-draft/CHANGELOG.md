@@ -25,10 +25,34 @@
 <li><b>Priest:</b> the pulses of Heal depended on the frame rate, so players with more FPS healed more for the same stamina. Heal now pulses once per second for everyone.</li>
 <li><b>Priest:</b> Heal was too strong. Its first touch heals 20% less and a full channel about 40% less than it did at 60 FPS.</li>
 <li><b>Druid:</b> Regeneration heals 25% more.</li>
+<li><b>Shaman:</b> Shell now reduces elemental damage by 40% to 80%, growing with the Shaman's Abjuration. It gave full immunity at level 60.</li>
+<li><b>Shaman:</b> Spirit Guide now cuts 30% of the time left on your cooldowns for each death nearby, instead of 30% of the full cooldown.</li>
+<li><b>Shaman:</b> Windfury recharges by itself in 6 seconds, strikes harder (up to 120% of the hit, twice) and has a 25% chance to make Spirit Shock and Chain Healing ready again.</li>
+<li><b>Shaman:</b> each death nearby has a 10% chance to make all your abilities ready.</li>
+<li><b>Shaman:</b> Enrage now gives 5 to 10 stamina per second to the group. It gave 15 at level 60 and up to 22. The speed is the same.</li>
+<li><b>Shaman:</b> Water Glide costs the same stamina at any frame rate, and the two Windfury strikes no longer receive some bonuses twice.</li>
 <li><b>Shaman:</b> Chain Healing now heals players first, then tames, starting with the most wounded, and skips anyone at full health.</li>
+<li><b>Enchanter:</b> the Ocean buff weakened your blocks. It now strengthens them by 20% or more.</li>
+<li><b>Enchanter:</b> the Plains buff made dodges free at high skill. They now cost 20% to 60% less stamina.</li>
+<li><b>Enchanter:</b> the stamina, Eitr and shorter cooldowns of a weapon enchantment burst, and the use of a Thunderstone, only helped the Enchanter. They now reach the rest of the group.</li>
+<li><b>Enchanter:</b> weapon enchantments add at most 30% of the hit, and biome buffs at most 20%. Bursts are weaker and happen at most once every 6 seconds. Weaken returns about half the stamina, and the Meadows buff regenerates half as much.</li>
+<li><b>Shaman:</b> Spirit Guide now counts every death nearby. In a group, it missed creatures controlled by another player's game.</li>
 <li><b>Enchanter:</b> the description of the Meadows buff now shows the real amount healed from damage dealt.</li>
+<li><b>All classes:</b> an ability could start its cooldown and do nothing if the character was missing one of the class skills. It happened to Berserk.</li>
+<li><b>Rogue and Berserker:</b> Venom and Poison Bomb now really add up on the target, and Execute really doubles damage below 20% health. EpicMMO was erasing the marks they depend on.</li>
+<li><b>Mage:</b> Blizzard's shards no longer trigger the Frost affinity's slow and freeze on their own.</li>
 <li><b>All classes:</b> holding an ability key no longer counts as pressing it repeatedly. The Metavoker received "Not enough stamina to initiate Warp" while charging a long Warp, even with enough stamina.</li>
-<li>Updated the raven texts of the Berserker, Monk, Ranger, Mage, Metavoker, Priest, Druid and Shaman.</li>
+<li><b>Mage and Metavoker:</b> Eitr Shield and Reactive Armor did nothing against creatures controlled by another player's game. They now absorb every hit.</li>
+<li><b>Metavoker:</b> Warp grew and Safe Fall cost stamina by frame. Both now follow the clock, at the pace of 60 frames per second. Safe Fall also creates far fewer effects.</li>
+<li><b>Metavoker:</b> a Warp aimed at the sky near the centre of the world stopped short.</li>
+<li><b>Metavoker:</b> Light deals about 50% more damage.</li>
+<li><b>Priest:</b> Heal removed only one effect, and only on the Priest. It now removes burning, poison, cold, wet and smoke from everyone in range.</li>
+<li><b>Priest:</b> Holy Weapon adds 25% to 50% of the hit as spirit damage, with Discipline, instead of a fixed amount.</li>
+<li><b>Druid:</b> Root Defenders return 3 to 6 stamina per second in total (it was up to 16.5), and no longer change how long the Elder's roots last.</li>
+<li><b>Summons:</b> the Shadow Wolf, Root Defenders, Drusquitos and Replicas no longer deal 50% more damage on Hard, like the enemies do.</li>
+<li><b>Mage:</b> bosses stay frozen for half the time.</li>
+<li><b>Metavoker:</b> Translocation now has a cast animation, and light effects while it waits, on departure and on arrival.</li>
+<li>Updated the raven texts of the Berserker, Enchanter, Monk, Ranger, Mage, Metavoker, Priest, Druid and Shaman.</li>
 <li>Deer now show the exclamation mark when they are the target of a kill quest.</li>
 <li>Kill quests now count the creature for the player who killed it. In multiplayer, the kill could go to another nearby player.</li>
 <li>The stars of creatures show their special effect by color again: white for Splitting (splits in two when it dies), red for Aggressive, magenta for Quick, green for Regenerating, cyan for Curious and blue for Armored. BetterUI was painting them all yellow.</li>

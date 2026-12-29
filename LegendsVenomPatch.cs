@@ -7,7 +7,6 @@ namespace PerspexModpackPatcher;
 // nothing. The Rogue's poison is marked on the hit and adds up on the target. Other poisons keep the game's rule.
 internal static class LegendsVenomPatch
 {
-    private const short Marker = 0x2000;
     private const int Ticks = 5;
     private static bool stacking;
 
@@ -20,15 +19,16 @@ internal static class LegendsVenomPatch
             prefix: new HarmonyMethod(typeof(LegendsVenomPatch), nameof(AddUp)));
     }
 
-    internal static void Mark(HitData hit) => hit.m_toolTier = (short)(hit.m_toolTier | Marker);
+    internal static void Mark(HitData hit) => LegendsHitMarks.Add(hit, LegendsHitMarks.Venom);
 
-    private static void Before(HitData hit)
+    // A hit can cause another one before its own poison is applied.
+    private static void Before(HitData hit, out bool __state)
     {
-        stacking = (hit.m_toolTier & Marker) != 0;
-        if (stacking) hit.m_toolTier = (short)(hit.m_toolTier & ~Marker);
+        __state = stacking;
+        stacking = LegendsHitMarks.Take(hit, LegendsHitMarks.Venom);
     }
 
-    private static void After() => stacking = false;
+    private static void After(bool __state) => stacking = __state;
 
     private static bool AddUp(SE_Poison __instance, float damage, ref float ___m_damageLeft, ref float ___m_damagePerHit)
     {

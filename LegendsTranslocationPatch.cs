@@ -22,6 +22,10 @@ internal static class LegendsTranslocationPatch
     private static Request pending;
     private static Player current;
     private static TranslocationMenu menu;
+    // The cast animation must not count as an attack when the answer arrives.
+    private static float castUntil;
+    private static float nextChannelEffect;
+    private static bool arriving;
 
     private sealed class Request
     {
@@ -81,9 +85,21 @@ internal static class LegendsTranslocationPatch
         {
             current = __instance;
             pending = null;
+            arriving = false;
             Incoming.Clear();
             Seen.Clear();
             CloseMenu();
+        }
+        if (pending != null && Time.time >= nextChannelEffect)
+        {
+            nextChannelEffect = Time.time + 1f;
+            MageVisuals.Spawn("fx_VL_ParticleLightSuction", __instance.GetCenterPoint());
+        }
+        if (arriving && !__instance.IsTeleporting())
+        {
+            arriving = false;
+            MageVisuals.Spawn("fx_VL_Replica", __instance.transform.position + Vector3.up * 0.6f);
+            MageVisuals.Spawn("fx_VL_Lightburst", __instance.GetCenterPoint());
         }
         if (pending != null && (Time.realtimeSinceStartup >= pending.Deadline || !Online(pending.Peer)))
             Cancel("Translocation request expired or target disconnected.");
@@ -115,7 +131,7 @@ internal static class LegendsTranslocationPatch
     {
         reason = player == null || player.IsDead() ? "Player is unavailable." :
             player.IsTeleporting() ? "Already teleporting." :
-            combat && (player.InAttack() || !player.CanSwitchPVP()) ? "Cannot use Translocation in combat." : null;
+            combat && (player.InAttack() && Time.time > castUntil || !player.CanSwitchPVP()) ? "Cannot use Translocation in combat." : null;
         return reason == null;
     }
 
@@ -163,6 +179,8 @@ internal static class LegendsTranslocationPatch
         package.Write(summon);
         package.Write(pending.Start);
         ZRoutedRpc.instance.InvokeRoutedRPC(peer, RpcRequest, package);
+        Cast(player);
+        nextChannelEffect = 0f;
         Message($"Request sent to {Name(peer)}. Block + Ability 2 cancels.");
     }
 
@@ -232,6 +250,8 @@ internal static class LegendsTranslocationPatch
                 Cancel("No safe destination or inventory cannot teleport."); return;
             }
             Charge(player);
+            Cast(player);
+            Depart(player);
             Message("Translocation successful.");
             return;
         }
@@ -261,6 +281,7 @@ internal static class LegendsTranslocationPatch
                       SafeReply(sender, anchor, destination) &&
                       Vector3.Distance(request.Start, anchor) <= 40f &&
                       player.TeleportTo(destination, rotation, true);
+        if (success) Depart(player);
         Incoming.Remove(id);
         var result = new ZPackage();
         result.Write(id);
@@ -278,6 +299,8 @@ internal static class LegendsTranslocationPatch
         if (success)
         {
             Charge(Player.m_localPlayer);
+            Cast(Player.m_localPlayer);
+            MageVisuals.Spawn("fx_VL_ParticleLightburst", Player.m_localPlayer.GetCenterPoint());
             Message("Summon successful.");
         }
         else Cancel("Summon failed.");
@@ -287,6 +310,19 @@ internal static class LegendsTranslocationPatch
     {
         var id = package.ReadString();
         if (Incoming.TryGetValue(id, out var request) && request.Peer == sender) Incoming.Remove(id);
+    }
+
+    private static void Cast(Player player)
+    {
+        castUntil = Time.time + 3f;
+        MageVisuals.Animate(player, "gpower");
+    }
+
+    private static void Depart(Player player)
+    {
+        arriving = true;
+        MageVisuals.Spawn("fx_VL_ReplicaCreate", player.GetCenterPoint());
+        MageVisuals.Spawn("fx_VL_ParticleLightburst", player.GetCenterPoint());
     }
 
     private static void Charge(Player player)

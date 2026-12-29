@@ -13,6 +13,7 @@ public static class LegendsStatePatch
     private const string ClassKey = "Perspex.Legends.Class";
     private static Player current;
     private static bool restored;
+    private static float nextSkillCheck;
     private static ValheimLegends.ValheimLegends.PlayerClass activeClass;
 
     internal static void Install(Harmony harmony)
@@ -92,7 +93,8 @@ public static class LegendsStatePatch
             restored = false;
             return;
         }
-        if (player != current) { current = player; restored = false; }
+        if (player != current) { current = player; restored = false; nextSkillCheck = 0f; }
+        CreateSkills(player);
         var state = ValheimLegends.ValheimLegends.vl_player;
         if (state == null || state.vl_name != player.GetPlayerName()) return;
         if (!restored)
@@ -112,6 +114,21 @@ public static class LegendsStatePatch
         }
         ClassChanged(player, state.vl_class);
         player.m_customData[ClassKey] = ((int)state.vl_class).ToString();
+    }
+
+    // Dekas creates its skills only when the profile is loaded from disk, and its abilities fail halfway if one is
+    // missing: Berserk started its cooldown and then did nothing. Reading a level creates the skill.
+    private static void CreateSkills(Player player)
+    {
+        if (Time.time < nextSkillCheck) return;
+        nextSkillCheck = Time.time + 1f;
+        var skills = player.GetSkills();
+        skills.GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill);
+        skills.GetSkillLevel(ValheimLegends.ValheimLegends.AbjurationSkill);
+        skills.GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill);
+        skills.GetSkillLevel(ValheimLegends.ValheimLegends.ConjurationSkill);
+        skills.GetSkillLevel(ValheimLegends.ValheimLegends.EvocationSkill);
+        skills.GetSkillLevel(ValheimLegends.ValheimLegends.IllusionSkill);
     }
 
     private static void ClassChanged(Player player, ValheimLegends.ValheimLegends.PlayerClass selected)
