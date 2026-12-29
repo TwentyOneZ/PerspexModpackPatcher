@@ -1,3 +1,13 @@
+<h3>Changelog 1.4.24</h3>
+<ul>
+<li><b>Duelist:</b> winning a Duel to the Death now always pays when you are within 70 meters of the creature. In multiplayer, the stake could be lost if another player's game was controlling the creature when it died.</li>
+<li><b>Duelist:</b> a duel is no longer lost when the creature goes out of range and comes back.</li>
+<li><b>Rogue:</b> Pickpocket now gives a third fewer coins when the creature is already alerted. Rob it with a sneak attack to get the full amount.</li>
+<li>PlantEasily is now turned off, and the server enforces it for every player. It planted 84 seeds at once with no skill, which made the Farming skill pointless. Planting several seeds at once with the Farming skill still works.</li>
+<li>The server moved to a new address. The connect button in the main menu already uses it.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.38. The server and every player should update together.</li>
+</ul>
+
 <h3>Changelog 1.4.23</h3>
 <ul>
 <li><b>Berserker:</b> Dash dealt 80% more damage than intended. It now deals 1x to 1.5x weapon damage, growing with Discipline (it was 1.35x to 2.25x), and costs 15 stamina instead of 25. This also applies to the Dash of the Druid's Fenring form. Berserk, Execute, Rage and critical hits still add to it.</li>

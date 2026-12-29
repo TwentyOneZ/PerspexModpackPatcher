@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.38 — 2026-12-29
+
+- Duelist: a Duel to the Death did not pay when another player's game controlled the creature at the moment it died. That game now tells the players within 70 m, and the Duelist receives the reward. A Duel of Mastery whose creature is killed first by another player's game now clears the Challenge cooldown too.
+- Duelist: duels are now kept by the creature's network id, so they survive the creature being unloaded and loaded again.
+- Rogue: Pickpocket gives 2/3 of the coins when the creature is already alerted. The full amount now needs a sneak attack.
+- PlantEasily is turned off in the modpack, and the server's sync policy enforces it (`advize.PlantEasily.General.ModActive`).
+
 ## 0.2.37 — 2026-12-28
 
 - Berserker's Dash used a 1.8 weapon coefficient instead of the 1.0 in the balance table. It now deals 1x to 1.5x weapon damage with Discipline (it was 1.35x to 2.25x), before Berserk, Execute, Rage and critical hits. It costs 15 stamina instead of 25, also in the Druid's Fenring form.

@@ -45,7 +45,10 @@ internal static class LegendsRogueSnatchPatch
                           shared.m_attachOverride != ItemDrop.ItemData.ItemType.Hands)) return;
         if (player.GetSEMan().GetStatusEffect("SE_VL_Rogue".GetStableHashCode()) is not SE_Rogue rogue ||
             rogue.hitCount <= 0) return;
-        var amount = Mathf.CeilToInt(UnityEngine.Random.Range(0.33f, 1f) *
+        // Same condition as the game's sneak attack: the creature is not alerted. This runs before the hit alerts it.
+        var ai = __instance.GetBaseAI();
+        var share = ai != null && ai.IsAlerted() ? 2f / 3f : 1f;
+        var amount = Mathf.CeilToInt(share * UnityEngine.Random.Range(0.33f, 1f) *
             (1f + LevelSystem.Instance.getAddCriticalChance() / 40f) *
             Mathf.Sqrt(__instance.GetMaxHealth()));
         if (!LegendsDuelistChallengePatch.AwardCoins(player, amount)) return;

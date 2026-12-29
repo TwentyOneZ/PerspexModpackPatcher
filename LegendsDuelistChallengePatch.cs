@@ -9,8 +9,12 @@ namespace PerspexModpackPatcher;
 
 internal static class LegendsDuelistChallengePatch
 {
-    private static readonly HashSet<int> Death = new();
-    private static readonly HashSet<int> Mastery = new();
+    private const string DeathRpc = "Perspex_DuelDeath";
+
+    // Creatures are kept by their network id, with the max health and name seen when challenged:
+    // the creature may already be gone from this game when the news of its death arrives.
+    private static readonly Dictionary<ZDOID, (float health, string name)> Death = new();
+    private static readonly Dictionary<ZDOID, (float health, string name)> Mastery = new();
     private static readonly int Mask = LayerMask.GetMask("Default", "static_solid", "Default_small",
         "piece_nonsolid", "terrain", "vehicle", "piece", "viewblock", "character", "character_net");
 
@@ -26,6 +30,19 @@ internal static class LegendsDuelistChallengePatch
             postfix: new HarmonyMethod(typeof(LegendsDuelistChallengePatch), nameof(AfterDeath)));
         harmony.Patch(AccessTools.Method(typeof(Player), "Update"),
             postfix: new HarmonyMethod(typeof(LegendsDuelistChallengePatch), nameof(ClearWhenNotDuelist)));
+        harmony.Patch(AccessTools.Method(typeof(Character), "Awake"),
+            postfix: new HarmonyMethod(typeof(LegendsDuelistChallengePatch), nameof(Register)));
+    }
+
+    private static void Register(Character __instance)
+    {
+        if (__instance is not Player player) return;
+        var view = player.GetComponent<ZNetView>();
+        if (view == null || !view.IsValid()) return;
+        view.Register<ZDOID>(DeathRpc, (sender, id) =>
+        {
+            if (player == Player.m_localPlayer) Finish(player, id);
+        });
     }
 
     private static void ClearWhenNotDuelist(Player __instance)
@@ -86,8 +103,9 @@ internal static class LegendsDuelistChallengePatch
             player.Message(MessageHud.MessageType.TopLeft, target.GetHoverName() + " is too far away to challenge!");
             return;
         }
-        var id = target.GetInstanceID();
-        if (Death.Contains(id) || Mastery.Contains(id))
+        var id = target.GetZDOID();
+        if (id.IsNone()) return;
+        if (Death.ContainsKey(id) || Mastery.ContainsKey(id))
         {
             player.Message(MessageHud.MessageType.TopLeft, target.GetHoverName() + " was already challenged!");
             return;
@@ -107,14 +125,16 @@ internal static class LegendsDuelistChallengePatch
         if (sound != null) UnityEngine.Object.Instantiate(sound, position, Quaternion.identity);
         var visual = ZNetScene.instance?.GetPrefab(rich ? "vfx_coin_pile_destroyed" : "vfx_coin_stack_destroyed");
         if (visual != null) UnityEngine.Object.Instantiate(visual, position, Quaternion.identity);
+        if (Death.Count + Mastery.Count >= 50) { Death.Clear(); Mastery.Clear(); }
+        var duel = (target.GetMaxHealth(), target.GetHoverName());
         if (!target.IsOwner() || UnityEngine.Random.value < 0.33f)
         {
-            Mastery.Add(id);
+            Mastery[id] = duel;
             player.Message(MessageHud.MessageType.Center, "Duel of Mastery!");
         }
         else
         {
-            Death.Add(id);
+            Death[id] = duel;
             player.Message(MessageHud.MessageType.Center, "Duel to the Death!");
         }
         var cooldown = ScriptableObject.CreateInstance<SE_Ability1_CD>();
@@ -123,40 +143,48 @@ internal static class LegendsDuelistChallengePatch
         player.RaiseSkill(ValheimLegends.ValheimLegends.DisciplineSkill, VL_Utility.GetQuickShotSkillGain);
         player.Message(MessageHud.MessageType.TopLeft,
             $"Challenged {target.GetHoverName()} to a duel worth {stake} coins!");
-        if (Death.Count + Mastery.Count > 50) { Death.Clear(); Mastery.Clear(); }
     }
 
     private static void OnHit(Character __instance, HitData hit)
     {
         if (__instance == null || hit?.GetAttacker() != Player.m_localPlayer || hit.m_ranged ||
-            !__instance.IsStaggering() || !Mastery.Remove(__instance.GetInstanceID())) return;
-        Reward(Player.m_localPlayer, __instance);
+            !__instance.IsStaggering() || !Mastery.Remove(__instance.GetZDOID(), out var duel)) return;
+        Reward(Player.m_localPlayer, duel);
     }
 
-    private static void BeforeDeath(Character __instance, ref bool __state) =>
-        __state = __instance != null && !__instance.IsDead() && __instance.GetHealth() <= 0f;
+    // The network id is read before the death, which may destroy the creature at once.
+    private static void BeforeDeath(Character __instance, ref ZDOID __state) =>
+        __state = __instance != null && !__instance.IsPlayer() && !__instance.IsDead() &&
+                  __instance.GetHealth() <= 0f && __instance.IsOwner() ? __instance.GetZDOID() : ZDOID.None;
 
-    private static void AfterDeath(Character __instance, bool __state)
+    // Only the game that controls the creature sees it die, and that may not be the Duelist's: tell the players nearby.
+    private static void AfterDeath(Character __instance, ZDOID __state)
     {
-        if (!__state || __instance == null || __instance.IsPlayer()) return;
-        var player = Player.m_localPlayer;
-        if (player == null || ValheimLegends.ValheimLegends.vl_player?.vl_class !=
-            ValheimLegends.ValheimLegends.PlayerClass.Duelist ||
-            Vector3.Distance(player.transform.position, __instance.transform.position) > 70f) return;
-        if (Death.Remove(__instance.GetInstanceID())) Reward(player, __instance);
-        else if (Mastery.Remove(__instance.GetInstanceID()))
+        if (__state.IsNone() || __instance == null) return;
+        foreach (var player in Player.GetAllPlayers())
+        {
+            if (player == null || Vector3.Distance(player.transform.position, __instance.transform.position) > 70f) continue;
+            if (player == Player.m_localPlayer) { Finish(player, __state); continue; }
+            var view = player.GetComponent<ZNetView>();
+            if (view != null && view.IsValid()) view.InvokeRPC(DeathRpc, __state);
+        }
+    }
+
+    private static void Finish(Player player, ZDOID id)
+    {
+        if (ValheimLegends.ValheimLegends.vl_player?.vl_class != ValheimLegends.ValheimLegends.PlayerClass.Duelist) return;
+        if (Death.Remove(id, out var duel)) Reward(player, duel);
+        else if (Mastery.Remove(id))
             player.GetSEMan().RemoveStatusEffect("SE_VL_Ability1_CD".GetStableHashCode(), false);
     }
 
-    private static void Reward(Player player, Character target)
+    private static void Reward(Player player, (float health, string name) duel)
     {
-        var baseReward = Mathf.Sqrt(target.GetMaxHealth());
-        var amount = Mathf.CeilToInt(baseReward *
+        var amount = Mathf.CeilToInt(Mathf.Sqrt(duel.health) *
             (2f + LevelSystem.Instance.getAddCriticalChance() / 40f));
         if (!AwardCoins(player, amount)) return;
         player.GetSEMan().RemoveStatusEffect("SE_VL_Ability1_CD".GetStableHashCode(), false);
-        player.Message(MessageHud.MessageType.TopLeft,
-            $"Spoiled {amount} coins from {target.GetHoverName()}!");
+        player.Message(MessageHud.MessageType.TopLeft, $"Spoiled {amount} coins from {duel.name}!");
     }
 
     internal static bool AwardCoins(Player player, int amount)
