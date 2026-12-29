@@ -133,8 +133,9 @@ internal static class LegendsMartialDamagePatch
     private static void Dash(Character target, HitData hit)
     {
         var caster = Player.m_localPlayer;
-        hit.m_damage = LegendsEconomyPatch.Physical(caster,
-            Skill(caster, ValheimLegends.ValheimLegends.DisciplineSkill), 50f, 1f,
+        // Both skill arguments at 50 are neutral, so the coefficient alone is the multiplier: 1x to 1.5x.
+        var skill = Mathf.Clamp(Skill(caster, ValheimLegends.ValheimLegends.DisciplineSkill), 0f, 100f);
+        hit.m_damage = LegendsEconomyPatch.Physical(caster, 50f, 50f, 1f + 0.005f * skill,
             VL_GlobalConfigs.c_berserkerDash);
         var berserk = caster.GetSEMan().GetStatusEffect("SE_VL_Berserk".GetStableHashCode()) as SE_Berserk;
         if (berserk != null) hit.ApplyModifier(berserk.damageModifier);

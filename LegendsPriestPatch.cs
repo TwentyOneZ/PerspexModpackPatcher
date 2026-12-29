@@ -19,10 +19,27 @@ internal static class LegendsPriestPatch
         harmony.Patch(AccessTools.Method(typeof(Class_Priest), "Process_Input"),
             prefix: new HarmonyMethod(typeof(LegendsPriestPatch), nameof(Vial)),
             transpiler: new HarmonyMethod(typeof(LegendsPriestPatch), nameof(DamageCalls)));
+        harmony.Patch(AccessTools.Method(typeof(Class_Priest), "Process_Input"),
+            prefix: new HarmonyMethod(typeof(LegendsPriestPatch), nameof(HealClock)));
         harmony.Patch(AccessTools.Method(typeof(Class_Priest), "HealNearbyPlayers"),
             prefix: new HarmonyMethod(typeof(LegendsPriestPatch), nameof(CorrectHealing)));
         harmony.Patch(AccessTools.PropertyGetter(typeof(VL_Utility), "GetHealCostPerUpdate"),
             prefix: new HarmonyMethod(typeof(LegendsPriestPatch), nameof(PerFrameCost)));
+    }
+
+    private static readonly FieldInfo HealCharging = AccessTools.Field(typeof(Class_Priest), "healCharging");
+    private static readonly FieldInfo HealCharge = AccessTools.Field(typeof(Class_Priest), "healChargeAmount");
+    private static float healClock;
+
+    // Dekas counts frames: one pulse every 60, while stamina is spent by time. The heal grew with the frame rate.
+    // The counter now follows the clock at 60 per second. Legends adds one after this and pulses at 60.
+    private static void HealClock()
+    {
+        if (!(bool)HealCharging.GetValue(null)) { healClock = 0f; return; }
+        if (!VL_Utility.Ability3_Input_Pressed) return;
+        healClock += Time.deltaTime * 60f;
+        HealCharge.SetValue(null, Mathf.Min(59, (int)healClock - 1));
+        if (healClock >= 60f) healClock -= 60f;
     }
 
     private static bool PerFrameCost(ref float __result)
@@ -36,12 +53,12 @@ internal static class LegendsPriestPatch
         if (healer != Player.m_localPlayer) return;
         var skill = healer.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill);
         if (VL_Utility.Ability3_Input_Down)
-            amount = LegendsEconomyPatch.Healing(15f, skill) * VL_GlobalConfigs.c_priestHeal;
+            amount = LegendsEconomyPatch.Healing(12f, skill) * VL_GlobalConfigs.c_priestHeal;
         else if (VL_Utility.Ability3_Input_Pressed)
         {
             var pulses = (int)HealCount.GetValue(null);
             var ratio = (pulses + skill * 0.3f) * 2f / (10f + skill);
-            amount = LegendsEconomyPatch.Healing(15f, skill) * ratio * VL_GlobalConfigs.c_priestHeal;
+            amount = LegendsEconomyPatch.Healing(8f, skill) * ratio * VL_GlobalConfigs.c_priestHeal;
         }
         else if (VL_Utility.Ability2_Input_Down)
             amount = LegendsEconomyPatch.Healing(5f, skill) * VL_GlobalConfigs.c_priestPurgeHeal;

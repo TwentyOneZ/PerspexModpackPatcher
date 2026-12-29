@@ -1,9 +1,9 @@
 <h3>Changelog 1.4.23</h3>
 <ul>
-<li><b>Berserker:</b> Dash dealt 80% more damage than intended. It now deals 0.75x to 1.25x weapon damage, growing with Discipline (it was 1.35x to 2.25x). Berserk, Execute, Rage and critical hits still add to it.</li>
+<li><b>Berserker:</b> Dash dealt 80% more damage than intended. It now deals 1x to 1.5x weapon damage, growing with Discipline (it was 1.35x to 2.25x), and costs 15 stamina instead of 25. This also applies to the Dash of the Druid's Fenring form. Berserk, Execute, Rage and critical hits still add to it.</li>
 <li><b>Berserker:</b> Dash now uses one Execute charge per enemy instead of two, and the last charge gives its bonus too.</li>
 <li><b>Berserker:</b> the damage bonus of Berserk was applied on top of itself in attacks that strike more than once, such as dual wielding or dual axes. Every strike now receives it once.</li>
-<li><b>Berserker:</b> Execute now deals 1.5x to 2x damage, growing with Discipline (it was 1.5x to 3x). It still doubles the damage against targets below 20% health.</li>
+<li><b>Berserker:</b> Execute now deals 1.6x to 2.5x damage, growing with Discipline (it was 1.5x to 3x), and costs 10 stamina instead of 20. It still doubles the damage against targets below 20% health.</li>
 <li><b>Berserker:</b> Berserk now adds 15% to 50% damage, growing with Alteration (it was 20% to 80%).</li>
 <li><b>Ranger:</b> Power Shot now deals 1.15x to 1.8x damage, growing with Discipline and Dexterity. At low levels it was making your shots weaker.</li>
 <li><b>Mage:</b> Blizzard deals twice as much damage.</li>
@@ -12,6 +12,11 @@
 <li><b>Monk:</b> Chi Slam's base damage was reduced by 40%. Chi Strike, Chi Slam and Chi Blast now give back 1 Chi at most, instead of 1 for each enemy hit.</li>
 <li><b>Priest, Druid and Shaman:</b> making a Spirit Binding Vial now starts its own cooldown, shown on screen as "Spirit Vial Cooldown". Heal, Regeneration and Shell stay available. The waiting time between vials is the same as before.</li>
 <li><b>Metavoker:</b> a Warp that hits no enemy now returns at most half of the stamina it spent. It could return more than it cost.</li>
+<li><b>Priest:</b> the pulses of Heal depended on the frame rate, so players with more FPS healed more for the same stamina. Heal now pulses once per second for everyone.</li>
+<li><b>Priest:</b> Heal was too strong. Its first touch heals 20% less and a full channel about 40% less than it did at 60 FPS.</li>
+<li><b>Druid:</b> Regeneration heals 25% more.</li>
+<li><b>Shaman:</b> Chain Healing now heals players first, then tames, starting with the most wounded, and skips anyone at full health.</li>
+<li><b>Enchanter:</b> the description of the Meadows buff now shows the real amount healed from damage dealt.</li>
 <li><b>All classes:</b> holding an ability key no longer counts as pressing it repeatedly. The Metavoker received "Not enough stamina to initiate Warp" while charging a long Warp, even with enough stamina.</li>
 <li>Updated the raven texts of the Berserker, Monk, Ranger, Mage, Metavoker, Priest, Druid and Shaman.</li>
 <li>Deer now show the exclamation mark when they are the target of a kill quest.</li>

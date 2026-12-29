@@ -250,7 +250,7 @@ internal static class LegendsEnvironmentPatch
         __instance.m_name = "Biome: Meadows";
         __instance.m_tooltip = $"Increases Carry Weight by {50f + amount:0}\n" +
             $"Regenerates {__instance.regenBonus:0.#} Health scaled by current Health every 5 seconds\n" +
-            "Heals 5% of damage dealt scaled by current Health.";
+            $"Heals {0.02f + 0.0002f * amount:P1} of damage dealt scaled by current Health.";
     }
 
     private static IEnumerable<CodeInstruction> MeadowsTick(IEnumerable<CodeInstruction> source)

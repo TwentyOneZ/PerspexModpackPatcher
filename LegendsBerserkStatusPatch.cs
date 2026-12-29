@@ -13,8 +13,8 @@ internal static class LegendsBerserkStatusPatch
     internal static void Install(Harmony harmony)
     {
         // Dekas: Execute 1.5x to 3x and Berserk 1.2x to 1.8x. They multiply each other and Rage.
-        Class_Berserker.execute_damagebonus = 1.5f;
-        Class_Berserker.execute_damagebonus_scaling = 0.005f;
+        Class_Berserker.execute_damagebonus = 1.6f;
+        Class_Berserker.execute_damagebonus_scaling = 0.009f;
         Class_Berserker.berserk_damagebonus_base = 1.15f;
         Class_Berserker.berserk_damagebonus_scaling = 0.0035f;
         harmony.Patch(AccessTools.Constructor(typeof(SE_Berserk)),

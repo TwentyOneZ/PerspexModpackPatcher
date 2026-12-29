@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using EpicMMOSystem;
 using HarmonyLib;
 using UnityEngine;
@@ -61,9 +62,12 @@ internal static class LegendsShamanPatch
 
         var nearby = new List<Character>();
         Character.GetCharactersInRange(player.transform.position, radius, nearby);
-        foreach (var target in nearby)
+        // Each target receives less than the one before: players first, then the most wounded.
+        foreach (var target in nearby
+                     .Where(target => !BaseAI.IsEnemy(target, player) && target.GetHealth() < target.GetMaxHealth())
+                     .OrderByDescending(target => target.IsPlayer())
+                     .ThenBy(target => target.GetHealthPercentage()).ToList())
         {
-            if (BaseAI.IsEnemy(target, player)) continue;
             target.Heal(amount);
             amount *= 0.7f;
         }

@@ -88,7 +88,7 @@ internal static class LegendsDruidPatch
                                                  LevelSystem.Instance.getAddMagicDamage() / 80f, 0f, 0.5f));
         var targets = new List<Character>();
         Character.GetCharactersInRange(player.GetCenterPoint(), 30f + 0.2f * boosted, targets);
-        var heal = LegendsEconomyPatch.Healing(2f, skill) * VL_GlobalConfigs.c_druidRegen;
+        var heal = LegendsEconomyPatch.Healing(2.5f, skill) * VL_GlobalConfigs.c_druidRegen;
         var cooldown = ScriptableObject.CreateInstance<SE_Ability1_CD>();
         cooldown.m_ttl = VL_Utility.GetRegenerationCooldownTime;
         effects.AddStatusEffect(cooldown);

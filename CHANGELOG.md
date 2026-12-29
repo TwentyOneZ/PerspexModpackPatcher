@@ -2,10 +2,10 @@
 
 ## 0.2.37 — 2026-12-28
 
-- Berserker's Dash used a 1.8 weapon coefficient instead of the 1.0 in the balance table. It now deals 0.75x to 1.25x weapon damage with Discipline (it was 1.35x to 2.25x), before Berserk, Execute, Rage and critical hits.
+- Berserker's Dash used a 1.8 weapon coefficient instead of the 1.0 in the balance table. It now deals 1x to 1.5x weapon damage with Discipline (it was 1.35x to 2.25x), before Berserk, Execute, Rage and critical hits. It costs 15 stamina instead of 25, also in the Druid's Fenring form.
 - Dash spent two Execute charges per enemy and gave no bonus on the last charge. It now spends one and always gives the bonus.
 - Berserk multiplied itself on every strike of the same attack. With two weapons or dual axes, the second strike received the bonus twice, and each further strike once more. Every strike now receives it once.
-- Execute now deals 1.5x to 2x damage with Discipline (it was 1.5x to 3x). The double damage against targets below 20% health is unchanged.
+- Execute now deals 1.6x to 2.5x damage with Discipline (it was 1.5x to 3x) and costs 10 stamina instead of 20. The double damage against targets below 20% health is unchanged.
 - Berserk now adds 15% to 50% damage with Alteration (it was 20% to 80%).
 - Monk: Chi Slam's coefficient went from 2.5 to 1.5. Height still adds to it.
 - Monk: Chi Strike, Chi Slam and Chi Blast give back 1 Chi at most. They gave 1 per enemy hit, so they were free against three or more. Flying Kick, which costs no Chi, is unchanged.
@@ -13,6 +13,11 @@
 - Mage: Blizzard's coefficient went from 0.10 to 0.20 per hit.
 - Priest, Druid and Shaman: making a Spirit Binding Vial starts its own cooldown, shown as a "Spirit Vial Cooldown" status with the time left. It no longer puts Heal, Regeneration or Shell on a long cooldown, and can be made while they recharge. The duration is the same.
 - Metavoker: a Warp that hits no enemy returns at most half of the stamina it spent. It returned 1.5 per unused metre, more than the charge cost.
+- Priest: the Heal pulses followed the frame rate, so the same stamina healed twice as much at 120 FPS as at 60. There is now one pulse per second.
+- Priest: Heal's first touch went from a base of 15 to 12 and its pulses from 15 to 8, about 40% less in a full channel at 60 FPS.
+- Druid: Regeneration heals 25% more.
+- Shaman: Chain Healing skips targets at full health and heals players first, then tames, the most wounded first. It followed the game's internal order.
+- Enchanter: the Meadows buff now shows its real healing from damage dealt, instead of a fixed 5%.
 - All classes: holding an ability key no longer counts as pressing it again and again. Legends reads one-letter hotkeys from the typed text, where the system repeats a held key. A long Warp showed "Not enough stamina to initiate Warp" with enough stamina, and abilities could start again on their own when the cooldown ended.
 - Updated the raven texts of the Berserker, Monk, Ranger, Mage, Metavoker, Priest, Druid and Shaman.
 - Monk: Iron Fist replaced the damage of every bare-handed Chi ability with that of a plain punch. Chi Strike, Chi Slam, Chi Blast and Flying Kick now use their own coefficients, attributes, held Chi and height over the Iron Fist damage. Fist weapons keep their damage.

@@ -54,9 +54,9 @@ internal static class LegendsEconomyPatch
         ["Enrage"] = (25f, 60f, 1.8f),
         ["SpiritBomb"] = (15f, 30f, 1.8f),
         ["Shell"] = (25f, 120f, 1.8f),
-        ["Dash"] = (25f, 10f, 0.5f),
+        ["Dash"] = (15f, 10f, 0.5f),
         ["Berserk"] = (0f, 60f, 2.7f),
-        ["Execute"] = (20f, 60f, 2.4f),
+        ["Execute"] = (10f, 60f, 2.4f),
         ["PowerShot"] = (10f, 60f, 1.5f),
         ["ShadowStalk"] = (15f, 45f, 3f),
         ["SummonWolf"] = (30f, 600f, 27f)
