@@ -33,6 +33,9 @@
 <li>Kill quests now count the creature for the player who killed it. In multiplayer, the kill could go to another nearby player.</li>
 <li>The stars of creatures show their special effect by color again: white for Splitting (splits in two when it dies), red for Aggressive, magenta for Quick, green for Regenerating, cyan for Curious and blue for Armored. BetterUI was painting them all yellow.</li>
 <li>Updated the integrated PerspexModpackPatcher to 0.2.37. The server and every player should update together.</li>
+<li><b>Metavoker:</b> the illusions of Replica deal 60% less damage. An old setting made them hit five times harder than intended; they now hit twice as hard as the base formula.</li>
+<li>Updated AAA Crafting to 2.1.13. Its new option Separate Styles can bring back the vanilla style button for shields and capes. The default is unchanged.</li>
+<li>Updated AzuAreaRepair to 1.1.9. It no longer shows the missing crafting station message for pieces that did not need repair, and repairing in an area now uses the same stamina as building.</li>
 </ul>
 
 <h3>Changelog 1.4.22</h3>
