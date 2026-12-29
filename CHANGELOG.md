@@ -7,6 +7,11 @@
 - Berserk multiplied itself on every strike of the same attack. With two weapons or dual axes, the second strike received the bonus twice, and each further strike once more. Every strike now receives it once.
 - Execute now deals 1.6x to 2.5x damage with Discipline (it was 1.5x to 3x) and costs 10 stamina instead of 20. The double damage against targets below 20% health is unchanged.
 - Berserk now adds 15% to 50% damage with Alteration (it was 20% to 80%).
+- Berserker: the bonuses of Execute, Berserk and Rage now add up instead of multiplying each other. Dash and the double damage below 20% health still multiply.
+- Duelist: Riposte's coefficient went from 1.1 to 2, Seismic Slash's from 0.9 to 1.5 and Coin Shot's from 0.7 to 1.
+- Duelist and Enchanter: Coin Shot and Weaken spent 0.5 more stamina per skill level than listed. They now spend the listed cost.
+- Monk: fist weapons gain up to 40% damage from level 30 to 100, and 30% of each hit as spirit damage. They received a fixed spirit damage per hit, useless against most living creatures.
+- Monk: bare-handed base damage went from 4 + 0.9 per level to 10 times the square root of the level, and its spirit share from 40% to 20%.
 - Monk: Chi Slam's coefficient went from 2.5 to 1.5. Height still adds to it.
 - Monk: Chi Strike, Chi Slam and Chi Blast give back 1 Chi at most. They gave 1 per enemy hit, so they were free against three or more. Flying Kick, which costs no Chi, is unchanged.
 - Ranger: Power Shot deals 1.15x to 1.8x damage with Discipline and Dexterity. It started at 0.65x, so it lowered the damage until both were around 37.

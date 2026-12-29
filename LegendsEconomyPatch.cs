@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Reflection.Emit;
 using EpicMMOSystem;
 using HarmonyLib;
 using UnityEngine;
@@ -67,6 +68,9 @@ internal static class LegendsEconomyPatch
         var warpDrain = AccessTools.PropertyGetter(typeof(VL_Utility), "GetWarpCostPerUpdate");
         if (warpDrain == null) throw new MissingMethodException("Dekas Warp drain getter missing");
         harmony.Patch(warpDrain, prefix: new HarmonyMethod(typeof(LegendsEconomyPatch), nameof(WarpDrain)));
+        foreach (var type in new[] { typeof(Class_Duelist), typeof(Class_Enchanter) })
+            harmony.Patch(AccessTools.Method(type, "Process_Input"),
+                transpiler: new HarmonyMethod(typeof(LegendsEconomyPatch), nameof(NoHiddenCost)));
         foreach (var pair in Costs)
         {
             var getter = AccessTools.PropertyGetter(typeof(VL_Utility), "Get" + pair.Key + "Cost");
@@ -89,6 +93,26 @@ internal static class LegendsEconomyPatch
                 var method = AccessTools.Method(typeof(VL_Utility), "Get" + ability + kind, new[] { typeof(Player) });
                 if (method != null) harmony.Patch(method, prefix: new HarmonyMethod(typeof(LegendsEconomyPatch), nameof(AbilityMethod)));
             }
+    }
+
+    // Coin Shot and Weaken check their listed cost, but then spend 0.5 more per skill level.
+    private static IEnumerable<CodeInstruction> NoHiddenCost(IEnumerable<CodeInstruction> source)
+    {
+        var code = new List<CodeInstruction>(source);
+        var count = 0;
+        for (var i = 4; i < code.Count; i++)
+        {
+            if (code[i].operand is not MethodInfo { Name: "UseStamina" }) continue;
+            for (var j = i - 1; j >= i - 4; j--)
+                if (code[j].opcode == OpCodes.Ldc_R4 && code[j].operand is 0.5f)
+                {
+                    code[j].operand = 0f;
+                    count++;
+                    break;
+                }
+        }
+        if (count != 1) throw new InvalidOperationException($"Unexpected Dekas hidden stamina costs: {count}");
+        return code;
     }
 
     private static bool WarpDrain(ref float __result)

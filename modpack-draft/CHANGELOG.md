@@ -7,6 +7,11 @@
 <li><b>Berserker:</b> Berserk now adds 15% to 50% damage, growing with Alteration (it was 20% to 80%).</li>
 <li><b>Ranger:</b> Power Shot now deals 1.15x to 1.8x damage, growing with Discipline and Dexterity. At low levels it was making your shots weaker.</li>
 <li><b>Mage:</b> Blizzard deals twice as much damage.</li>
+<li><b>Berserker:</b> the bonuses of Execute, Berserk and Rage now add up instead of multiplying each other. Using all of them at high level dealt far too much damage.</li>
+<li><b>Duelist:</b> Riposte deals about 80% more damage, Seismic Slash 65% more and Coin Shot 40% more. Parrying well is now what makes the class strong.</li>
+<li><b>Duelist and Enchanter:</b> Coin Shot and Weaken spent much more stamina than listed at high skill levels. They now spend only the listed cost.</li>
+<li><b>Monk:</b> fist weapons deal more damage from level 30 on, up to 40% more at level 100, and 30% of each hit is added as spirit damage, which hurts the undead.</li>
+<li><b>Monk:</b> bare hands are stronger at low levels, and less of their damage is spirit, which most living creatures ignore.</li>
 <li><b>Monk:</b> with bare hands, every Chi ability dealt the damage of a plain punch. Chi Strike, Chi Slam, Chi Blast and Flying Kick now have their own damage. Chi Slam gets stronger with height, and Chi Blast with the Chi you hold. Each contact of the Flying Kick is weaker than before, because it hits the same enemy several times.</li>
 <li><b>Monk:</b> Chi Strike hit the aimed enemy twice. It now hits each enemy once, and gives back 1 Chi for it instead of 2.</li>
 <li><b>Monk:</b> Chi Slam's base damage was reduced by 40%. Chi Strike, Chi Slam and Chi Blast now give back 1 Chi at most, instead of 1 for each enemy hit.</li>

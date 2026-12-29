@@ -96,7 +96,7 @@ internal static class LegendsRipostePatch
         {
             hit.m_damage = LegendsEconomyPatch.Physical(defender,
                 defender.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill),
-                LevelSystem.Instance.getParameter(Parameter.Special), 1.10f,
+                LevelSystem.Instance.getParameter(Parameter.Special), 2f,
                 VL_GlobalConfigs.c_duelistRiposte);
             hit.m_pushForce = pushForce;
             hit.m_dir = defender.transform.position - target.transform.position;

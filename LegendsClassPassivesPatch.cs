@@ -27,7 +27,11 @@ internal static class LegendsClassPassivesPatch
                 var config = VL_GlobalConfigs.c_berserkerBonusDamage;
                 var original = 1f + (1f - health) * 0.4f * config;
                 var local = Mathf.Clamp(1f + (1f - Mathf.Sqrt(health)) * config, 1f, 2f);
-                if (original > 0f) hit.ApplyModifier(local / original);
+                // Execute, Berserk and Rage add up instead of multiplying each other: replace the product by the sum.
+                var execute = LegendsExecutePatch.HitBonus;
+                var berserk = LegendsBerserkStatusPatch.HitBonus;
+                var product = original * execute * berserk;
+                if (product > 0f) hit.ApplyModifier((execute + berserk + local - 2f) / product);
                 break;
             case ValheimLegends.ValheimLegends.PlayerClass.Priest:
                 if (weapon?.m_shared?.m_skillType != Skills.SkillType.Clubs || hit.m_skill != Skills.SkillType.Clubs)

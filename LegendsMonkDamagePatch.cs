@@ -58,15 +58,19 @@ internal static class LegendsMonkDamagePatch
     {
         RoguePoison(hit);
         if (!Eligible(hit, out var player)) return;
-        var baseDamage = FistPower(player);
-        if (!BareHanded(player)) hit.m_damage.m_spirit += baseDamage * 0.4f;
+        if (!BareHanded(player))
+        {
+            // No fist weapon exists between Blackmetal and Gold: the passive makes up for it from level 30 to 100.
+            hit.ApplyModifier(1f + 0.4f * Mathf.Clamp01((LevelSystem.Instance.getLevel() - 30f) / 70f));
+            hit.m_damage.m_spirit += hit.GetTotalDamage() * 0.3f;
+        }
         // Chi abilities already carry their own share of the fist power (AbilityDamage).
         else if (hit.m_skill != ValheimLegends.ValheimLegends.DisciplineSkill)
-            hit.m_damage = Split(baseDamage);
+            hit.m_damage = Split(FistPower(player));
     }
 
     private static HitData.DamageTypes Split(float damage) =>
-        new HitData.DamageTypes { m_blunt = damage * 0.6f, m_spirit = damage * 0.4f };
+        new HitData.DamageTypes { m_blunt = damage * 0.8f, m_spirit = damage * 0.2f };
 
     private static bool BareHanded(Player player)
     {
@@ -79,7 +83,7 @@ internal static class LegendsMonkDamagePatch
         var level = LevelSystem.Instance;
         var unarmed = player.GetSkills().GetSkillLevel(Skills.SkillType.Unarmed);
         var discipline = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill);
-        return (4f + 0.9f * level.getLevel()) *
+        return 10f * Mathf.Sqrt(level.getLevel()) *
                (0.75f + 0.005f * Mathf.Clamp(unarmed, 0f, 100f)) *
                (0.75f + 0.005f * Mathf.Clamp(discipline, 0f, 100f)) *
                (1f + level.getAddPhysicDamage() / 100f);

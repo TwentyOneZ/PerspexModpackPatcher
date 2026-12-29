@@ -11,6 +11,9 @@ internal static class LegendsExecutePatch
 {
     private const short Marker = 0x4000;
 
+    // Execute multiplier of the hit being dealt. The status may be gone by the time the class passives run.
+    internal static float HitBonus = 1f;
+
     internal static void Install(Harmony harmony)
     {
         var nested = typeof(ValheimLegends.ValheimLegends).GetNestedType("VL_Damage_Patch",
@@ -61,8 +64,10 @@ internal static class LegendsExecutePatch
 
     private static void MarkExecute(ref HitData hit)
     {
+        HitBonus = 1f;
         if (!IsWeaponHit(hit) || hit.GetAttacker() is not Player attacker ||
-            !attacker.GetSEMan().HaveStatusEffect("SE_VL_Execute".GetStableHashCode())) return;
+            attacker.GetSEMan().GetStatusEffect("SE_VL_Execute".GetStableHashCode()) is not SE_Execute execute) return;
+        HitBonus = execute.damageBonus;
         hit.m_toolTier = (short)(hit.m_toolTier | Marker);
     }
 

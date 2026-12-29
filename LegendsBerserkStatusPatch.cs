@@ -12,7 +12,7 @@ internal static class LegendsBerserkStatusPatch
 {
     internal static void Install(Harmony harmony)
     {
-        // Dekas: Execute 1.5x to 3x and Berserk 1.2x to 1.8x. They multiply each other and Rage.
+        // Dekas: Execute 1.5x to 3x and Berserk 1.2x to 1.8x. LegendsClassPassivesPatch adds them to Rage.
         Class_Berserker.execute_damagebonus = 1.6f;
         Class_Berserker.execute_damagebonus_scaling = 0.009f;
         Class_Berserker.berserk_damagebonus_base = 1.15f;
@@ -34,9 +34,24 @@ internal static class LegendsBerserkStatusPatch
 
     // Dekas multiplies the attack's own multiplier by Berserk on every strike and never undoes it. An attack that
     // strikes more than once (dual wield, dual axes) applied Berserk again on top of itself at each strike.
-    private static void BeforeMelee(float ___m_damageMultiplier, out float __state) => __state = ___m_damageMultiplier;
+    private static void BeforeMelee(Humanoid ___m_character, float ___m_damageMultiplier, out float __state)
+    {
+        __state = ___m_damageMultiplier;
+        if (___m_character == Player.m_localPlayer) HitBonus = Bonus(___m_character);
+    }
 
-    private static void AfterMelee(ref float ___m_damageMultiplier, float __state) => ___m_damageMultiplier = __state;
+    private static void AfterMelee(Humanoid ___m_character, ref float ___m_damageMultiplier, float __state)
+    {
+        ___m_damageMultiplier = __state;
+        if (___m_character == Player.m_localPlayer) HitBonus = 1f;
+    }
+
+    // Berserk multiplier already inside the hits being dealt: melee attacks and Dash only.
+    internal static float HitBonus = 1f;
+
+    internal static float Bonus(Character character) =>
+        character != null && character.GetSEMan().GetStatusEffect("SE_VL_Berserk".GetStableHashCode()) is SE_Berserk berserk
+            ? berserk.damageModifier : 1f;
 
     private static void Defaults(SE_Berserk __instance)
     {

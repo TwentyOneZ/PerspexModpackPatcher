@@ -98,7 +98,7 @@ internal static class LegendsMartialDamagePatch
     {
         var caster = Player.m_localPlayer;
         var school = Skill(caster, ValheimLegends.ValheimLegends.DisciplineSkill);
-        var factor = (0.75f + 0.005f * Mathf.Clamp(school, 0f, 100f)) * 0.90f *
+        var factor = (0.75f + 0.005f * Mathf.Clamp(school, 0f, 100f)) * 1.5f *
                      VL_GlobalConfigs.g_DamageModifer * VL_GlobalConfigs.c_duelistSeismicSlash;
         hit.m_damage = LegendsEconomyPatch.WeaponDamage(caster);
         hit.m_damage.Modify(factor);
@@ -113,7 +113,7 @@ internal static class LegendsMartialDamagePatch
         var caster = (Player)owner;
         hit.m_damage = LegendsEconomyPatch.Physical(caster,
             Skill(caster, ValheimLegends.ValheimLegends.DisciplineSkill),
-            LevelSystem.Instance.getParameter(Parameter.Agility), 0.70f, VL_GlobalConfigs.c_duelistHipShot);
+            LevelSystem.Instance.getParameter(Parameter.Agility), 1f, VL_GlobalConfigs.c_duelistHipShot);
         hit.SetAttacker(owner);
         projectile.Setup(owner, velocity, noise, hit, item, ammo);
     }
@@ -137,9 +137,11 @@ internal static class LegendsMartialDamagePatch
         var skill = Mathf.Clamp(Skill(caster, ValheimLegends.ValheimLegends.DisciplineSkill), 0f, 100f);
         hit.m_damage = LegendsEconomyPatch.Physical(caster, 50f, 50f, 1f + 0.005f * skill,
             VL_GlobalConfigs.c_berserkerDash);
-        var berserk = caster.GetSEMan().GetStatusEffect("SE_VL_Berserk".GetStableHashCode()) as SE_Berserk;
-        if (berserk != null) hit.ApplyModifier(berserk.damageModifier);
+        var berserk = LegendsBerserkStatusPatch.Bonus(caster);
+        hit.ApplyModifier(berserk);
         hit.SetAttacker(caster);
-        target.Damage(hit);
+        LegendsBerserkStatusPatch.HitBonus = berserk;
+        try { target.Damage(hit); }
+        finally { LegendsBerserkStatusPatch.HitBonus = 1f; }
     }
 }
