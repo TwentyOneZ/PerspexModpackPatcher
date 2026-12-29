@@ -8,6 +8,11 @@
 - Execute now deals 1.6x to 2.5x damage with Discipline (it was 1.5x to 3x) and costs 10 stamina instead of 20. The double damage against targets below 20% health is unchanged.
 - Berserk now adds 15% to 50% damage with Alteration (it was 20% to 80%).
 - Berserker: the bonuses of Execute, Berserk and Rage now add up instead of multiplying each other. Dash and the double damage below 20% health still multiply.
+- Dual wield: a pair of weapons deals about 10% more damage than one, at any skill. The second weapon reached 153% of its damage with the DualWield skill, so a pair dealt up to 2.5 times as much. It now follows the game's skill curve, and each weapon deals 57% (axes), 59% (swords), 60% (clubs) or 65% (knives).
+- Dual wield: a swing costs 1.2 times the stamina of a swing with one weapon, instead of about 23 for any weapon. Special attacks scale with the weapon. Berserkers, and Rogues with two knives, pay 30% less; their discount was 70%.
+- Abilities that add the damage of both weapons count 55% of each.
+- Rogue: Venom and Poison Bomb add up with each hit. The game's poison only replaces what is left, so they were worth almost nothing. Venom carries a quarter of its former damage per hit, and less with two knives.
+- Rogue: knives gain up to 60% damage from level 30 to 100.
 - Valkyrie: Leap's and Harpoon Pull's coefficients went from 0.75 to 1.25, and Shield Release's from 0.22 to 0.5 per charge, now 75% frost and 25% spirit instead of half each.
 - Duelist: Riposte's coefficient went from 1.1 to 2, Seismic Slash's from 0.9 to 1.5 and Coin Shot's from 0.7 to 1.
 - Duelist and Enchanter: Coin Shot and Weaken spent 0.5 more stamina per skill level than listed. They now spend the listed cost.

@@ -212,7 +212,10 @@ internal static class LegendsEconomyPatch
         if (player.LeftItem?.m_shared.m_itemType == ItemDrop.ItemData.ItemType.OneHandedWeapon &&
             player.RightItem?.m_shared.m_itemType == ItemDrop.ItemData.ItemType.OneHandedWeapon &&
             player.LeftItem != player.GetCurrentWeapon())
+        {
             damage.Add(player.LeftItem.GetDamage());
+            damage.Modify(LegendsDualWieldBalancePatch.AbilityShare);
+        }
         return damage;
     }
 }

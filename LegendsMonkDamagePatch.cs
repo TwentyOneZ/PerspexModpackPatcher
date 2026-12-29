@@ -104,6 +104,12 @@ internal static class LegendsMonkDamagePatch
     {
         if (hit?.GetAttacker() is not Player player || player != Player.m_localPlayer ||
             !player.GetSEMan().HaveStatusEffect("SE_VL_Rogue".GetStableHashCode())) return;
+        if (hit.m_damage.m_blunt + hit.m_damage.m_slash + hit.m_damage.m_pierce <= 0f)
+        {
+            // Poison Bomb: it adds up like Venom, but does not carry Venom itself.
+            if (hit.m_damage.m_poison > 0f) LegendsVenomPatch.Mark(hit);
+            return;
+        }
         var right = player.GetCurrentWeapon()?.m_shared;
         var left = Traverse.Create(player).Field("m_leftItem").GetValue<ItemDrop.ItemData>()?.m_shared;
         if (right == null ||
@@ -115,7 +121,11 @@ internal static class LegendsMonkDamagePatch
         var level = LevelSystem.Instance;
         var alteration = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill) *
             (1f + Mathf.Clamp(level.getAddCriticalChance() / 40f + level.getAddMagicDamage() / 80f, 0f, 0.5f));
-        hit.m_damage.m_poison += 0.5f * level.getLevel() * (1f + alteration / 80f);
+        // Few knives exist between Blackmetal and Gold: the passive makes up for it from level 30 to 100.
+        hit.ApplyModifier(1f + 0.6f * Mathf.Clamp01((level.getLevel() - 30f) / 70f));
+        // Venom adds up on the target. A pair of knives hits more often, so each hit carries less.
+        hit.m_damage.m_poison += 0.125f * level.getLevel() * (1f + alteration / 80f) * (left == null ? 1f : 0.6f);
+        LegendsVenomPatch.Mark(hit);
         player.RaiseSkill(ValheimLegends.ValheimLegends.AlterationSkill,
             0.001f * VL_GlobalConfigs.g_SkillGainModifer * (1f + level.getAddMagicDamage() / 16f));
     }
