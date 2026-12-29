@@ -18,6 +18,8 @@ internal static class LegendsCasterDamagePatch
         harmony.Patch(AccessTools.Method(typeof(Class_Metavoker), "Execute_Attack"),
             transpiler: new HarmonyMethod(typeof(LegendsCasterDamagePatch), nameof(MetavokerAttackCalls)));
         harmony.Patch(AccessTools.Method(typeof(Class_Metavoker), "Process_Input"),
+            prefix: new HarmonyMethod(typeof(LegendsCasterDamagePatch), nameof(WarpStart)) { priority = Priority.Last },
+            postfix: new HarmonyMethod(typeof(LegendsCasterDamagePatch), nameof(WarpEnd)),
             transpiler: new HarmonyMethod(typeof(LegendsCasterDamagePatch), nameof(MetavokerInputCalls)));
     }
 
@@ -28,7 +30,42 @@ internal static class LegendsCasterDamagePatch
         Replace(instructions, nameof(ForceWave), nameof(Reflect), 1, 1);
 
     private static IEnumerable<CodeInstruction> MetavokerInputCalls(IEnumerable<CodeInstruction> instructions) =>
-        Replace(instructions, nameof(Warp), nameof(Light), 1, 2);
+        LimitRefund(Replace(instructions, nameof(Warp), nameof(Light), 1, 2));
+
+    private static float warpSpent;
+
+    private static void WarpStart(Player player, out float __state)
+    {
+        __state = player.GetStamina();
+        if (!ValheimLegends.ValheimLegends.isChanneling) warpSpent = 0f;
+    }
+
+    private static void WarpEnd(Player player, float __state)
+    {
+        if (ValheimLegends.ValheimLegends.isChanneling) warpSpent += Mathf.Max(0f, __state - player.GetStamina());
+    }
+
+    private static IEnumerable<CodeInstruction> LimitRefund(IEnumerable<CodeInstruction> instructions)
+    {
+        var count = 0;
+        foreach (var instruction in instructions)
+        {
+            if (instruction.operand is MethodInfo { Name: nameof(Character.AddStamina) } method &&
+                typeof(Character).IsAssignableFrom(method.DeclaringType))
+            {
+                instruction.opcode = OpCodes.Call;
+                instruction.operand = AccessTools.Method(typeof(LegendsCasterDamagePatch), nameof(WarpRefund));
+                count++;
+            }
+            yield return instruction;
+        }
+        if (count != 1) throw new InvalidOperationException($"Unexpected Dekas Warp refunds: {count}");
+    }
+
+    // Dekas returns 1.5 stamina per unused metre, made for a charge that cost four times as much.
+    // It paid back more than the Warp had spent.
+    private static void WarpRefund(Character player, float amount) =>
+        player.AddStamina(Mathf.Min(amount, warpSpent * 0.5f));
 
     private static IEnumerable<CodeInstruction> Replace(IEnumerable<CodeInstruction> instructions,
         string directName, string setupName, int expectedDirect, int expectedSetup)

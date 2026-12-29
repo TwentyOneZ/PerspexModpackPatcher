@@ -12,7 +12,9 @@
 - Ranger: Power Shot deals 1.15x to 1.8x damage with Discipline and Dexterity. It started at 0.65x, so it lowered the damage until both were around 37.
 - Mage: Blizzard's coefficient went from 0.10 to 0.20 per hit.
 - Priest, Druid and Shaman: making a Spirit Binding Vial starts its own cooldown, shown as a "Spirit Vial Cooldown" status with the time left. It no longer puts Heal, Regeneration or Shell on a long cooldown, and can be made while they recharge. The duration is the same.
-- Updated the raven texts of the Berserker, Monk, Ranger, Mage, Priest, Druid and Shaman.
+- Metavoker: a Warp that hits no enemy returns at most half of the stamina it spent. It returned 1.5 per unused metre, more than the charge cost.
+- All classes: holding an ability key no longer counts as pressing it again and again. Legends reads one-letter hotkeys from the typed text, where the system repeats a held key. A long Warp showed "Not enough stamina to initiate Warp" with enough stamina, and abilities could start again on their own when the cooldown ended.
+- Updated the raven texts of the Berserker, Monk, Ranger, Mage, Metavoker, Priest, Druid and Shaman.
 - Monk: Iron Fist replaced the damage of every bare-handed Chi ability with that of a plain punch. Chi Strike, Chi Slam, Chi Blast and Flying Kick now use their own coefficients, attributes, held Chi and height over the Iron Fist damage. Fist weapons keep their damage.
 - Monk: Chi Strike hit the aimed enemy twice, and gave Chi back twice. It now hits each enemy once.
 - Marketplace: kill quest targets that are not humanoids, such as the Deer, now show the quest mark.

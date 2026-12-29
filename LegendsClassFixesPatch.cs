@@ -28,6 +28,11 @@ internal static class LegendsClassFixesPatch
         harmony.Patch(AccessTools.Method(typeof(Character), nameof(Character.Damage), new[] { typeof(HitData) }),
             prefix: new HarmonyMethod(typeof(LegendsClassFixesPatch), nameof(FistMinimum)) { priority = Priority.First });
         harmony.Patch(release, postfix: new HarmonyMethod(typeof(LegendsClassFixesPatch), nameof(MissedRelease)));
+        var hotkey = AccessTools.Method(typeof(VL_Utility), "GetHotkeyDown", new[] { typeof(string) });
+        if (hotkey == null) throw new MissingMethodException("Dekas 0.7.10 hotkey helper missing");
+        harmony.Patch(AccessTools.Method(typeof(Player), "Update"),
+            prefix: new HarmonyMethod(typeof(LegendsClassFixesPatch), nameof(TrackKeys)) { priority = Priority.First });
+        harmony.Patch(hotkey, postfix: new HarmonyMethod(typeof(LegendsClassFixesPatch), nameof(IgnoreKeyRepeat)));
         harmony.Patch(AccessTools.Method(typeof(Class_Enchanter), "Process_Input"),
             prefix: new HarmonyMethod(typeof(LegendsClassFixesPatch), nameof(CancelledCharge)) { priority = Priority.First });
         foreach (var method in new[] { "Execute_Attack", "Process_Input" })
@@ -79,6 +84,36 @@ internal static class LegendsClassFixesPatch
     {
         if (__0 != null && !__0.IsPlayer() && __1?.GetAttacker() is Player &&
             __0.GetSEMan()?.HaveStatusEffect("SE_VL_Charm".GetStableHashCode()) == true) __0.SetTamed(false);
+    }
+
+    private static readonly Dictionary<string, int> KeyFrames = new();
+    private static int anyKeyFrame = -10;
+
+    private static void TrackKeys(Player __instance)
+    {
+        if (__instance != Player.m_localPlayer || !Input.anyKeyDown) return;
+        anyKeyFrame = Time.frameCount;
+        foreach (var setting in new[] { ValheimLegends.ValheimLegends.Ability1_Hotkey,
+                     ValheimLegends.ValheimLegends.Ability2_Hotkey, ValheimLegends.ValheimLegends.Ability3_Hotkey })
+            if (KeyName(setting?.Value) is { } key && Input.GetKeyDown(key)) KeyFrames[key] = Time.frameCount;
+    }
+
+    private static string KeyName(string hotkey)
+    {
+        var key = hotkey?.Trim().ToLowerInvariant();
+        return key?.Length == 1 && (key[0] is >= 'a' and <= 'z' or >= '0' and <= '9') ? key : null;
+    }
+
+    // Legends reads one-letter hotkeys from the typed text, where the system repeats a held key. Each repeat
+    // counted as a new press: a long Warp tried to start again and reported missing stamina.
+    // Unity can name a letter by its physical position, so other layouts fall back to any key press.
+    private static void IgnoreKeyRepeat(string __0, ref bool __result)
+    {
+        if (!__result || __0?.Trim().Length != 1) return;
+        var frame = KeyName(__0) is { } key && Input.GetKey(key)
+            ? KeyFrames.TryGetValue(key, out var pressed) ? pressed : -10
+            : anyKeyFrame;
+        if (Time.frameCount - frame > 1) __result = false;
     }
 
     // The key can be released while a menu blocks the abilities, which left Zone Charge unusable until relog.

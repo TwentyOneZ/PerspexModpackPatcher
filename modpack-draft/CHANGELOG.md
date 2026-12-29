@@ -11,7 +11,9 @@
 <li><b>Monk:</b> Chi Strike hit the aimed enemy twice. It now hits each enemy once, and gives back 1 Chi for it instead of 2.</li>
 <li><b>Monk:</b> Chi Slam's base damage was reduced by 40%. Chi Strike, Chi Slam and Chi Blast now give back 1 Chi at most, instead of 1 for each enemy hit.</li>
 <li><b>Priest, Druid and Shaman:</b> making a Spirit Binding Vial now starts its own cooldown, shown on screen as "Spirit Vial Cooldown". Heal, Regeneration and Shell stay available. The waiting time between vials is the same as before.</li>
-<li>Updated the raven texts of the Berserker, Monk, Ranger, Mage, Priest, Druid and Shaman.</li>
+<li><b>Metavoker:</b> a Warp that hits no enemy now returns at most half of the stamina it spent. It could return more than it cost.</li>
+<li><b>All classes:</b> holding an ability key no longer counts as pressing it repeatedly. The Metavoker received "Not enough stamina to initiate Warp" while charging a long Warp, even with enough stamina.</li>
+<li>Updated the raven texts of the Berserker, Monk, Ranger, Mage, Metavoker, Priest, Druid and Shaman.</li>
 <li>Deer now show the exclamation mark when they are the target of a kill quest.</li>
 <li>Kill quests now count the creature for the player who killed it. In multiplayer, the kill could go to another nearby player.</li>
 <li>The stars of creatures show their special effect by color again: white for Splitting (splits in two when it dies), red for Aggressive, magenta for Quick, green for Regenerating, cyan for Curious and blue for Armored. BetterUI was painting them all yellow.</li>
