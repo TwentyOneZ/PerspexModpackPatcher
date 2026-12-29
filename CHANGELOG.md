@@ -8,6 +8,7 @@
 - Execute now deals 1.6x to 2.5x damage with Discipline (it was 1.5x to 3x) and costs 10 stamina instead of 20. The double damage against targets below 20% health is unchanged.
 - Berserk now adds 15% to 50% damage with Alteration (it was 20% to 80%).
 - Berserker: the bonuses of Execute, Berserk and Rage now add up instead of multiplying each other. Dash and the double damage below 20% health still multiply.
+- Valkyrie: Leap's and Harpoon Pull's coefficients went from 0.75 to 1.25, and Shield Release's from 0.22 to 0.5 per charge, now 75% frost and 25% spirit instead of half each.
 - Duelist: Riposte's coefficient went from 1.1 to 2, Seismic Slash's from 0.9 to 1.5 and Coin Shot's from 0.7 to 1.
 - Duelist and Enchanter: Coin Shot and Weaken spent 0.5 more stamina per skill level than listed. They now spend the listed cost.
 - Monk: fist weapons gain up to 40% damage from level 30 to 100, and 30% of each hit as spirit damage. They received a fixed spirit damage per hit, useless against most living creatures.

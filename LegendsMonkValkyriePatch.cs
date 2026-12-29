@@ -132,7 +132,7 @@ internal static class LegendsMonkValkyriePatch
     private static void Leap(Character target, HitData hit)
     {
         var caster = Player.m_localPlayer;
-        hit.m_damage = Physical(caster, Attribute(Parameter.Vigour), 0.75f, VL_GlobalConfigs.c_valkyrieLeap);
+        hit.m_damage = Physical(caster, Attribute(Parameter.Vigour), 1.25f, VL_GlobalConfigs.c_valkyrieLeap);
         hit.m_damage.Modify(1f + Mathf.Clamp01(3f * valkyrieAltitude / Mathf.Max(1f, hit.m_damage.GetTotalDamage())));
         hit.SetAttacker(caster);
         target.Damage(hit);
@@ -143,9 +143,9 @@ internal static class LegendsMonkValkyriePatch
         var caster = Player.m_localPlayer;
         var status = caster.GetSEMan().GetStatusEffect("SE_VL_Valkyrie".GetStableHashCode()) as SE_Valkyrie;
         var amount = LegendsEconomyPatch.Magic(Skill(caster, ValheimLegends.ValheimLegends.AbjurationSkill),
-            Attribute(Parameter.Vigour), 0.22f * (status?.hitCount ?? 0), VL_GlobalConfigs.c_valkyrieBonusChillWave);
-        hit.m_damage.m_frost = amount * 0.5f;
-        hit.m_damage.m_spirit = amount * 0.5f;
+            Attribute(Parameter.Vigour), 0.5f * (status?.hitCount ?? 0), VL_GlobalConfigs.c_valkyrieBonusChillWave);
+        hit.m_damage.m_frost = amount * 0.75f;
+        hit.m_damage.m_spirit = amount * 0.25f;
         hit.SetAttacker(caster);
         target.Damage(hit);
     }
@@ -153,7 +153,7 @@ internal static class LegendsMonkValkyriePatch
     private static void IceLance(Projectile projectile, Character owner, Vector3 velocity, float noise,
         HitData hit, ItemDrop.ItemData item, ItemDrop.ItemData ammo)
     {
-        hit.m_damage = Physical((Player)owner, Attribute(Parameter.Agility), 0.75f,
+        hit.m_damage = Physical((Player)owner, Attribute(Parameter.Agility), 1.25f,
             VL_GlobalConfigs.c_valkyrieBonusIceLance);
         hit.SetAttacker(owner);
         projectile.Setup(owner, velocity, noise, hit, item, ammo);

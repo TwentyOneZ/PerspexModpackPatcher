@@ -8,6 +8,7 @@
 <li><b>Ranger:</b> Power Shot now deals 1.15x to 1.8x damage, growing with Discipline and Dexterity. At low levels it was making your shots weaker.</li>
 <li><b>Mage:</b> Blizzard deals twice as much damage.</li>
 <li><b>Berserker:</b> the bonuses of Execute, Berserk and Rage now add up instead of multiplying each other. Using all of them at high level dealt far too much damage.</li>
+<li><b>Valkyrie:</b> Leap and Harpoon Pull deal about 65% more damage. Shield Release deals more than twice the damage per charge, most of it frost, so it also hurts living creatures.</li>
 <li><b>Duelist:</b> Riposte deals about 80% more damage, Seismic Slash 65% more and Coin Shot 40% more. Parrying well is now what makes the class strong.</li>
 <li><b>Duelist and Enchanter:</b> Coin Shot and Weaken spent much more stamina than listed at high skill levels. They now spend only the listed cost.</li>
 <li><b>Monk:</b> fist weapons deal more damage from level 30 on, up to 40% more at level 100, and 30% of each hit is added as spirit damage, which hurts the undead.</li>
