@@ -64,6 +64,12 @@ internal static class LegendsDruidPatch
     private static bool FirstAbility(Player player)
     {
         if (player != Player.m_localPlayer || !VL_Utility.Ability1_Input_Down) return true;
+        if (player.IsBlocking())
+        {
+            LegendsClassCraftPatch.CraftVial(player, "AncientSeed", VL_Utility.GetRegenerationCost,
+                VL_Utility.GetHealCooldownTime * 20f, VL_Utility.GetRegenerationSkillGain);
+            return false;
+        }
         var effects = player.GetSEMan();
         if (effects.HaveStatusEffect("SE_VL_Ability1_CD".GetStableHashCode()))
         {
@@ -74,13 +80,6 @@ internal static class LegendsDruidPatch
         if (player.GetStamina() < cost)
         {
             player.Message(MessageHud.MessageType.TopLeft, $"Need {cost:0.#} stamina.");
-            return false;
-        }
-        if (player.IsBlocking())
-        {
-            LegendsClassCraftPatch.Craft(player, "AncientSeed", 1, "questitem_wraiths_breath", 1,
-                cost, 1, VL_Utility.GetHealCooldownTime * 20f,
-                ValheimLegends.ValheimLegends.AlterationSkill, VL_Utility.GetRegenerationSkillGain);
             return false;
         }
 

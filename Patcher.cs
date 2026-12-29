@@ -83,6 +83,7 @@ public sealed class Patcher : BaseUnityPlugin
                 Install("Legends Druid", () => LegendsDruidPatch.Install(harmony));
                 Install("Legends Fenring", () => LegendsFenringPatch.Install(harmony));
                 Install("Legends Druid Roots", () => LegendsDruidRootsPatch.Install(harmony));
+                Install("Spirit Vial cooldown", () => LegendsClassCraftPatch.Install(harmony));
                 Install("Legends Priest", () => LegendsPriestPatch.Install(harmony));
                 Install("Legends Mage", () => LegendsMageDamagePatch.Install(harmony));
                 Install("Legends Mage affinities", () => LegendsMageAffinityPatch.Install(harmony));

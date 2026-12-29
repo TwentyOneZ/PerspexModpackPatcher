@@ -19,9 +19,8 @@ internal static class LegendsShamanPatch
             var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill);
             var boosted = skill * (1f + Mathf.Clamp(LevelSystem.Instance.getAddCriticalChance() / 40f +
                 LevelSystem.Instance.getAddMagicDamage() / 80f, 0f, 0.5f));
-            LegendsClassCraftPatch.Craft(player, "Thunderstone", 1, "questitem_wraiths_breath", 1,
-                VL_Utility.GetShellCost(player), 2, VL_Utility.GetHealCooldownTime * 20f / (1f + boosted / 150f),
-                ValheimLegends.ValheimLegends.AlterationSkill, VL_Utility.GetHealSkillGain);
+            LegendsClassCraftPatch.CraftVial(player, "Thunderstone", VL_Utility.GetShellCost(player),
+                VL_Utility.GetHealCooldownTime * 20f / (1f + boosted / 150f), VL_Utility.GetHealSkillGain);
             return false;
         }
         return ChainHealing(player);

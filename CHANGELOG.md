@@ -11,7 +11,8 @@
 - Monk: Chi Strike, Chi Slam and Chi Blast give back 1 Chi at most. They gave 1 per enemy hit, so they were free against three or more. Flying Kick, which costs no Chi, is unchanged.
 - Ranger: Power Shot deals 1.15x to 1.8x damage with Discipline and Dexterity. It started at 0.65x, so it lowered the damage until both were around 37.
 - Mage: Blizzard's coefficient went from 0.10 to 0.20 per hit.
-- Updated the raven texts of the Berserker, Monk, Ranger and Mage.
+- Priest, Druid and Shaman: making a Spirit Binding Vial starts its own cooldown, shown as a "Spirit Vial Cooldown" status with the time left. It no longer puts Heal, Regeneration or Shell on a long cooldown, and can be made while they recharge. The duration is the same.
+- Updated the raven texts of the Berserker, Monk, Ranger, Mage, Priest, Druid and Shaman.
 - Monk: Iron Fist replaced the damage of every bare-handed Chi ability with that of a plain punch. Chi Strike, Chi Slam, Chi Blast and Flying Kick now use their own coefficients, attributes, held Chi and height over the Iron Fist damage. Fist weapons keep their damage.
 - Monk: Chi Strike hit the aimed enemy twice, and gave Chi back twice. It now hits each enemy once.
 - Marketplace: kill quest targets that are not humanoids, such as the Deer, now show the quest mark.

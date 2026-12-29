@@ -51,24 +51,11 @@ internal static class LegendsPriestPatch
     {
         if (player != Player.m_localPlayer || !player.IsBlocking() || !VL_Utility.Ability3_Input_Down)
             return true;
-        var effects = player.GetSEMan();
-        if (effects.HaveStatusEffect("SE_VL_Ability3_CD".GetStableHashCode()))
-        {
-            player.Message(MessageHud.MessageType.TopLeft, "Ability not ready.");
-            return false;
-        }
-        var cost = VL_Utility.GetHealCost;
-        if (player.GetStamina() < cost)
-        {
-            player.Message(MessageHud.MessageType.TopLeft, $"Need {cost:0.#} stamina.");
-            return false;
-        }
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill);
         var boosted = skill * (1f + Mathf.Clamp(LevelSystem.Instance.getAddCriticalChance() / 40f +
                                                  LevelSystem.Instance.getAddMagicDamage() / 80f, 0f, 0.5f));
-        LegendsClassCraftPatch.Craft(player, "BoneFragments", 1, "questitem_wraiths_breath", 1,
-            cost, 3, VL_Utility.GetHealCooldownTime * 20f / (1f + boosted / 150f),
-            ValheimLegends.ValheimLegends.AlterationSkill, VL_Utility.GetHealSkillGain);
+        LegendsClassCraftPatch.CraftVial(player, "BoneFragments", VL_Utility.GetHealCost,
+            VL_Utility.GetHealCooldownTime * 20f / (1f + boosted / 150f), VL_Utility.GetHealSkillGain);
         return false;
     }
 
