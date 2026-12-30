@@ -1,3 +1,12 @@
+<h3>Changelog 1.4.25</h3>
+<ul>
+<li><b>Rogue:</b> you now take 40% less fall damage, plus 0.4% for each point of Dexterity, up to 80% less at 100 points.</li>
+<li><b>Druid:</b> the Fenring form has the same fall damage reduction.</li>
+<li><b>Mysterious Wanderer:</b> you can now unlock a second profession without finding the merchant. Two new missions in Items give 1 Craftsman Trophy and 500 XP each, once per character. Craftsman's Trial: kill a deer, a boar, a neck, a greyling, a greydwarf and a skeleton with 1 star or more. Craftsman's Initiation: deliver 500 coins, 1 Thunderstone, 1 Neck Trophy and 1 Boar Trophy.</li>
+<li><b>Missions:</b> a kill, harvest or craft now counts for every accepted mission that asks for it, instead of only one.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.39. The server and every player should update together.</li>
+</ul>
+
 <h3>Changelog 1.4.24</h3>
 <ul>
 <li><b>Duelist:</b> winning a Duel to the Death now always pays when you are within 70 meters of the creature. In multiplayer, the stake could be lost if another player's game was controlling the creature when it died.</li>

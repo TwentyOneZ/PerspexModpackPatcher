@@ -213,7 +213,7 @@ internal sealed class PerspexFenringForm : StatusEffect
     {
         name = LegendsFenringPatch.FormName;
         m_name = "Shapeshift: Fenring";
-        m_tooltip = "Increased movement, health and stamina regeneration. Consumes Eitr to sustain.";
+        m_tooltip = "Increased movement, health and stamina regeneration. Reduced fall damage. Consumes Eitr to sustain.";
         var item = ZNetScene.instance?.GetPrefab("TrophyFenring")?.GetComponent<ItemDrop>();
         if (item != null) m_icon = item.m_itemData.GetIcon();
     }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.39 — 2026-12-30
+
+- Rogue and the Druid's Fenring form: fall damage is reduced by 40% + 0.4% per point of Dexterity, up to 80% at 100 points. It multiplies with other fall damage bonuses.
+
 ## 0.2.38 — 2026-12-29
 
 - Duelist: a Duel to the Death did not pay when another player's game controlled the creature at the moment it died. That game now tells the players within 70 m, and the Duelist receives the reward. A Duel of Mastery whose creature is killed first by another player's game now clears the Challenge cooldown too.

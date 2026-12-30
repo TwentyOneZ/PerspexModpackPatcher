@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.38")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.39")]
 [BepInDependency(MarketplaceQuestPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
@@ -47,7 +47,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.38 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.39 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -100,6 +100,7 @@ public sealed class Patcher : BaseUnityPlugin
                 Install("Legends Deep North", () => LegendsDeepNorthPatch.Install(harmony));
                 Install("Legends stealth", () => LegendsStealthPatch.Install(harmony));
                 Install("Legends class passives", () => LegendsClassPassivesPatch.Install(harmony));
+                Install("Legends fall damage", () => LegendsFallDamagePatch.Install(harmony));
                 Install("Legends Duelist challenge", () => LegendsDuelistChallengePatch.Install(harmony));
                 Install("Legends Rogue snatch", () => LegendsRogueSnatchPatch.Install(harmony));
                 Install("Legends Rogue", () => LegendsRogueDamagePatch.Install(harmony));

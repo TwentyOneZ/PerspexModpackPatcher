@@ -21,6 +21,7 @@ To build, install .NET SDK and set `ValheimPath` to your Valheim directory. The 
 - Valheim Legends ability cost, cooldown and skill gain adjustments, plus point patches for the published attack methods, Priest and Druid healing, Shaman Spirit Drain, Monk damage and Surge, Power Shot, Execute, Duelist Riposte and selected class status effects.
 - Metavoker Translocation: Block + Ability 2 opens a player picker for accepted Go To or Summon requests, with safe destinations, stamina cost, and cooldown.
 - Shaman Chain Healing on Block + Ability 3, with healing reduced by 30% for each nearby ally healed.
+- Rogue and Druid Fenring form fall damage reduction of 40% to 80%, growing with Dexterity.
 - Druid Fenring shapeshift on Block + Ability 2, with Eitr sustain and Shadow Stalk, Stagger and Dash while transformed.
 - Ranger wolf summons with synchronized scale, food-based healing and dismissal during Ability 2 cooldown.
 - Monk Chi Power Up on Block + Chi Strike: spend 80% of maximum stamina for one Chi charge, up to three uses before a separate 120-second cooldown.
