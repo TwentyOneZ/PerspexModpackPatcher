@@ -48,10 +48,10 @@ Enchanters can imbue weapons with elemental effects; their Evocation skill impro
 Choose professions from Alchemist, Blacksmith, Builder, Cook, Farmer, Forager, Explorer, Jeweler, Lumberjack, Miner, Rancher, or Sailor.
 You start with one profession. Craftsman Trophies unlock more at the same time. If you drop a profession, you relearn it at 50% of its previous level.
 A skilled Sailor can build superior, customizable ships. Extract oil from fish in the workbench and craft Charcoal Paste and Coated-Wood crates to craft a ship.
-A Rancher can craft saddles for Boars at skill 20 and Wolves at skill 50. Lox saddles are also available through a marketplace quest.
-As a Rancher with 10 skill you can see the timer to hunger in creatures. At 20 skill, animals don't get afraid of you when taming and your presence increases taming speed and at 40 skill you see pregnancy information.
+A Rancher can craft saddles for Boars at skill 20, Wolves at 50, Lox at 65, Asksvins at 80 and Moose at 90. All of them are also available through marketplace quests.
+As a Rancher with 10 skill you can see the timer to hunger in creatures. At 20 skill, animals don't get afraid of you when taming and your presence increases taming speed and at 40 skill you see pregnancy information. From skill 50, offspring have a 5% chance to be born one level higher, 10% at skill 100.
 A Builder can build taller structures and, at level 30, craft the blueprint for a Plan Totem, which builds the planned pieces around it.
-A Farmer can get extra crops and collect in the area at level 20, check crop timers at level 30, build a totem that takes care of their crops at level 30, and ignore biome restriction on crops at level 50.
+A Farmer can get extra crops and collect in the area at level 20, check crop timers at level 30, build a totem that takes care of their crops at level 30, and ignore biome restriction on crops at level 50. At level 50 they can also craft the blueprint for the Advanced Seed Totem, which covers a 12 x 12 m square.
 A Miner can build a totem that levels the terrain at skill 30.
 A Forager gets extra loot from collected berries, stones, wood, and flint on the floor. They can also plant berries bushes, mushrooms and other pickables after level 25. Extract their seeds at food preparation table.
 An Alchemist can use alchemist wands and other apparatus, as well as have a chance to duplicate the outcome of any potion recipe.
@@ -59,7 +59,7 @@ A Chef gets better stats from their cooked food. At level 50, cooked food can be
 A Jeweler has up to 15% better chances to improve a gem, as well as socketing items.
 A Lumberjack gets more from chopping trees, deals more damage, takes less damage from falling trees, and gets a bonus movement speed in forests. They can also build a ghost lumberyard that plants and chops trees for you at level 30.
 A Blacksmith can increase the effective level of their working stations, starting at level 10.
-An Explorer has increased discovery radius, movement speed and wishbone radius. At level 30 they can craft the cartography table, at level 40 they get the minimap, and at level 50 they have a chance to double the content of treasure chests.
+An Explorer has increased discovery radius, movement speed and wishbone radius. At level 30 they can craft the cartography table, at level 40 they get the minimap, and at level 50 they have a chance to double the content of treasure chests. At level 80 they can craft the blueprint for a custom land vehicle.
 Enchanter's Charm lasts 30 seconds and breaks early if a player hits the charmed creature. After it runs out, that creature resists Charm for a while.
 Trophies sold by the trader unlock quick slots, inventory rows, utility slots and more. Use them from your inventory.
 Regular shields require Strength to equip. Bucklers require Dexterity to equip. Tower shields require Endurance to equip.

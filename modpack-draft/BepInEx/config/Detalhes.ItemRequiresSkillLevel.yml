@@ -3457,7 +3457,7 @@
 - PrefabName: SaddleAsksvin
   Requirements:
   - Skill: Ranching
-    Level: 90
+    Level: 80
     BlockCraft: true
     BlockEquip: false
     EpicMMO: false
@@ -3465,7 +3465,7 @@
 - PrefabName: SaddleLox
   Requirements:
   - Skill: Ranching
-    Level: 80
+    Level: 65
     BlockCraft: true
     BlockEquip: false
     EpicMMO: false
@@ -3473,7 +3473,7 @@
 - PrefabName: SaddleMoose
   Requirements:
   - Skill: Ranching
-    Level: 95
+    Level: 90
     BlockCraft: true
     BlockEquip: false
     EpicMMO: false
@@ -3487,6 +3487,14 @@
     EpicMMO: false
     ExhibitionName: 
 - PrefabName: SaddleT2
+  Requirements:
+  - Skill: Ranching
+    Level: 50
+    BlockCraft: true
+    BlockEquip: false
+    EpicMMO: false
+    ExhibitionName: 
+- PrefabName: SaddleT4
   Requirements:
   - Skill: Ranching
     Level: 50

@@ -47,6 +47,8 @@ cookingStationData:
 beehiveData: 
 fermStationData: 
 sapData: 
+teleportWorldData:
+  AllowAllItems: true
 build:
 - Stone:10:1:True
 - Shattered_Cyan_Crystal:14:1:True

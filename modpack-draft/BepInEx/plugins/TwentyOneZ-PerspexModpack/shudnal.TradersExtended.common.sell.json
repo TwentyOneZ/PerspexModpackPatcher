@@ -164,13 +164,13 @@
   {
     "prefab": "ArmorMageChest",
     "stack": 1,
-    "price": 9,
+    "price": 370,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "ArmorMageLegs",
     "stack": 1,
-    "price": 9,
+    "price": 370,
     "requiredGlobalKey": ""
   },
   {
@@ -355,8 +355,8 @@
   },
   {
     "prefab": "ArrowWood",
-    "stack": 20,
-    "price": 1,
+    "stack": 1,
+    "price": 0,
     "requiredGlobalKey": ""
   },
   {
@@ -368,7 +368,7 @@
   {
     "prefab": "AtgeirBronze",
     "stack": 1,
-    "price": 118,
+    "price": 106,
     "requiredGlobalKey": ""
   },
   {
@@ -392,7 +392,7 @@
   {
     "prefab": "AxeBronze",
     "stack": 1,
-    "price": 113,
+    "price": 106,
     "requiredGlobalKey": ""
   },
   {
@@ -416,7 +416,7 @@
   {
     "prefab": "AxeStone",
     "stack": 1,
-    "price": 8,
+    "price": 0,
     "requiredGlobalKey": ""
   },
   {
@@ -439,14 +439,14 @@
   },
   {
     "prefab": "BarleyFlour",
-    "stack": 1,
+    "stack": 10,
     "price": 4,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "BarleyWine",
     "stack": 1,
-    "price": 15,
+    "price": 2,
     "requiredGlobalKey": ""
   },
   {
@@ -656,7 +656,7 @@
   {
     "prefab": "BlackSoup",
     "stack": 1,
-    "price": 6,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -686,7 +686,7 @@
   {
     "prefab": "BloodPudding",
     "stack": 1,
-    "price": 27,
+    "price": 8,
     "requiredGlobalKey": ""
   },
   {
@@ -703,8 +703,8 @@
   },
   {
     "prefab": "BoarJerky",
-    "stack": 1,
-    "price": 3,
+    "stack": 10,
+    "price": 8,
     "requiredGlobalKey": ""
   },
   {
@@ -734,13 +734,13 @@
   {
     "prefab": "BombBile",
     "stack": 1,
-    "price": 16,
+    "price": 4,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "BombOoze",
     "stack": 1,
-    "price": 20,
+    "price": 2,
     "requiredGlobalKey": ""
   },
   {
@@ -788,7 +788,7 @@
   {
     "prefab": "BowFineWood",
     "stack": 1,
-    "price": 46,
+    "price": 43,
     "requiredGlobalKey": ""
   },
   {
@@ -806,19 +806,19 @@
   {
     "prefab": "Bread",
     "stack": 1,
-    "price": 22,
+    "price": 2,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "BreadDough",
     "stack": 1,
-    "price": 45,
+    "price": 1,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Bronze",
     "stack": 1,
-    "price": 13,
+    "price": 8,
     "requiredGlobalKey": ""
   },
   {
@@ -830,13 +830,13 @@
   {
     "prefab": "BronzeScrap",
     "stack": 1,
-    "price": 0,
+    "price": 8,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "BugMeat",
     "stack": 1,
-    "price": 0,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -878,7 +878,7 @@
   {
     "prefab": "CapeTrollHide",
     "stack": 1,
-    "price": 0,
+    "price": 25,
     "requiredGlobalKey": ""
   },
   {
@@ -908,7 +908,7 @@
   {
     "prefab": "CarrotSoup",
     "stack": 1,
-    "price": 6,
+    "price": 2,
     "requiredGlobalKey": ""
   },
   {
@@ -956,19 +956,19 @@
   {
     "prefab": "Cloudberry",
     "stack": 1,
-    "price": 0,
+    "price": 1,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Club",
     "stack": 1,
-    "price": 1,
+    "price": 0,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Coal",
-    "stack": 10,
-    "price": 1,
+    "stack": 50,
+    "price": 2,
     "requiredGlobalKey": ""
   },
   {
@@ -980,13 +980,13 @@
   {
     "prefab": "CookedBugMeat",
     "stack": 1,
-    "price": 0,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "CookedChickenMeat",
     "stack": 1,
-    "price": 12,
+    "price": 5,
     "requiredGlobalKey": ""
   },
   {
@@ -998,13 +998,13 @@
   {
     "prefab": "CookedEgg",
     "stack": 1,
-    "price": 12,
+    "price": 2,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "CookedHareMeat",
     "stack": 1,
-    "price": 5,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -1022,7 +1022,7 @@
   {
     "prefab": "CookedWolfMeat",
     "stack": 1,
-    "price": 4,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -1034,19 +1034,19 @@
   {
     "prefab": "CopperOre",
     "stack": 1,
-    "price": 3,
+    "price": 4,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "CopperScrap",
     "stack": 1,
-    "price": 3,
+    "price": 4,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "CrossbowArbalest",
     "stack": 1,
-    "price": 81,
+    "price": 330,
     "requiredGlobalKey": ""
   },
   {
@@ -1094,7 +1094,7 @@
   {
     "prefab": "DeerStew",
     "stack": 1,
-    "price": 4,
+    "price": 1,
     "requiredGlobalKey": ""
   },
   {
@@ -1154,7 +1154,7 @@
   {
     "prefab": "DragonTear",
     "stack": 1,
-    "price": 0,
+    "price": 10,
     "requiredGlobalKey": ""
   },
   {
@@ -1352,13 +1352,13 @@
   {
     "prefab": "Eitr",
     "stack": 1,
-    "price": 0,
+    "price": 12,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "ElderBark",
-    "stack": 1,
-    "price": 0,
+    "stack": 10,
+    "price": 5,
     "requiredGlobalKey": ""
   },
   {
@@ -1370,7 +1370,7 @@
   {
     "prefab": "Eyescream",
     "stack": 1,
-    "price": 9,
+    "price": 7,
     "requiredGlobalKey": ""
   },
   {
@@ -1496,79 +1496,79 @@
   {
     "prefab": "Fish1",
     "stack": 1,
-    "price": 0,
+    "price": 2,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Fish10",
     "stack": 1,
-    "price": 0,
+    "price": 12,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Fish11",
     "stack": 1,
-    "price": 0,
+    "price": 10,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Fish12",
     "stack": 1,
-    "price": 0,
+    "price": 8,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Fish2",
     "stack": 1,
-    "price": 0,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Fish3",
     "stack": 1,
-    "price": 0,
+    "price": 4,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Fish4_cave",
     "stack": 1,
-    "price": 0,
+    "price": 5,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Fish5",
     "stack": 1,
-    "price": 0,
+    "price": 5,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Fish6",
     "stack": 1,
-    "price": 0,
+    "price": 4,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Fish7",
     "stack": 1,
-    "price": 0,
+    "price": 6,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Fish8",
     "stack": 1,
-    "price": 0,
+    "price": 8,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Fish9",
     "stack": 1,
-    "price": 0,
+    "price": 10,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "FishAndBread",
     "stack": 1,
-    "price": 20,
+    "price": 14,
     "requiredGlobalKey": ""
   },
   {
@@ -1580,13 +1580,13 @@
   {
     "prefab": "FishAnglerRaw",
     "stack": 1,
-    "price": 0,
+    "price": 5,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "FishCooked",
     "stack": 1,
-    "price": 2,
+    "price": 1,
     "requiredGlobalKey": ""
   },
   {
@@ -1658,7 +1658,7 @@
   {
     "prefab": "FishWraps",
     "stack": 1,
-    "price": 0,
+    "price": 2,
     "requiredGlobalKey": ""
   },
   {
@@ -1681,7 +1681,7 @@
   },
   {
     "prefab": "Flax",
-    "stack": 1,
+    "stack": 10,
     "price": 9,
     "requiredGlobalKey": ""
   },
@@ -2570,13 +2570,13 @@
   {
     "prefab": "HelmetMage",
     "stack": 1,
-    "price": 0,
+    "price": 370,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "HelmetMidsummerCrown",
     "stack": 1,
-    "price": 4,
+    "price": 1,
     "requiredGlobalKey": ""
   },
   {
@@ -2672,13 +2672,13 @@
   {
     "prefab": "HoneyGlazedChicken",
     "stack": 1,
-    "price": 0,
+    "price": 14,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "HoneyGlazedChickenUncooked",
     "stack": 1,
-    "price": 0,
+    "price": 12,
     "requiredGlobalKey": ""
   },
   {
@@ -2696,13 +2696,13 @@
   {
     "prefab": "IronNails",
     "stack": 10,
-    "price": 6,
+    "price": 5,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "IronOre",
     "stack": 1,
-    "price": 4,
+    "price": 6,
     "requiredGlobalKey": ""
   },
   {
@@ -2714,19 +2714,19 @@
   {
     "prefab": "IronScrap",
     "stack": 1,
-    "price": 4,
+    "price": 6,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "JuteBlue",
     "stack": 1,
-    "price": 0,
+    "price": 6,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "JuteRed",
     "stack": 1,
-    "price": 0,
+    "price": 4,
     "requiredGlobalKey": ""
   },
   {
@@ -2738,7 +2738,7 @@
   {
     "prefab": "KnifeButcher",
     "stack": 1,
-    "price": 19,
+    "price": 16,
     "requiredGlobalKey": ""
   },
   {
@@ -2797,8 +2797,8 @@
   },
   {
     "prefab": "LinenThread",
-    "stack": 1,
-    "price": 4,
+    "stack": 10,
+    "price": 9,
     "requiredGlobalKey": ""
   },
   {
@@ -2828,19 +2828,19 @@
   {
     "prefab": "LoxPie",
     "stack": 1,
-    "price": 15,
+    "price": 11,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "LoxPieUncooked",
     "stack": 1,
-    "price": 10,
+    "price": 8,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "MaceBronze",
     "stack": 1,
-    "price": 114,
+    "price": 107,
     "requiredGlobalKey": ""
   },
   {
@@ -2876,7 +2876,7 @@
   {
     "prefab": "Mandible",
     "stack": 1,
-    "price": 0,
+    "price": 8,
     "requiredGlobalKey": ""
   },
   {
@@ -2948,7 +2948,7 @@
   {
     "prefab": "MeadFrostResist",
     "stack": 1,
-    "price": 7,
+    "price": 4,
     "requiredGlobalKey": ""
   },
   {
@@ -2960,19 +2960,19 @@
   {
     "prefab": "MeadHealthMedium",
     "stack": 1,
-    "price": 7,
+    "price": 5,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "MeadHealthMinor",
     "stack": 1,
-    "price": 5,
+    "price": 4,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "MeadPoisonResist",
     "stack": 1,
-    "price": 7,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -2984,7 +2984,7 @@
   {
     "prefab": "MeadStaminaMedium",
     "stack": 1,
-    "price": 7,
+    "price": 6,
     "requiredGlobalKey": ""
   },
   {
@@ -2996,13 +2996,13 @@
   {
     "prefab": "MeadTasty",
     "stack": 1,
-    "price": 5,
+    "price": 4,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "MeatPlatter",
     "stack": 1,
-    "price": 15,
+    "price": 10,
     "requiredGlobalKey": ""
   },
   {
@@ -3014,13 +3014,13 @@
   {
     "prefab": "MechanicalSpring",
     "stack": 1,
-    "price": 40,
+    "price": 21,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "MinceMeatSauce",
     "stack": 1,
-    "price": 3,
+    "price": 1,
     "requiredGlobalKey": ""
   },
   {
@@ -3068,7 +3068,7 @@
   {
     "prefab": "MushroomOmelette",
     "stack": 1,
-    "price": 32,
+    "price": 24,
     "requiredGlobalKey": ""
   },
   {
@@ -3122,7 +3122,7 @@
   {
     "prefab": "OnionSoup",
     "stack": 1,
-    "price": 10,
+    "price": 6,
     "requiredGlobalKey": ""
   },
   {
@@ -3158,7 +3158,7 @@
   {
     "prefab": "PickaxeStone",
     "stack": 1,
-    "price": 1,
+    "price": 0,
     "requiredGlobalKey": ""
   },
   {
@@ -3194,7 +3194,7 @@
   {
     "prefab": "QueensJam",
     "stack": 1,
-    "price": 9,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -3254,7 +3254,7 @@
   {
     "prefab": "Salad",
     "stack": 1,
-    "price": 25,
+    "price": 9,
     "requiredGlobalKey": ""
   },
   {
@@ -3266,7 +3266,7 @@
   {
     "prefab": "Sausages",
     "stack": 1,
-    "price": 9,
+    "price": 2,
     "requiredGlobalKey": ""
   },
   {
@@ -3320,7 +3320,7 @@
   {
     "prefab": "SeekerAspic",
     "stack": 1,
-    "price": 32,
+    "price": 23,
     "requiredGlobalKey": ""
   },
   {
@@ -3410,7 +3410,7 @@
   {
     "prefab": "SerpentMeatCooked",
     "stack": 1,
-    "price": 10,
+    "price": 6,
     "requiredGlobalKey": ""
   },
   {
@@ -3422,13 +3422,13 @@
   {
     "prefab": "SerpentStew",
     "stack": 1,
-    "price": 9,
+    "price": 6,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "SharpeningStone",
-    "stack": 1,
-    "price": 4,
+    "stack": 20,
+    "price": 1,
     "requiredGlobalKey": ""
   },
   {
@@ -3458,7 +3458,7 @@
   {
     "prefab": "ShieldBronzeBuckler",
     "stack": 1,
-    "price": 138,
+    "price": 120,
     "requiredGlobalKey": ""
   },
   {
@@ -3524,7 +3524,7 @@
   {
     "prefab": "ShocklateSmoothie",
     "stack": 1,
-    "price": 19,
+    "price": 4,
     "requiredGlobalKey": ""
   },
   {
@@ -3542,7 +3542,7 @@
   {
     "prefab": "SilverOre",
     "stack": 1,
-    "price": 6,
+    "price": 8,
     "requiredGlobalKey": ""
   },
   {
@@ -3608,13 +3608,13 @@
   {
     "prefab": "SledgeStagbreaker",
     "stack": 1,
-    "price": 63,
+    "price": 41,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Softtissue",
     "stack": 1,
-    "price": 0,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -3644,7 +3644,7 @@
   {
     "prefab": "SpearElderbark",
     "stack": 1,
-    "price": 173,
+    "price": 157,
     "requiredGlobalKey": ""
   },
   {
@@ -3656,7 +3656,7 @@
   {
     "prefab": "SpearWolfFang",
     "stack": 1,
-    "price": 199,
+    "price": 193,
     "requiredGlobalKey": ""
   },
   {
@@ -3758,7 +3758,7 @@
   {
     "prefab": "SurtlingCore",
     "stack": 1,
-    "price": 0,
+    "price": 5,
     "requiredGlobalKey": ""
   },
   {
@@ -3770,7 +3770,7 @@
   {
     "prefab": "SwordBronze",
     "stack": 1,
-    "price": 117,
+    "price": 106,
     "requiredGlobalKey": ""
   },
   {
@@ -3806,7 +3806,7 @@
   {
     "prefab": "Tankard",
     "stack": 1,
-    "price": 3,
+    "price": 0,
     "requiredGlobalKey": ""
   },
   {
@@ -3818,7 +3818,7 @@
   {
     "prefab": "TankardAnniversary",
     "stack": 1,
-    "price": 45,
+    "price": 34,
     "requiredGlobalKey": ""
   },
   {
@@ -3854,7 +3854,7 @@
   {
     "prefab": "Thunderstone",
     "stack": 1,
-    "price": 5,
+    "price": 2,
     "requiredGlobalKey": ""
   },
   {
@@ -3878,7 +3878,7 @@
   {
     "prefab": "TinOre",
     "stack": 1,
-    "price": 3,
+    "price": 4,
     "requiredGlobalKey": ""
   },
   {
@@ -3979,12 +3979,6 @@
   },
   {
     "prefab": "TrophyForestTroll",
-    "stack": 1,
-    "price": 40,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TrophyTroll",
     "stack": 1,
     "price": 40,
     "requiredGlobalKey": ""
@@ -4196,7 +4190,7 @@
   {
     "prefab": "TurnipStew",
     "stack": 1,
-    "price": 8,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -4238,7 +4232,7 @@
   {
     "prefab": "Wisp",
     "stack": 1,
-    "price": 0,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -4286,7 +4280,7 @@
   {
     "prefab": "WolfJerky",
     "stack": 1,
-    "price": 4,
+    "price": 1,
     "requiredGlobalKey": ""
   },
   {
@@ -4298,7 +4292,7 @@
   {
     "prefab": "WolfMeatSkewer",
     "stack": 1,
-    "price": 9,
+    "price": 5,
     "requiredGlobalKey": ""
   },
   {
@@ -4328,7 +4322,7 @@
   {
     "prefab": "YggdrasilPorridge",
     "stack": 1,
-    "price": 67,
+    "price": 59,
     "requiredGlobalKey": ""
   },
   {
@@ -4340,7 +4334,7 @@
   {
     "prefab": "YmirRemains",
     "stack": 1,
-    "price": 12,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -4435,8 +4429,8 @@
   },
   {
     "prefab": "Shattered_Black_Crystal",
-    "stack": 10,
-    "price": 1,
+    "stack": 20,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -4465,8 +4459,8 @@
   },
   {
     "prefab": "Shattered_Blue_Crystal",
-    "stack": 10,
-    "price": 1,
+    "stack": 20,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -4495,8 +4489,8 @@
   },
   {
     "prefab": "Shattered_Red_Crystal",
-    "stack": 10,
-    "price": 1,
+    "stack": 20,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -4525,8 +4519,8 @@
   },
   {
     "prefab": "Shattered_Yellow_Crystal",
-    "stack": 10,
-    "price": 1,
+    "stack": 20,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -4555,8 +4549,8 @@
   },
   {
     "prefab": "Shattered_Green_Crystal",
-    "stack": 10,
-    "price": 1,
+    "stack": 20,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -4585,8 +4579,8 @@
   },
   {
     "prefab": "Shattered_Purple_Crystal",
-    "stack": 10,
-    "price": 1,
+    "stack": 20,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -4615,8 +4609,8 @@
   },
   {
     "prefab": "Shattered_Orange_Crystal",
-    "stack": 10,
-    "price": 1,
+    "stack": 20,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -4645,8 +4639,8 @@
   },
   {
     "prefab": "Shattered_Cyan_Crystal",
-    "stack": 10,
-    "price": 1,
+    "stack": 20,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -4682,13 +4676,13 @@
   {
     "prefab": "Boss_Crystal_1",
     "stack": 1,
-    "price": 30,
+    "price": 22,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Boss_Crystal_2",
     "stack": 1,
-    "price": 60,
+    "price": 46,
     "requiredGlobalKey": ""
   },
   {
@@ -4700,7 +4694,7 @@
   {
     "prefab": "Boss_Crystal_5",
     "stack": 1,
-    "price": 480,
+    "price": 360,
     "requiredGlobalKey": ""
   },
   {
@@ -4712,7 +4706,7 @@
   {
     "prefab": "Friendship_Group_Gem",
     "stack": 1,
-    "price": 60,
+    "price": 56,
     "requiredGlobalKey": ""
   },
   {
@@ -5726,31 +5720,31 @@
   {
     "prefab": "JC_Necklace_Red",
     "stack": 1,
-    "price": 25,
+    "price": 21,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "JC_Necklace_Green",
     "stack": 1,
-    "price": 25,
+    "price": 21,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "JC_Necklace_Blue",
     "stack": 1,
-    "price": 25,
+    "price": 21,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "JC_Necklace_Yellow",
     "stack": 1,
-    "price": 25,
+    "price": 21,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "JC_Necklace_Purple",
     "stack": 1,
-    "price": 25,
+    "price": 21,
     "requiredGlobalKey": ""
   },
   {
@@ -5792,13 +5786,13 @@
   {
     "prefab": "JC_Epic_Gembox",
     "stack": 1,
-    "price": 25,
+    "price": 20,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "JC_Legendary_Gembox",
     "stack": 1,
-    "price": 90,
+    "price": 40,
     "requiredGlobalKey": ""
   },
   {
@@ -5942,19 +5936,19 @@
   {
     "prefab": "mmo_xp_drink1",
     "stack": 1,
-    "price": 25,
+    "price": 6,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "mmo_xp_drink2",
     "stack": 1,
-    "price": 40,
+    "price": 16,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "mmo_xp_drink3",
     "stack": 1,
-    "price": 90,
+    "price": 50,
     "requiredGlobalKey": ""
   },
   {
@@ -6026,31 +6020,31 @@
   {
     "prefab": "Flask_of_Elements",
     "stack": 1,
-    "price": 34,
+    "price": 29,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Flask_of_Fortification",
     "stack": 1,
-    "price": 34,
+    "price": 13,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Flask_of_the_Gods",
     "stack": 1,
-    "price": 34,
+    "price": 15,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Flask_of_Magelight",
     "stack": 1,
-    "price": 34,
+    "price": 32,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Flask_of_Second_Wind",
     "stack": 1,
-    "price": 34,
+    "price": 25,
     "requiredGlobalKey": ""
   },
   {
@@ -6062,55 +6056,55 @@
   {
     "prefab": "Grand_Spiritual_Healing_Potion",
     "stack": 1,
-    "price": 9,
+    "price": 8,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Grand_Stamina_Elixir",
     "stack": 1,
-    "price": 14,
+    "price": 9,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Grand_Stealth_Elixir",
     "stack": 1,
-    "price": 15,
+    "price": 14,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Medium_Healing_Tide_Flask",
     "stack": 1,
-    "price": 8,
+    "price": 5,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Medium_Spiritual_Healing_Flask",
     "stack": 1,
-    "price": 9,
+    "price": 5,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Medium_Stamina_Flask",
     "stack": 1,
-    "price": 9,
+    "price": 4,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Lesser_Healing_Tide_Vial",
     "stack": 1,
-    "price": 5,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Lesser_Spiritual_Healing_Vial",
     "stack": 1,
-    "price": 4,
+    "price": 1,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Lesser_Stamina_Vial",
     "stack": 1,
-    "price": 5,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -6164,7 +6158,7 @@
   {
     "prefab": "Grand_Group_Healing",
     "stack": 1,
-    "price": 14,
+    "price": 12,
     "requiredGlobalKey": ""
   },
   {
@@ -6176,7 +6170,7 @@
   {
     "prefab": "Brew_of_Fiery_Revenge",
     "stack": 1,
-    "price": 18,
+    "price": 8,
     "requiredGlobalKey": ""
   },
   {
@@ -6188,25 +6182,25 @@
   {
     "prefab": "Brew_of_Spiritual_Death",
     "stack": 1,
-    "price": 18,
+    "price": 14,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Brew_of_Thunderous_Words",
     "stack": 1,
-    "price": 18,
+    "price": 12,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Hellbroth_of_Flames",
-    "stack": 1,
-    "price": 6,
+    "stack": 10,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Hellbroth_of_Flames_Charge",
-    "stack": 1,
-    "price": 3,
+    "stack": 20,
+    "price": 1,
     "requiredGlobalKey": ""
   },
   {
@@ -6218,7 +6212,7 @@
   {
     "prefab": "Hellbroth_of_Frost_Charge",
     "stack": 1,
-    "price": 4,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
@@ -6236,13 +6230,13 @@
   {
     "prefab": "Hellbroth_of_Eternal_Life",
     "stack": 1,
-    "price": 16,
+    "price": 3,
     "requiredGlobalKey": ""
   },
   {
     "prefab": "Hellbroth_of_Eternal_Life_Charge",
-    "stack": 1,
-    "price": 4,
+    "stack": 10,
+    "price": 8,
     "requiredGlobalKey": ""
   },
   {
@@ -6273,54 +6267,6 @@
     "prefab": "PhilosopherStoneBlack",
     "stack": 1,
     "price": 29,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "JC_SoulNecklace_Necklace",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "JC_SoulRing_Ring",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "FishBasket",
-    "stack": 1,
-    "price": 2,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "FishExtract",
-    "stack": 1,
-    "price": 50,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ResinWood",
-    "stack": 10,
-    "price": 1,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "CaulkedWood",
-    "stack": 5,
-    "price": 1,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ClothShip",
-    "stack": 10,
-    "price": 1,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ShipRope",
-    "stack": 10,
-    "price": 1,
     "requiredGlobalKey": ""
   },
   {
@@ -6662,7 +6608,7 @@
   {
     "prefab": "SaddleT1",
     "stack": 1,
-    "price": 20,
+    "price": 17,
     "requiredGlobalKey": ""
   },
   {
@@ -6679,1218 +6625,6 @@
   },
   {
     "prefab": "RuneFocus",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DeerGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DeerGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DeerGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DeerGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DeerGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "NeckGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "NeckGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "NeckGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "NeckGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "NeckGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BoarGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BoarGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BoarGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BoarGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BoarGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfBruteGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfBruteGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfBruteGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfBruteGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfBruteGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfShamanGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfShamanGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfShamanGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfShamanGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GreydwarfShamanGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TrollGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TrollGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TrollGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TrollGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TrollGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SkeletonGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SkeletonGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SkeletonGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SkeletonGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SkeletonGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DraugrGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DraugrGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DraugrGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DraugrGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DraugrGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BlobGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BlobGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BlobGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BlobGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BlobGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "LeechGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "LeechGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "LeechGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "LeechGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "LeechGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "WraithGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "WraithGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "WraithGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "WraithGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "WraithGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "AbominationGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "AbominationGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "AbominationGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "AbominationGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "AbominationGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "WolfGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "WolfGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "WolfGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "WolfGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "WolfGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BatGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BatGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BatGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BatGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BatGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "FenringGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "FenringGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "FenringGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "FenringGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "FenringGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "CultistGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "CultistGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "CultistGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "CultistGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "CultistGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "UlvGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "UlvGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "UlvGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "UlvGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "UlvGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "StoneGolemGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "StoneGolemGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "StoneGolemGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "StoneGolemGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "StoneGolemGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "HatchlingGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "HatchlingGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "HatchlingGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "HatchlingGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "HatchlingGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DeathsquitoGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DeathsquitoGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DeathsquitoGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DeathsquitoGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DeathsquitoGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "LoxGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "LoxGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "LoxGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "LoxGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "LoxGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinBruteGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinBruteGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinBruteGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinBruteGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinBruteGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinShamanGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinShamanGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinShamanGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinShamanGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GoblinShamanGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TarBlobGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TarBlobGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TarBlobGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TarBlobGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TarBlobGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SurtlingGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SurtlingGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SurtlingGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SurtlingGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SurtlingGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SerpentGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SerpentGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SerpentGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SerpentGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SerpentGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "HareGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "HareGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "HareGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "HareGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "HareGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemFireMage",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemFireMage_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemFireMage_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemFireMage_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemFireMage_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemBloodMage",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemBloodMage_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemBloodMage_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemBloodMage_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemBloodMage_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemIceMage",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemIceMage_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemIceMage_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemIceMage_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "DvergerGemIceMage_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TickGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TickGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TickGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TickGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TickGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GjallGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GjallGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GjallGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GjallGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "GjallGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SeekerGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SeekerGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SeekerGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SeekerGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SeekerGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "SeekerBruteGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "EikthyrGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "EikthyrGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "EikthyrGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "EikthyrGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "EikthyrGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ElderGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ElderGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ElderGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ElderGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ElderGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "BonemassGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ModerGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ModerGem_Ascend",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ModerGem_Immortal",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ModerGem_Godlike",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "ModerGem_Odinwrath",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "YagluthGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "TheQueenGem",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "LanternSoulcatcher",
-    "stack": 1,
-    "price": 15,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "Soulcatcher_CursedDoll",
-    "stack": 1,
-    "price": 0,
-    "requiredGlobalKey": ""
-  },
-  {
-    "prefab": "LootBox_Base",
     "stack": 1,
     "price": 0,
     "requiredGlobalKey": ""
@@ -8103,6 +6837,1170 @@
     "prefab": "BackpackHeavy",
     "stack": 1,
     "price": 0,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BjornHide",
+    "stack": 1,
+    "price": 4,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BjornPaw",
+    "stack": 1,
+    "price": 5,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BjornMeat",
+    "stack": 1,
+    "price": 2,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CookedBjornMeat",
+    "stack": 1,
+    "price": 2,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "UndeadBjornRibcage",
+    "stack": 1,
+    "price": 6,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "FistBjornClaw",
+    "stack": 1,
+    "price": 60,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorBerserkerChest",
+    "stack": 1,
+    "price": 60,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorBerserkerLegs",
+    "stack": 1,
+    "price": 60,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "HelmetBerserkerHood",
+    "stack": 1,
+    "price": 60,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "FistBjornUndeadClaw",
+    "stack": 1,
+    "price": 160,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorBerserkerUndeadChest",
+    "stack": 1,
+    "price": 200,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorBerserkerUndeadLegs",
+    "stack": 1,
+    "price": 200,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "HelmetBerserkerUndead",
+    "stack": 1,
+    "price": 200,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SaddleT4",
+    "stack": 1,
+    "price": 100,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SaddleAsksvin",
+    "stack": 1,
+    "price": 138,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SaddleMoose",
+    "stack": 1,
+    "price": 115,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "FlametalOreNew",
+    "stack": 1,
+    "price": 12,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "FlametalNew",
+    "stack": 1,
+    "price": 12,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "Blackwood",
+    "stack": 10,
+    "price": 5,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "Grausten",
+    "stack": 25,
+    "price": 1,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CharredBone",
+    "stack": 1,
+    "price": 3,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "Charredskull",
+    "stack": 1,
+    "price": 6,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AskHide",
+    "stack": 1,
+    "price": 6,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AskBladder",
+    "stack": 1,
+    "price": 5,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MorgenSinew",
+    "stack": 1,
+    "price": 12,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MorgenHeart",
+    "stack": 1,
+    "price": 40,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CelestialFeather",
+    "stack": 1,
+    "price": 12,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BonemawSerpentTooth",
+    "stack": 1,
+    "price": 15,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BonemawSerpentScale",
+    "stack": 1,
+    "price": 12,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SulfurStone",
+    "stack": 1,
+    "price": 4,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ProustitePowder",
+    "stack": 1,
+    "price": 6,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MoltenCore",
+    "stack": 1,
+    "price": 25,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "GemstoneRed",
+    "stack": 1,
+    "price": 100,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "GemstoneBlue",
+    "stack": 1,
+    "price": 100,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "GemstoneGreen",
+    "stack": 1,
+    "price": 100,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "VoltureEgg",
+    "stack": 1,
+    "price": 10,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "VoltureMeat",
+    "stack": 1,
+    "price": 5,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CookedVoltureMeat",
+    "stack": 1,
+    "price": 5,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AsksvinMeat",
+    "stack": 1,
+    "price": 5,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CookedAsksvinMeat",
+    "stack": 1,
+    "price": 5,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CookedBoneMawSerpentMeat",
+    "stack": 1,
+    "price": 13,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "Fiddleheadfern",
+    "stack": 10,
+    "price": 3,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "Vineberry",
+    "stack": 1,
+    "price": 1,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MushroomSmokePuff",
+    "stack": 1,
+    "price": 5,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorFlametalChest",
+    "stack": 1,
+    "price": 313,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorFlametalLegs",
+    "stack": 1,
+    "price": 273,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "HelmetFlametal",
+    "stack": 1,
+    "price": 264,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorAshlandsMediumChest",
+    "stack": 1,
+    "price": 89,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorAshlandsMediumlegs",
+    "stack": 1,
+    "price": 89,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "HelmetAshlandsMediumHood",
+    "stack": 1,
+    "price": 89,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorMageChest_Ashlands",
+    "stack": 1,
+    "price": 378,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorMageLegs_Ashlands",
+    "stack": 1,
+    "price": 318,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "HelmetMage_Ashlands",
+    "stack": 1,
+    "price": 206,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CapeAsh",
+    "stack": 1,
+    "price": 120,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CapeAsksvin",
+    "stack": 1,
+    "price": 60,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ShieldFlametal",
+    "stack": 1,
+    "price": 113,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ShieldFlametalTower",
+    "stack": 1,
+    "price": 157,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AxeBerzerkr",
+    "stack": 1,
+    "price": 351,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BowAshlands",
+    "stack": 1,
+    "price": 188,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CrossbowRipper",
+    "stack": 1,
+    "price": 185,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MaceEldner",
+    "stack": 1,
+    "price": 248,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SpearSplitner",
+    "stack": 1,
+    "price": 134,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SwordNiedhogg",
+    "stack": 1,
+    "price": 165,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "THSwordSlayer",
+    "stack": 1,
+    "price": 426,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "StaffClusterbomb",
+    "stack": 1,
+    "price": 95,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "StaffGreenRoots",
+    "stack": 1,
+    "price": 146,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "StaffRedTroll",
+    "stack": 1,
+    "price": 221,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "StaffLightning",
+    "stack": 1,
+    "price": 189,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArrowCharred",
+    "stack": 20,
+    "price": 1,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BoltCharred",
+    "stack": 20,
+    "price": 1,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AxeBerzerkrBlood",
+    "stack": 1,
+    "price": 511,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AxeBerzerkrLightning",
+    "stack": 1,
+    "price": 511,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AxeBerzerkrNature",
+    "stack": 1,
+    "price": 511,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BowAshlandsBlood",
+    "stack": 1,
+    "price": 348,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BowAshlandsRoot",
+    "stack": 1,
+    "price": 348,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BowAshlandsStorm",
+    "stack": 1,
+    "price": 348,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CrossbowRipperBlood",
+    "stack": 1,
+    "price": 381,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CrossbowRipperLightning",
+    "stack": 1,
+    "price": 381,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CrossbowRipperNature",
+    "stack": 1,
+    "price": 381,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MaceEldnerBlood",
+    "stack": 1,
+    "price": 444,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MaceEldnerLightning",
+    "stack": 1,
+    "price": 444,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MaceEldnerNature",
+    "stack": 1,
+    "price": 444,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SpearSplitner_Blood",
+    "stack": 1,
+    "price": 306,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SpearSplitner_Lightning",
+    "stack": 1,
+    "price": 306,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SpearSplitner_Nature",
+    "stack": 1,
+    "price": 306,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SwordNiedhoggBlood",
+    "stack": 1,
+    "price": 337,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SwordNiedhoggLightning",
+    "stack": 1,
+    "price": 337,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SwordNiedhoggNature",
+    "stack": 1,
+    "price": 337,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "THSwordSlayerBlood",
+    "stack": 1,
+    "price": 560,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "THSwordSlayerLightning",
+    "stack": 1,
+    "price": 560,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "THSwordSlayerNature",
+    "stack": 1,
+    "price": 560,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "GoldOre",
+    "stack": 1,
+    "price": 16,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "Gold",
+    "stack": 1,
+    "price": 16,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "Frostwood",
+    "stack": 10,
+    "price": 6,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "FrostCore",
+    "stack": 1,
+    "price": 20,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MooseHide",
+    "stack": 1,
+    "price": 8,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MooseSinew",
+    "stack": 1,
+    "price": 10,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MooseMeat",
+    "stack": 1,
+    "price": 6,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CookedMooseMeat",
+    "stack": 1,
+    "price": 6,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SealHide",
+    "stack": 1,
+    "price": 7,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SealBlubber",
+    "stack": 1,
+    "price": 5,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CookedSealBlubber",
+    "stack": 1,
+    "price": 5,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "NornThread",
+    "stack": 1,
+    "price": 14,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ElakingHairBundle",
+    "stack": 1,
+    "price": 8,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "Leatherstraps",
+    "stack": 1,
+    "price": 5,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "OozeMork",
+    "stack": 1,
+    "price": 5,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorDeepNorthHeavyChest",
+    "stack": 1,
+    "price": 404,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorDeepNorthHeavylegs",
+    "stack": 1,
+    "price": 404,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "HelmetDNHeavy",
+    "stack": 1,
+    "price": 352,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorDeepNorthMediumChest",
+    "stack": 1,
+    "price": 276,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorDeepNorthMediumlegs",
+    "stack": 1,
+    "price": 284,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "HelmetDNMediumHood",
+    "stack": 1,
+    "price": 85,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorDeepNorthMageChest",
+    "stack": 1,
+    "price": 214,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArmorDeepNorthMagelegs",
+    "stack": 1,
+    "price": 214,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "HelmetDNMage",
+    "stack": 1,
+    "price": 262,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CapeDeepNorth",
+    "stack": 1,
+    "price": 148,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CapeDeepNorthMage",
+    "stack": 1,
+    "price": 330,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ShieldGold",
+    "stack": 1,
+    "price": 246,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ShieldGoldBuckler",
+    "stack": 1,
+    "price": 166,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ShieldGoldTower",
+    "stack": 1,
+    "price": 332,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "StaffFrostOrbs",
+    "stack": 1,
+    "price": 550,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "StaffOrbofAhri",
+    "stack": 1,
+    "price": 216,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "StaffSpiritCaller",
+    "stack": 1,
+    "price": 270,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "StaffThunderBlood",
+    "stack": 1,
+    "price": 230,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "ArrowBloodGold",
+    "stack": 20,
+    "price": 1,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BoltBloodGold",
+    "stack": 20,
+    "price": 1,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BattleaxeGold",
+    "stack": 1,
+    "price": 326,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BattleaxeGold_BloodLightning",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BattleaxeGold_FrostFire",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SledgeGold",
+    "stack": 1,
+    "price": 326,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SledgeGold_BloodLightning",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SledgeGold_FrostFire",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "THSwordGold",
+    "stack": 1,
+    "price": 320,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "THSwordGold_BloodLightning",
+    "stack": 1,
+    "price": 640,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "THSwordGold_FrostFire",
+    "stack": 1,
+    "price": 640,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AtgeirGold",
+    "stack": 1,
+    "price": 326,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AtgeirGold_BloodLightning",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AtgeirGold_FrostFire",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AxeGold",
+    "stack": 1,
+    "price": 326,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AxeGold_BloodLightning",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "AxeGold_FrostFire",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BowGold",
+    "stack": 1,
+    "price": 326,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BowGold_BloodLightning",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BowGold_FrostFire",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CrossbowGold",
+    "stack": 1,
+    "price": 326,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CrossbowGold_BloodLightning",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "CrossbowGold_FrostFire",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "FistGold",
+    "stack": 1,
+    "price": 320,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "FistGold_BloodLightning",
+    "stack": 1,
+    "price": 640,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "FistGold_FrostFire",
+    "stack": 1,
+    "price": 640,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "KnifeGold",
+    "stack": 1,
+    "price": 326,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "KnifeGold_BloodLightning",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "KnifeGold_FrostFire",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MaceGold",
+    "stack": 1,
+    "price": 326,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MaceGold_BloodLightning",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "MaceGold_FrostFire",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SpearGold",
+    "stack": 1,
+    "price": 326,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SpearGold_BloodLightning",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SpearGold_FrostFire",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SwordGold",
+    "stack": 1,
+    "price": 326,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SwordGold_BloodLightning",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "SwordGold_FrostFire",
+    "stack": 1,
+    "price": 646,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyBjorn",
+    "stack": 1,
+    "price": 60,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyGhost",
+    "stack": 1,
+    "price": 60,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyDraugrFem",
+    "stack": 1,
+    "price": 58,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyDeerWhite",
+    "stack": 1,
+    "price": 50,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyKvastur",
+    "stack": 1,
+    "price": 150,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyBjornUndead",
+    "stack": 1,
+    "price": 200,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophySkeletonHildir",
+    "stack": 1,
+    "price": 60,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyCultist_Hildir",
+    "stack": 1,
+    "price": 120,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyGoblinBruteBrosBrute",
+    "stack": 1,
+    "price": 230,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyGoblinBruteBrosShaman",
+    "stack": 1,
+    "price": 230,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyVolture",
+    "stack": 1,
+    "price": 160,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyBonemawSerpent",
+    "stack": 1,
+    "price": 160,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyCharredMelee",
+    "stack": 1,
+    "price": 320,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyCharredArcher",
+    "stack": 1,
+    "price": 320,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyAsksvin",
+    "stack": 1,
+    "price": 330,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyBlob_Lava",
+    "stack": 1,
+    "price": 300,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyCharredMage",
+    "stack": 1,
+    "price": 360,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyMorgen",
+    "stack": 1,
+    "price": 380,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyFallenValkyrie",
+    "stack": 1,
+    "price": 380,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyFader",
+    "stack": 1,
+    "price": 900,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophySeal",
+    "stack": 1,
+    "price": 150,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyMoose",
+    "stack": 1,
+    "price": 200,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyFrostTroll",
+    "stack": 1,
+    "price": 40,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyMole",
+    "stack": 1,
+    "price": 250,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyBarka",
+    "stack": 1,
+    "price": 300,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyBlob_Frost",
+    "stack": 1,
+    "price": 300,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyBlob_Morkhalla",
+    "stack": 1,
+    "price": 350,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyElaking",
+    "stack": 1,
+    "price": 400,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyWrithan",
+    "stack": 1,
+    "price": 450,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyJotunWarrior",
+    "stack": 1,
+    "price": 480,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "TrophyJotunWitch",
+    "stack": 1,
+    "price": 480,
+    "requiredGlobalKey": ""
+  },
+  {
+    "prefab": "BoneMawSerpentMeat",
+    "stack": 1,
+    "price": 13,
     "requiredGlobalKey": ""
   }
 ]

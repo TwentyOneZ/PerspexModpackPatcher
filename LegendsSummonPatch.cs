@@ -46,6 +46,7 @@ internal static class LegendsSummonPatch
         Skills.SkillType school;
         float coefficient;
         float config;
+        var replica = false;
         switch (__0)
         {
             case SE_RootsBuff roots:
@@ -74,6 +75,7 @@ internal static class LegendsSummonPatch
                     school = ValheimLegends.ValheimLegends.IllusionSkill;
                     coefficient = 0.25f;
                     config = VL_GlobalConfigs.c_metavokerReplica;
+                    replica = true;
                 }
                 else return;
                 break;
@@ -88,6 +90,7 @@ internal static class LegendsSummonPatch
         if (__0 is SE_Companion) zdo.Set("VL_Companion_Summoner", caster.GetZDOID());
         zdo.Set(DamageKey, LegendsEconomyPatch.Magic(caster.GetSkills().GetSkillLevel(school),
             LevelSystem.Instance.getParameter(Parameter.Body), coefficient, config));
+        if (replica) LegendsReplicaPatch.Mark(owner, zdo, __0.m_ttl);
         if (__0 is SE_RootsBuff rootsEffect) rootsEffect.damageModifier = 1f;
         if (__result is SE_RootsBuff appliedRoots)
         {

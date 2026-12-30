@@ -6,7 +6,7 @@ Install with Gale, which resolves this pack's Hexium and Thunderstore dependenci
 
 PerspexCharacterAuthority 1.0.7 is included inside `PerspexModpackPatcher.dll` and must run on the server and every client. It saves each character on the server in `BepInEx/config/PerspexCharacterAuthority/Characters/<account hash>/<character ID>/current.pca`, with backups alongside it. The first join uses the bundled `TwentyOneZ.PerspexCharacterAuthority.cfg` settings and begins fresh progression. Remove any separate `PerspexCharacterAuthority.dll` from an older installation.
 
-PerspexModpackPatcher 0.2.39 also includes the MyriadJewels login performance fix, the Deep North Zone Charge buff, quiver ammo requirement compatibility and the Resurrection dialog fix. Remove any separate `MyriadJewelsPerformancePatch.dll` from older profiles to avoid duplicate patches.
+PerspexModpackPatcher 0.2.40 also includes the MyriadJewels login performance fix, the Deep North Zone Charge buff, quiver ammo requirement compatibility and the Resurrection dialog fix. Remove any separate `MyriadJewelsPerformancePatch.dll` from older profiles to avoid duplicate patches.
 
 Features:
 <ul>
@@ -28,7 +28,7 @@ Features:
 </ul>
 <li>A level system with 6 attributes you are free to improve. These attributes affects class skills. Most equipment have requisites tied to these attributes, so pick your armor and weapon of choice!</li>
 <li>A profession system with 12 skills: Alchemist, Blacksmith, Builder, Cook, Explorer, Farmer, Forager, Jeweler, Lumberjack, Miner, Rancher or Sailor. Most have unique features or items they can craft. Pick 1 (configurable), but you can change it anytime (lowers that skill level by half). Increase this number by using Craftsman Trophies you can buy at the market or drop from bosses.</li>
-<li>You can mount boars, wolves and lox if a Rancher craft saddles for you!</li>
+<li>You can mount boars, wolves, lox, asksvins and moose if a Rancher crafts saddles for you!</li>
 <li>You can build ships if you are a skilled Sailor!</li>
 <li>You can build totems to flat the ground (mining), plant your crops (farming), build your houses (building) or even a ghost lumberyard to gather wood (lumberjack)!</li>
 <li>Hearthstone system to take you home quickly!</li>

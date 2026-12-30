@@ -9,8 +9,13 @@ internal static class LegendsCharmPatch
     private const string Control = "SE_VL_Charmcontrol";
     private const string Immunity = "SE_VL_CharmImmunity";
 
+    private const string CharmRpc = "Perspex_Charm";
+    internal const string ExpiryKey = "Perspex_CharmExpiry";
+
     internal static void Install(Harmony harmony)
     {
+        harmony.Patch(AccessTools.Method(typeof(Character), "Awake"),
+            postfix: new HarmonyMethod(typeof(LegendsCharmPatch), nameof(CharacterAwake)));
         harmony.Patch(AccessTools.Method(typeof(ObjectDB), "Awake"),
             postfix: new HarmonyMethod(typeof(LegendsCharmPatch), nameof(Register)));
         var copy = AccessTools.Method(typeof(ObjectDB), "CopyOtherDB");
@@ -43,7 +48,34 @@ internal static class LegendsCharmPatch
 
     private static void CharmSetup(StatusEffect __instance, Character character)
     {
-        if (__instance is SE_Charm && character != null && !character.IsPlayer()) character.SetTamed(true);
+        if (__instance is not SE_Charm || character == null || character.IsPlayer()) return;
+        // Tamed is synchronized: the creature becomes an ally of every player.
+        character.SetTamed(true);
+        var view = character.GetComponent<ZNetView>();
+        if (view != null && view.IsValid()) view.InvokeRPC(ZNetView.Everybody, CharmRpc, __instance.m_ttl);
+    }
+
+    // Only the Enchanter's game has the Charm effect. If that player left the area or the server, nothing
+    // ended it and the creature stayed tamed forever. Now whichever game controls the creature ends it.
+    private static void CharacterAwake(Character __instance)
+    {
+        if (__instance is Player) return;
+        var view = __instance.GetComponent<ZNetView>();
+        if (view == null || !view.IsValid()) return;
+        view.Register<float>(CharmRpc, (_, duration) =>
+        {
+            if (float.IsNaN(duration) || duration <= 0f) return;
+            // The Enchanter's game releases it first; this is the fallback.
+            if (view.IsOwner()) view.GetZDO().Set(ExpiryKey,
+                ZNet.instance.GetTime().AddSeconds(Mathf.Min(duration, 3600f) + 2f).Ticks);
+            Watch(__instance);
+        });
+        if (view.GetZDO().GetLong(ExpiryKey, 0L) != 0L) Watch(__instance);
+    }
+
+    private static void Watch(Character character)
+    {
+        if (character.GetComponent<PerspexCharmWatch>() == null) character.gameObject.AddComponent<PerspexCharmWatch>();
     }
 
     private static void CharmTick(SE_Charm __instance)
@@ -89,6 +121,32 @@ internal static class LegendsCharmPatch
             Class_Enchanter.QueuedAttack != Class_Enchanter.EnchanterAttackType.Charm) return;
         var control = ScriptableObject.CreateInstance<PerspexCharmControl>();
         player.GetSEMan().AddStatusEffect(control, true);
+    }
+}
+
+internal sealed class PerspexCharmWatch : MonoBehaviour
+{
+    private Character character;
+    private ZNetView view;
+
+    private void Awake()
+    {
+        character = GetComponent<Character>();
+        view = GetComponent<ZNetView>();
+        InvokeRepeating(nameof(Check), 1f, 1f);
+    }
+
+    private void Check()
+    {
+        if (ZNet.instance == null || !view.IsValid() || !view.IsOwner()) return;
+        var expiry = view.GetZDO().GetLong(LegendsCharmPatch.ExpiryKey, 0L);
+        if (expiry != 0L && character.IsTamed() && ZNet.instance.GetTime().Ticks < expiry) return;
+        if (expiry != 0L)
+        {
+            character.SetTamed(false);
+            view.GetZDO().Set(LegendsCharmPatch.ExpiryKey, 0L);
+        }
+        Destroy(this);
     }
 }
 

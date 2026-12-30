@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using EpicMMOSystem;
 using HarmonyLib;
+using Jotunn.Managers;
 using UnityEngine;
+using UnityEngine.UI;
 using ValheimLegends;
 
 namespace PerspexModpackPatcher;
@@ -15,6 +17,8 @@ internal static class LegendsTranslocationPatch
     private const string RpcCommit = "Perspex.Translocation.Commit";
     private const string RpcResult = "Perspex.Translocation.Result";
     private const string RpcCancel = "Perspex.Translocation.Cancel";
+    private const string Disconnected = "The other player disconnected.";
+    private const string Unconfirmed = "could not confirm the destination";
     private const string EffectName = "SE_Perspex_Translocation_CD";
     private static readonly int Mask = LayerMask.GetMask("Default", "static_solid", "Default_small", "piece", "piece_nonsolid", "vehicle", "character", "character_net");
     private static readonly Dictionary<string, Request> Incoming = new();
@@ -102,7 +106,7 @@ internal static class LegendsTranslocationPatch
             MageVisuals.Spawn("fx_VL_Lightburst", __instance.GetCenterPoint());
         }
         if (pending != null && (Time.realtimeSinceStartup >= pending.Deadline || !Online(pending.Peer)))
-            Cancel("Translocation request expired or target disconnected.");
+            Cancel(Online(pending.Peer) ? $"{Name(pending.Peer)} did not answer in time." : Disconnected);
         foreach (var key in Incoming.Where(pair => Time.realtimeSinceStartup >= pair.Value.Deadline || !Online(pair.Value.Peer))
                      .Select(pair => pair.Key).ToArray()) Incoming.Remove(key);
         foreach (var key in Seen.Where(pair => Time.realtimeSinceStartup - pair.Value > 60f)
@@ -129,11 +133,21 @@ internal static class LegendsTranslocationPatch
     private static string Name(long id) => Players().FirstOrDefault(p => p.id == id).name ?? "a player";
     private static bool Valid(Player player, bool combat, out string reason)
     {
-        reason = player == null || player.IsDead() ? "Player is unavailable." :
-            player.IsTeleporting() ? "Already teleporting." :
-            combat && (player.InAttack() && Time.time > castUntil || !player.CanSwitchPVP()) ? "Cannot use Translocation in combat." : null;
+        reason = Unavailable(player, true) is { } problem ? $"You {problem}." :
+            combat && player.InAttack() && Time.time > castUntil ? "You cannot use Translocation while attacking." :
+            combat && !player.CanSwitchPVP() ? "You were in combat in the last 10 seconds." : null;
         return reason == null;
     }
+
+    // These continue "You ..." on this game (self) or "<name> ..." on the other player's.
+    private static string Unavailable(Player player, bool self) =>
+        player == null ? (self ? "are" : "is") + " not in the world yet" :
+        player.IsDead() ? (self ? "are" : "is") + " dead" :
+        player.IsTeleporting() ? (self ? "are" : "is") + " already teleporting" : null;
+
+    private static string Restricted(Player player) =>
+        player.GetInventory().IsTeleportable(false) ? null :
+            "cannot teleport with " + TeleportMessages.RestrictedItem(player);
 
     private static float Remaining(Player player) =>
         Mathf.Max(0, player.GetSEMan().GetStatusEffect(EffectName.GetStableHashCode())?.GetRemaningTime() ?? 0);
@@ -146,8 +160,8 @@ internal static class LegendsTranslocationPatch
 
     private static bool CanPay(Player player, out string reason)
     {
-        reason = player.GetStamina() < Cost() ? $"Need {Cost():0.#} stamina." :
-            Remaining(player) > 0 && Stone(player) == null ? "Cooldown active; one Thunderstone can bypass it." : null;
+        reason = player.GetStamina() < Cost() ? $"Translocation needs {Cost():0.#} stamina; you have {player.GetStamina():0.#}." :
+            Remaining(player) > 0 && Stone(player) == null ? $"Translocation is on cooldown for {Remaining(player):0} s; one Thunderstone can bypass it." : null;
         return reason == null;
     }
 
@@ -157,21 +171,17 @@ internal static class LegendsTranslocationPatch
         var choices = Players().ToArray();
         if (choices.Length == 0) { Message("No online players available."); return; }
         CloseMenu();
-        var host = new GameObject("Perspex Translocation Menu");
-        menu = host.AddComponent<TranslocationMenu>();
-        menu.Show(choices, Send);
+        menu = TranslocationMenu.Create(choices, Send);
     }
 
     private static void Send(long peer, bool summon)
     {
         CloseMenu();
         var player = Player.m_localPlayer;
-        string reason = null;
-        if (pending != null || !Online(peer) || !Valid(player, true, out reason) || !CanPay(player, out reason))
-        {
-            Message(reason ?? "Translocation unavailable.");
-            return;
-        }
+        if (pending != null) { Message("You already have a request waiting for an answer."); return; }
+        if (!Online(peer)) { Message(Disconnected); return; }
+        if (!Valid(player, true, out var reason) || !CanPay(player, out reason)) { Message(reason); return; }
+        if (!summon && Restricted(player) is { } restricted) { Message($"You {restricted}."); return; }
         pending = new Request { Id = Guid.NewGuid().ToString("N"), Peer = peer,
             Deadline = Time.realtimeSinceStartup + 15f, Summon = summon, Start = player.transform.position };
         var package = new ZPackage();
@@ -191,9 +201,16 @@ internal static class LegendsTranslocationPatch
         var start = package.ReadVector3();
         var player = Player.m_localPlayer;
         if (id.Length != 32 || sender == ZNet.GetUID() || !Online(sender) || !Finite(start) ||
-            Seen.ContainsKey(id) || Incoming.Values.Any(r => r.Peer == sender) ||
-            !Valid(player, false, out _) || !UnifiedPopup.IsAvailable()) return;
+            Seen.ContainsKey(id)) return;
         Seen[id] = Time.realtimeSinceStartup;
+        var problem = Unavailable(player, false) ??
+            (Incoming.Values.Any(r => r.Peer == sender) ? "has not answered your previous request yet" :
+             !UnifiedPopup.IsAvailable() ? "cannot answer right now" : null);
+        if (problem != null)
+        {
+            Reply(sender, id, false, Vector3.zero, Vector3.zero, Quaternion.identity, problem);
+            return;
+        }
         Incoming[id] = new Request { Id = id, Peer = sender, Deadline = Time.realtimeSinceStartup + 15f,
             Summon = summon, Start = start };
         var prompt = summon ? $"{Name(sender)} wants to teleport you to them. Accept?" :
@@ -205,24 +222,43 @@ internal static class LegendsTranslocationPatch
 
     private static void Answer(string id, bool accept)
     {
-        if (!Incoming.TryGetValue(id, out var request)) return;
+        if (!Incoming.TryGetValue(id, out var request))
+        {
+            Message("That Translocation request expired or was cancelled.");
+            return;
+        }
         var player = Player.m_localPlayer;
-        var position = player.transform.position;
+        var position = player != null ? player.transform.position : Vector3.zero;
+        var rotation = player != null ? player.transform.rotation : Quaternion.identity;
         var safe = Vector3.zero;
-        accept &= Time.realtimeSinceStartup < request.Deadline && Online(request.Peer) &&
-                  Valid(player, false, out _) &&
-                  (!request.Summon || player.GetInventory().IsTeleportable(false)) &&
-                  (request.Summon || SafeNear(position, player.transform, out safe));
+        string mine = null, theirs = null;
+        if (accept)
+        {
+            mine = Unavailable(player, true);
+            theirs = Unavailable(player, false);
+            if (mine == null)
+                mine = theirs = Time.realtimeSinceStartup >= request.Deadline ? "answered too late" :
+                    request.Summon ? Restricted(player) :
+                    SafeNear(position, player.transform, out safe) ? null : "cannot receive anyone here: no safe space nearby";
+            accept = mine == null;
+        }
+        Reply(request.Peer, id, accept, position, safe, rotation, theirs ?? "");
+        request.Accepted = accept;
+        if (!accept || !request.Summon) Incoming.Remove(id);
+        Message(accept ? "Translocation accepted." : mine != null ? $"You {mine}." : "Translocation declined.");
+    }
+
+    private static void Reply(long peer, string id, bool accept, Vector3 position, Vector3 safe,
+        Quaternion rotation, string reason)
+    {
         var package = new ZPackage();
         package.Write(id);
         package.Write(accept);
         package.Write(position);
         package.Write(safe);
-        package.Write(player.transform.rotation);
-        ZRoutedRpc.instance.InvokeRoutedRPC(request.Peer, RpcReply, package);
-        request.Accepted = accept;
-        if (!accept || !request.Summon) Incoming.Remove(id);
-        Message(accept ? "Translocation accepted." : "Translocation declined or unavailable.");
+        package.Write(rotation);
+        package.Write(reason);
+        ZRoutedRpc.instance.InvokeRoutedRPC(peer, RpcReply, package);
     }
 
     private static void ReceiveReply(long sender, ZPackage package)
@@ -234,21 +270,23 @@ internal static class LegendsTranslocationPatch
         var rotation = package.ReadQuaternion();
         if (pending == null || pending.Id != id || pending.Peer != sender ||
             Time.realtimeSinceStartup >= pending.Deadline || pending.Accepted) return;
-        if (!accepted) { pending = null; Message("Translocation declined."); return; }
+        // Versions before 0.2.40 do not send the reason.
+        var refusal = package.GetPos() < package.Size() ? package.ReadString() : "";
+        if (!accepted)
+        {
+            pending = null;
+            Message($"{Name(sender)} {(refusal.Length > 0 ? refusal : "declined the Translocation")}.");
+            return;
+        }
         pending.Accepted = true;
         var player = Player.m_localPlayer;
-        string reason = null;
-        if (!Online(sender) || !Valid(player, true, out reason) || !CanPay(player, out reason))
-        {
-            Cancel(reason ?? "Target disconnected."); return;
-        }
+        if (!Online(sender)) { Cancel(Disconnected); return; }
+        if (!Valid(player, true, out var reason) || !CanPay(player, out reason)) { Cancel(reason); return; }
         if (!pending.Summon)
         {
-            if (!player.GetInventory().IsTeleportable(false) || !SafeReply(sender, anchor, destination) ||
-                !player.TeleportTo(destination, rotation, true))
-            {
-                Cancel("No safe destination or inventory cannot teleport."); return;
-            }
+            var problem = Restricted(player) ?? (!SafeReply(sender, anchor, destination) ? Unconfirmed :
+                !player.TeleportTo(destination, rotation, true) ? TeleportMessages.Wait : null);
+            if (problem != null) { Cancel($"You {problem}."); return; }
             Charge(player);
             Cast(player);
             Depart(player);
@@ -257,7 +295,7 @@ internal static class LegendsTranslocationPatch
         }
         if (!SafeNear(player.transform.position, player.transform, out var safe))
         {
-            Cancel("No safe destination near you."); return;
+            Cancel("There is no safe space next to you. Move to open, level ground."); return;
         }
         var commit = new ZPackage();
         commit.Write(id);
@@ -276,18 +314,23 @@ internal static class LegendsTranslocationPatch
         if (!Incoming.TryGetValue(id, out var request) || request.Peer != sender ||
             !request.Summon || !request.Accepted) return;
         var player = Player.m_localPlayer;
-        var success = Time.realtimeSinceStartup < request.Deadline && Online(sender) &&
-                      Valid(player, false, out _) && player.GetInventory().IsTeleportable(false) &&
-                      SafeReply(sender, anchor, destination) &&
-                      Vector3.Distance(request.Start, anchor) <= 40f &&
-                      player.TeleportTo(destination, rotation, true);
+        string Problem(bool self) => Unavailable(player, self) ?? Restricted(player) ??
+            (Time.realtimeSinceStartup >= request.Deadline ? "answered too late" :
+             !SafeReply(sender, anchor, destination) ? Unconfirmed :
+             Vector3.Distance(request.Start, anchor) > 40f ? "could not teleport: the Metavoker moved more than 40 m" : null);
+        var online = Online(sender);
+        var mine = Problem(true);
+        var theirs = Problem(false);
+        var success = online && mine == null && player.TeleportTo(destination, rotation, true);
+        if (!success) { mine ??= TeleportMessages.Wait; theirs ??= TeleportMessages.Wait; }
         if (success) Depart(player);
         Incoming.Remove(id);
         var result = new ZPackage();
         result.Write(id);
         result.Write(success);
-        if (Online(sender)) ZRoutedRpc.instance.InvokeRoutedRPC(sender, RpcResult, result);
-        Message(success ? "Summon accepted. Teleporting." : "Summon failed.");
+        result.Write(success ? "" : theirs);
+        if (online) ZRoutedRpc.instance.InvokeRoutedRPC(sender, RpcResult, result);
+        Message(success ? "Summon accepted. Teleporting." : online ? $"You {mine}." : Disconnected);
     }
 
     private static void ReceiveResult(long sender, ZPackage package)
@@ -303,7 +346,11 @@ internal static class LegendsTranslocationPatch
             MageVisuals.Spawn("fx_VL_ParticleLightburst", Player.m_localPlayer.GetCenterPoint());
             Message("Summon successful.");
         }
-        else Cancel("Summon failed.");
+        else
+        {
+            var refusal = package.GetPos() < package.Size() ? package.ReadString() : "";
+            Cancel($"{Name(sender)} {(refusal.Length > 0 ? refusal : "could not teleport")}.");
+        }
     }
 
     private static void ReceiveCancel(long sender, ZPackage package)
@@ -405,59 +452,138 @@ internal static class LegendsTranslocationPatch
         public override bool CanAdd(Character character) => character.IsPlayer();
     }
 
+    // Built from the game's own panel, buttons and fonts, like the other windows.
     private sealed class TranslocationMenu : MonoBehaviour
     {
-        private (long id, string name)[] players;
-        private Action<long, bool> select;
-        private Vector2 scroll;
-        private bool priorVisible;
-        private CursorLockMode priorLock;
+        private const float Width = 560f;
+        private const float RowHeight = 50f;
+        private const int VisibleRows = 7;
+        private static readonly Vector2 Top = new(0.5f, 1f);
+        private static readonly Vector2 Bottom = new(0.5f, 0f);
+        private static readonly Vector2 Left = new(0f, 0.5f);
+        private static readonly Vector2 Right = new(1f, 0.5f);
+        private bool blocking;
 
-        private void Awake()
+        internal static TranslocationMenu Create((long id, string name)[] players, Action<long, bool> select)
         {
-            priorVisible = Cursor.visible;
-            priorLock = Cursor.lockState;
+            var gui = GUIManager.Instance;
+            var middle = new Vector2(0.5f, 0.5f);
+            var listHeight = Mathf.Min(players.Length, VisibleRows) * RowHeight;
+            var panel = gui.CreateWoodpanel(GUIManager.CustomGUIFront.transform, middle, middle, Vector2.zero,
+                Width, listHeight + 200f, false);
+            panel.name = "Perspex Translocation Menu";
+            var created = panel.AddComponent<TranslocationMenu>();
+
+            Label(panel.transform, "Translocation", Top, new Vector2(0f, -45f), gui.AveriaSerifBold, 32,
+                gui.ValheimOrange, Width - 60f, 44f, TextAnchor.MiddleCenter);
+            Label(panel.transform, "Choose a player. They must accept the request.", Top, new Vector2(0f, -82f),
+                gui.AveriaSerif, 18, gui.ValheimBeige, Width - 60f, 28f, TextAnchor.MiddleCenter);
+
+            var content = List(panel.transform, players.Length, listHeight);
+            for (var index = 0; index < players.Length; index++) Row(content, index, players[index], select);
+
+            Click(gui.CreateButton("Cancel", panel.transform, Bottom, Bottom, new Vector2(0f, 45f), 150f, 42f), CloseMenu);
+            return created;
         }
 
-        internal void Show((long id, string name)[] choices, Action<long, bool> action)
+        private static RectTransform List(Transform parent, int count, float height)
         {
-            players = choices;
-            select = action;
+            var gui = GUIManager.Instance;
+            var scrolls = count > VisibleRows;
+            var view = new GameObject("Players", typeof(RectTransform), typeof(Image), typeof(RectMask2D), typeof(ScrollRect));
+            view.transform.SetParent(parent, false);
+            Place((RectTransform)view.transform, Top, new Vector2(scrolls ? -10f : 0f, -105f - height / 2f),
+                Width - (scrolls ? 80f : 60f), height);
+            view.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.35f);
+
+            var content = (RectTransform)new GameObject("Content", typeof(RectTransform)).transform;
+            content.SetParent(view.transform, false);
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = Vector2.one;
+            content.pivot = Top;
+            content.anchoredPosition = Vector2.zero;
+            content.sizeDelta = new Vector2(0f, count * RowHeight);
+
+            var scroll = view.GetComponent<ScrollRect>();
+            scroll.viewport = (RectTransform)view.transform;
+            scroll.content = content;
+            scroll.horizontal = false;
+            scroll.vertical = scrolls;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 35f;
+            if (!scrolls) return content;
+
+            var bar = DefaultControls.CreateScrollbar(gui.ValheimControlResources).GetComponent<Scrollbar>();
+            bar.transform.SetParent(parent, false);
+            bar.SetDirection(Scrollbar.Direction.BottomToTop, true);
+            Place((RectTransform)bar.transform, Top, new Vector2(Width / 2f - 38f, -105f - height / 2f), 12f, height);
+            gui.ApplyScrollbarStyle(bar);
+            scroll.verticalScrollbar = bar;
+            return content;
+        }
+
+        private static void Row(RectTransform content, int index, (long id, string name) player, Action<long, bool> select)
+        {
+            var gui = GUIManager.Instance;
+            var row = new GameObject("Player", typeof(RectTransform), typeof(Image));
+            var rect = (RectTransform)row.transform;
+            rect.SetParent(content, false);
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = Vector2.one;
+            rect.pivot = Top;
+            rect.anchoredPosition = new Vector2(0f, -index * RowHeight);
+            rect.sizeDelta = new Vector2(0f, RowHeight - 2f);
+            row.GetComponent<Image>().color = new Color(0f, 0f, 0f, index % 2 == 0 ? 0.35f : 0.15f);
+
+            var name = Label(rect, player.name, Left, new Vector2(125f, 0f), gui.AveriaSerifBold, 20, Color.white,
+                220f, RowHeight - 6f, TextAnchor.MiddleLeft);
+            name.supportRichText = false;
+            name.horizontalOverflow = HorizontalWrapMode.Wrap;
+            name.resizeTextForBestFit = true;
+            name.resizeTextMinSize = 12;
+            name.resizeTextMaxSize = 20;
+            Click(gui.CreateButton("Go To", rect, Right, Right, new Vector2(-175f, 0f), 105f, 38f), () => select(player.id, false));
+            Click(gui.CreateButton("Summon", rect, Right, Right, new Vector2(-62f, 0f), 105f, 38f), () => select(player.id, true));
+        }
+
+        private static Text Label(Transform parent, string value, Vector2 anchor, Vector2 position, Font font, int size,
+            Color color, float width, float height, TextAnchor alignment)
+        {
+            var text = GUIManager.Instance.CreateText(value, parent, anchor, anchor, position, font, size, color,
+                true, Color.black, width, height, false).GetComponent<Text>();
+            text.alignment = alignment;
+            text.raycastTarget = false;
+            return text;
+        }
+
+        private static void Place(RectTransform rect, Vector2 anchor, Vector2 position, float width, float height)
+        {
+            rect.anchorMin = rect.anchorMax = anchor;
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = position;
+            rect.sizeDelta = new Vector2(width, height);
+        }
+
+        private static void Click(GameObject button, Action action) =>
+            button.GetComponent<Button>().onClick.AddListener(() => action());
+
+        // Frees the cursor and keeps the game's own menu closed while the window is open.
+        private void Awake()
+        {
+            GUIManager.BlockInput(true);
+            blocking = true;
         }
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape) || Player.m_localPlayer == null || ZNet.instance == null) CloseMenu();
-            else { Cursor.visible = true; Cursor.lockState = CursorLockMode.None; }
+            if (Input.GetKeyDown(KeyCode.Escape) || Player.m_localPlayer == null || Player.m_localPlayer.IsDead() ||
+                ZNet.instance == null) CloseMenu();
         }
 
         private void OnDestroy()
         {
-            Cursor.visible = priorVisible;
-            Cursor.lockState = priorLock;
-        }
-
-        private void OnGUI()
-        {
-            if (players == null) return;
-            var width = Mathf.Min(620, Screen.width - 40);
-            var height = Mathf.Min(540, Screen.height - 40);
-            var rect = new Rect((Screen.width - width) / 2f, (Screen.height - height) / 2f, width, height);
-            GUI.Box(new Rect(0, 0, Screen.width, Screen.height), "");
-            GUI.Box(rect, "TRANSLOCATION");
-            GUI.Label(new Rect(rect.x + 20, rect.y + 30, width - 40, 30),
-                "Choose a player. They must accept the request.");
-            var view = new Rect(rect.x + 20, rect.y + 65, width - 40, height - 125);
-            scroll = GUI.BeginScrollView(view, scroll, new Rect(0, 0, width - 65, players.Length * 46));
-            for (var index = 0; index < players.Length; index++)
-            {
-                var row = players[index];
-                GUI.Label(new Rect(10, index * 46, width - 290, 40), row.name);
-                if (GUI.Button(new Rect(width - 275, index * 46, 100, 36), "Go To")) select(row.id, false);
-                if (GUI.Button(new Rect(width - 165, index * 46, 100, 36), "Summon")) select(row.id, true);
-            }
-            GUI.EndScrollView();
-            if (GUI.Button(new Rect(rect.x + width / 2f - 60, rect.yMax - 52, 120, 36), "Cancel")) CloseMenu();
+            if (blocking) GUIManager.BlockInput(false);
+            blocking = false;
         }
     }
 }

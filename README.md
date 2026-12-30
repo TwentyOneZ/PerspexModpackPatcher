@@ -10,7 +10,7 @@ To build, install .NET SDK and set `ValheimPath` to your Valheim directory. The 
 
 ## Features
 
-- Hearthstone, Marketstone and Deathstone consumables. Look at an owned bed and press **P** to set the Hearthstone destination. Home and death positions are stored with the player and can read prior Hearthstone position files.
+- Hearthstone, Marketstone and Deathstone consumables. Look at an owned bed and press **P** to set the Hearthstone destination. The home position is stored with the player, which PerspexCharacterAuthority saves on the server. Deathstone visits the remaining tombstones from the oldest to the newest.
 - Consumable trophies for extra rows, quick slots, lightweight slots, ammo, misc, food and four utility slot levels. The trophies set player keys used by the modpack's ExtraSlots configuration.
 - Coin cost for repairing worn equipment, based on the coin amount in its crafting recipe, quality, wear and a configurable multiplier. The repair tooltip lists costs, and coins are removed after a successful repair.
 - Creature trophies grant configurable experience when EpicMMOSystem is installed. The original UsefulTrophiesXP DLL is not needed.

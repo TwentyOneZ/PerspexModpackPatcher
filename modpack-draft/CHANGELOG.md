@@ -1,3 +1,35 @@
+<h3>Changelog 1.4.26</h3>
+<ul>
+<li><b>Portals:</b> the Black Marble Portal (Yagluth) now carries metals only up to silver, as intended. An update of Advanced Portals had reset it to allow everything.</li>
+<li><b>Portals:</b> the stone portal (Queen) now carries every item when you choose the destination on the map. It was refusing metals.</li>
+<li><b>Metavoker:</b> the illusions of Replica are now allies of every player, not only of the Metavoker. They no longer attack your friends, and your friends no longer see them as enemies.</li>
+<li><b>Hearthstone, Marketstone and Deathstone:</b> when you cannot teleport, the message now tells you why: which item is not allowed, too much weight, being in water, or what keeps you from resting (wet, cold, no fire, an enemy nearby...).</li>
+<li><b>Metavoker:</b> Translocation also tells you exactly what went wrong, with you or with the other player. Its player list has a new window in the game's own style.</li>
+<li><b>Sleep:</b> players who are AFK (5 minutes without moving) no longer count when the server checks if half of the players are in bed. AFK players already in bed still count.</li>
+<li><b>Hearthstone:</b> your destination is kept only with your character on the server, and is saved as soon as you set it.</li>
+<li><b>Deathstone:</b> now takes you to your tombstones that still exist, from the oldest to the newest, one for each stone used. Tombstones you already emptied are skipped.</li>
+<li><b>Enchanter:</b> charmed creatures are allies of every player, and no longer stay tamed forever if the Enchanter leaves before Charm ends.</li>
+<li><b>Ranching:</b> wolves use the Mountain Saddle, which now requires Ranching 50. The wolf saddle mission gives it instead of the Forest Saddle, which no longer fits any animal.</li>
+<li><b>Missions:</b> asksvin and moose saddles are now available without a Rancher, for 20 trophies and 8000 or 10000 coins, from level 50 and 70. The lox saddle mission now requires level 35 (was 20).</li>
+<li><b>Ranching:</b> saddles now need skill 65 for lox (was 80), 80 for asksvins (was 90) and 90 for moose (was 95). Boars stay at 20.</li>
+<li><b>Ranching:</b> births now give experience, half as much as a slaughter. Eggs do not count.</li>
+<li><b>Ranching:</b> taming and slaughter now use the best Rancher in range, not the closest player.</li>
+<li><b>Ranching:</b> at skill 100, offspring have a 10% chance to be born one level higher. It is 5% from skill 50.</li>
+<li><b>Pets:</b> wolves, lox, asksvins and moose now bond with the first player who presses E on them once tamed. Only the owner can command them, but anyone can ride them. The bond is permanent. Shift + B calls your pets within 100 m and mounts a saddled one when it arrives, and Shift + V cancels the call.</li>
+<li><b>Farming:</b> the Advanced Seed Totem now requires its own blueprint (Farming 50) and covers a square of 12 x 12 m. A mod update had let anyone build it without a blueprint. The normal totem is unchanged.</li>
+<li><b>Farming and Exploration:</b> you can now pay for training in both with the Mysterious Wanderer, at the same prices as the other professions.</li>
+<li><b>Missions:</b> the Medium Ship blueprint text now shows its real price, 1800 coins.</li>
+<li><b>Traders:</b> flax, linen thread and barley flour now sell for much less, since a field of crops made too many coins. Stone axes and ooze bombs also sell for less than before.</li>
+<li><b>Traders:</b> Eitr-weave armor and the Arbalest now sell for prices in line with other Mistlands gear.</li>
+<li><b>Traders:</b> equipment, materials, food and trophies from Ashlands and the Deep North now have sell prices, and so do bear gear and the mountain, asksvin and moose saddles.</li>
+<li><b>Traders:</b> fish, Eitr, Surtling Cores, Dragon Tears, cloudberries and other useful items that could not be sold now can be.</li>
+<li><b>Traders:</b> bread, bread dough, blood pudding, barley wine, Ymir Flesh and the Yagluth crystal sell for less, so crafting them only to sell no longer makes coins.</li>
+<li><b>Traders:</b> no crafted, cooked, brewed or smelted item sells for more than its materials anymore. Food, meads, potions, XP drinks and fusion boxes sell for less, and ores and scraps now sell for the same as their bars.</li>
+<li><b>Crafting:</b> the Ashlands and Deep North recipes that were missing the coin cost now have it: 1820 coins for Ashlands and 3840 for Deep North, for each craft and upgrade. Many weapons, helmets, shields and staves, and every piece made in the Deep North foundry, had no cost in coins.</li>
+<li>Removed the configuration files of mods that are no longer in the modpack.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.40. The server and every player should update together.</li>
+</ul>
+
 <h3>Changelog 1.4.25</h3>
 <ul>
 <li><b>Rogue:</b> you now take 40% less fall damage, plus 0.4% for each point of Dexterity, up to 80% less at 100 points.</li>

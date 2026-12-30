@@ -599,7 +599,8 @@ public sealed class PerspexCharacterAuthorityPlugin : BaseUnityPlugin
         player.GiveDefaultItems();
         VLBridge.Reset(player);
         player.m_customData["HS_HearthPos"] = "0|0|0";
-        player.m_customData["Perspex_LastDeathPos"] = "0|0|0";
+        player.m_customData.Remove("Perspex_LastDeathPos");
+        player.m_customData.Remove("Perspex_VisitedTombstones");
         profile.SavePlayerData(player);
         Audit("FreshProgression applied before OnSpawned.");
         SubmitLocalSnapshot("fresh progression");

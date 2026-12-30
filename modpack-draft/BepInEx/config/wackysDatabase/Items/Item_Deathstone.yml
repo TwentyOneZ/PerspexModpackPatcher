@@ -1,7 +1,7 @@
 name: Deathstone
 m_weight: 1
 m_name: Deathstone
-m_description: One way trip to your last grave!
+m_description: One way trip to your oldest remaining grave!
 clonePrefabName: Hearthstone
 mockName: 
 customIcon: Deathstone.png

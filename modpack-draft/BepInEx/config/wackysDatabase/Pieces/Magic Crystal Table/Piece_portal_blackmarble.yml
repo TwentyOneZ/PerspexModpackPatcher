@@ -2,7 +2,7 @@ name: portal_blackmarble
 piecehammer: Hammer
 m_name: $item_blackmarble $piece_portal
 sizeMultiplier: 1
-m_description: '$piece_portal_description Can Teleport: (Anything)'
+m_description: '$piece_portal_description Can Teleport: (Silver, SilverOre, Iron, IronScrap, Copper, CopperOre, CopperScrap, Tin, TinOre, Bronze)'
 customIcon: 
 clonePrefabName: 
 material: 

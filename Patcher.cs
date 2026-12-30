@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.39")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.40")]
 [BepInDependency(MarketplaceQuestPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
@@ -47,7 +47,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.39 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.40 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -120,6 +120,7 @@ public sealed class Patcher : BaseUnityPlugin
                 Install("Legends Execute", () => LegendsExecutePatch.Install(harmony));
                 Install("Legends Berserk", () => LegendsBerserkStatusPatch.Install(harmony));
                 Install("Legends Seed Regeneration", () => LegendsSeedPatch.Install(harmony));
+                Install("Legends Replica", () => LegendsReplicaPatch.Install(harmony));
                 Install("Legends summons", () => LegendsSummonPatch.Install(harmony));
                 Install("Legends companions", () => LegendsCompanionPatch.Install(harmony));
                 Install("Legends class statuses", () => LegendsClassStatusPatch.Install(harmony));
@@ -138,11 +139,18 @@ public sealed class Patcher : BaseUnityPlugin
         Install("Creature rescue", () => CreatureRescuePatch.Install(harmony));
         if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(MarketplaceQuestPatch.Guid))
             Install("Marketplace quests", () => MarketplaceQuestPatch.Install(harmony));
+        Install("Deathstone", () => DeathstonePatch.Install(harmony));
         Install("Map and inventory", () => MapInventoryPatch.Install(harmony));
         if (loaded.Contains("Building") && loaded.Contains("PlanBuild") && !loaded.Contains("PlanBuild_Building"))
             Install("Building and PlanBuild", () => PlanBuildBuildingPatch.Install(harmony));
         if (loaded.Contains("Groups"))
             Install("Party coin sharing", () => GroupCoinSharePatch.Install(harmony));
+        if (loaded.Contains("NoAFKEvents"))
+            Install("AFK players and sleep", () => SleepPatch.Install(harmony));
+        if (loaded.Contains("SeedTotem"))
+            Install("Advanced Seed Totem", () => SeedTotemPatch.Install(harmony));
+        if (loaded.Contains("Ranching"))
+            Install("Ranching", () => RanchingPatch.Install(harmony));
         if (loaded.Contains("Professions"))
         {
             Install("Professions", () => ProfessionsPatch.Install(harmony));
@@ -164,7 +172,7 @@ public sealed class Patcher : BaseUnityPlugin
         Register("Hearthstone", "Hearthstone", "Returns to your chosen bed.", icon: "Hearthstone");
         Register("Marketstone", "Marketstone", "Returns to the discovered merchant.", icon: "Marketstone");
         if (!registerFallbackItems.Value) return;
-        Register("Deathstone", "Deathstone", "Returns to your last death.", "Stone", 2, "Coins", 10, "Carrot", 5);
+        Register("Deathstone", "Deathstone", "Returns to your oldest remaining tombstone.", "Stone", 2, "Coins", 10, "Carrot", 5);
         Register("ExtraRowTrophy", "Inventory Expansion Trophy", "Unlocks an inventory row.");
         Register("QuickSlotsTrophy", "Quick Slots Trophy", "Unlocks a quick slot.");
         Register("LightenedSlotsTrophy", "Lightweight Trophy", "Unlocks lightweight slots.");
@@ -243,16 +251,20 @@ internal static class ConsumablePatch
         if (name != "Hearthstone" && name != "Deathstone" && name != "LastDeathStone" && name != "Marketstone")
             return true;
 
+        if (name == "Deathstone" || name == "LastDeathStone")
+        {
+            DeathstonePatch.Use(player, inventory ?? player.GetInventory(), item);
+            return false;
+        }
+
         Vector3 destination;
         if (name == "Hearthstone")
             destination = HearthstonePatch.GetHome(player);
-        else if (name == "Deathstone" || name == "LastDeathStone")
-            destination = HearthstonePatch.GetDeath(player);
         else
         {
             if (ZoneSystem.instance == null || !ZoneSystem.instance.GetLocationIcon("Vendor_BlackForest", out destination))
             {
-                player.Message(MessageHud.MessageType.Center, "Find the merchant first.");
+                player.Message(MessageHud.MessageType.Center, "The merchant has not been found yet.");
                 return false;
             }
             destination += Vector3.up;
@@ -260,20 +272,21 @@ internal static class ConsumablePatch
 
         if (destination == Vector3.zero)
         {
-            player.Message(MessageHud.MessageType.Center, "No destination recorded.");
+            player.Message(MessageHud.MessageType.Center,
+                "Hearthstone destination not set. Look at your bed and press P.");
             return false;
         }
-        if ((!Patcher.AllowRestricted.Value && !player.IsTeleportable(false)) ||
-            (!Patcher.AllowEncumbered.Value && player.IsEncumbered()) ||
-            (!Patcher.AllowTargeted.Value && player.IsTargeted()) ||
-            (!Patcher.AllowInWater.Value && player.InWater()) ||
-            (Patcher.RequireResting.Value && !player.GetSEMan().HaveStatusEffect("Resting".GetStableHashCode())))
+        if (TeleportMessages.StoneProblem(player) is { } problem)
         {
-            player.Message(MessageHud.MessageType.Center, "You cannot teleport now.");
+            player.Message(MessageHud.MessageType.Center, problem);
             return false;
         }
         if (!player.TeleportTo(destination, player.transform.rotation, true))
+        {
+            player.Message(MessageHud.MessageType.Center, player.IsTeleporting()
+                ? "You are already teleporting." : "You " + TeleportMessages.Wait + ".");
             return false;
+        }
         (inventory ?? player.GetInventory()).RemoveItem(item, 1);
         return false;
     }
@@ -328,11 +341,15 @@ internal static class ConsumedTrophyKeysPatch
 internal static class HearthstonePatch
 {
     private const string HomeKey = "HS_HearthPos";
-    private const string DeathKey = "Perspex_LastDeathPos";
 
     internal static Vector3 GetHome(Player player) => Get(player, HomeKey);
-    internal static Vector3 GetDeath(Player player) => Get(player, DeathKey);
-    internal static void SetHome(Player player, Vector3 position) => Save(player, HomeKey, position);
+
+    // Character data is stored on the server by PerspexCharacterAuthority. Send it now instead of at the next autosave.
+    internal static void SetHome(Player player, Vector3 position)
+    {
+        Save(player, HomeKey, position);
+        PerspexCharacterAuthority.PerspexCharacterAuthorityPlugin.SubmitCurrentSnapshot();
+    }
 
     private static Vector3 Get(Player player, string key)
     {
@@ -341,17 +358,7 @@ internal static class HearthstonePatch
             return position;
         var zdo = player.GetComponent<ZNetView>()?.GetZDO();
         position = zdo?.GetVec3(key, Vector3.zero) ?? Vector3.zero;
-        if (position != Vector3.zero) return position;
-        try
-        {
-            var file = PositionFile(player, key);
-            if (!File.Exists(file)) return Vector3.zero;
-            var legacy = File.ReadAllText(file);
-            if (!TryParsePosition(legacy, out position)) return Vector3.zero;
-            player.m_customData[key] = legacy;
-            return position;
-        }
-        catch (IOException) { return Vector3.zero; }
+        return position;
     }
 
     private static bool TryParsePosition(string text, out Vector3 position)
@@ -373,17 +380,7 @@ internal static class HearthstonePatch
         var encoded = string.Join("|", value.x.ToString("R", CultureInfo.InvariantCulture),
             value.y.ToString("R", CultureInfo.InvariantCulture), value.z.ToString("R", CultureInfo.InvariantCulture));
         player.m_customData[key] = encoded;
-        try
-        {
-            var file = PositionFile(player, key);
-            Directory.CreateDirectory(Path.GetDirectoryName(file));
-            File.WriteAllText(file, encoded);
-        }
-        catch (IOException) { }
     }
-
-    private static string PositionFile(Player player, string key) => Path.Combine(Paths.ConfigPath, "Hearthstone",
-        (key == HomeKey ? "HSPosition_" : "HSLastDeath_") + player.GetPlayerID().ToString(CultureInfo.InvariantCulture) + ".txt");
 
     [HarmonyPatch(typeof(Bed), nameof(Bed.GetHoverText))]
     private static class BedHint
@@ -406,14 +403,4 @@ internal static class HearthstonePatch
             if (!__result && item?.m_shared?.m_name == "Hearthstone") __result = true;
         }
     }
-
-    [HarmonyPatch(typeof(Player), nameof(Player.OnDeath))]
-    private static class Death
-    {
-        private static void Prefix(Player __instance)
-        {
-            if (__instance == Player.m_localPlayer) Save(__instance, DeathKey, __instance.transform.position);
-        }
-    }
-
 }

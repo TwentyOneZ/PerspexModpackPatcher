@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.40 — 2026-12-30
+
+- Metavoker: Replicas are now allies of every player. Only the Metavoker's own game knew they were friendly, so everyone else saw hostile creatures that attacked and could be attacked.
+- Metavoker: Replicas now expire on time and drop nothing even when another player's game takes control of them.
+- Advanced Seed Totem: covers 12 x 12 m instead of 5 x 5 m. The normal Seed Totem keeps its 5 m radius.
+- Ranching: taming and slaughter credit the Rancher with the highest skill in range instead of the closest player. Births give 25 experience within 50 m (a slaughter gives 50); eggs do not count. The chance of a higher level offspring doubles at skill 100.
+- Hearthstone, Marketstone and Deathstone now say why they refuse to teleport: the restricted item, weight, water, or what is preventing the Resting effect. The rules are unchanged.
+- Translocation now gives a specific reason for each failure on both sides, including why the other player could not accept. Go To with a restricted item is refused before the request is sent.
+- Translocation: the player list now uses the game's own wood panel, buttons and fonts.
+- Sleep: players marked as AFK by NoAFKEvents (5 minutes without moving) no longer count toward the players needed in bed. AFK players in bed still count.
+- Hearthstone: a new destination is sent to the server at once, with the character. The local position files (`BepInEx/config/Hearthstone`) are no longer written or read.
+- Deathstone: visits the tombstones that still exist, from the oldest to the newest, instead of the position of the last death. The server supplies the list. After visiting all of them it starts again from the oldest.
+- Enchanter: a charmed creature is an ally of every player. It no longer stays tamed forever when the Enchanter leaves the area or the server during Charm.
+
 ## 0.2.39 — 2026-12-30
 
 - Rogue and the Druid's Fenring form: fall damage is reduced by 40% + 0.4% per point of Dexterity, up to 80% at 100 points. It multiplies with other fall damage bonuses.
