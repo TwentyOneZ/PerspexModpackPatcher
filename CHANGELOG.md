@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.41 — 2026-12-30
+
+- MerchantSignposts and Smoothbrain Building: the server can place merchant signposts again. Building looked for a local player, failed on the dedicated server, and every attempt left a post and a blank sign in the world.
+- The server removes those repeated posts and blank signs when it loads the world. Signs built by players, and signposts that are complete, are kept.
+
 ## 0.2.40 — 2026-12-30
 
 - Metavoker: Replicas are now allies of every player. Only the Metavoker's own game knew they were friendly, so everyone else saw hostile creatures that attacked and could be attacked.

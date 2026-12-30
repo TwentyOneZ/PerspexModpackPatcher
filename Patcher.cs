@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.40")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.41")]
 [BepInDependency(MarketplaceQuestPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
@@ -47,7 +47,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.40 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.41 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -143,6 +143,12 @@ public sealed class Patcher : BaseUnityPlugin
         Install("Map and inventory", () => MapInventoryPatch.Install(harmony));
         if (loaded.Contains("Building") && loaded.Contains("PlanBuild") && !loaded.Contains("PlanBuild_Building"))
             Install("Building and PlanBuild", () => PlanBuildBuildingPatch.Install(harmony));
+        if (loaded.Contains("MerchantSignposts"))
+        {
+            if (loaded.Contains("Building"))
+                Install("Building without a local player", () => SignpostPatch.InstallBuilding(harmony));
+            Install("Signpost leftovers", () => SignpostPatch.InstallCleanup(harmony));
+        }
         if (loaded.Contains("Groups"))
             Install("Party coin sharing", () => GroupCoinSharePatch.Install(harmony));
         if (loaded.Contains("NoAFKEvents"))
