@@ -98,7 +98,7 @@ internal static class LegendsClassFixesPatch
             if (KeyName(setting?.Value) is { } key && Input.GetKeyDown(key)) KeyFrames[key] = Time.frameCount;
     }
 
-    private static string KeyName(string hotkey)
+    internal static string KeyName(string hotkey)
     {
         var key = hotkey?.Trim().ToLowerInvariant();
         return key?.Length == 1 && (key[0] is >= 'a' and <= 'z' or >= '0' and <= '9') ? key : null;

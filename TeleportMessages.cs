@@ -56,6 +56,7 @@ internal static class TeleportMessages
             problems.Add("You must not be cold.");
         if (effects.HaveStatusEffect(SEMan.s_statusEffectBurning)) problems.Add("You must not be burning.");
         if (player.IsSensed()) problems.Add("Enemies must not notice you.");
-        return problems.Count == 0 ? "Wait a moment." : string.Join(" ", problems);
+        return problems.Count == 0 ? TranslationPatch.Text("Wait a moment.") :
+            string.Join(" ", problems.ConvertAll(TranslationPatch.Text));
     }
 }

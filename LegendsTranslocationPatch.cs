@@ -54,6 +54,8 @@ internal static class LegendsTranslocationPatch
         }
     }
 
+    internal static bool MenuOpen => menu != null;
+
     private static bool BlockAbilities(ref bool __result)
     {
         if (menu == null) return true;
@@ -130,7 +132,7 @@ internal static class LegendsTranslocationPatch
     }
 
     private static bool Online(long id) => Players().Any(p => p.id == id);
-    private static string Name(long id) => Players().FirstOrDefault(p => p.id == id).name ?? "a player";
+    private static string Name(long id) => Players().FirstOrDefault(p => p.id == id).name ?? TranslationPatch.Text("a player");
     private static bool Valid(Player player, bool combat, out string reason)
     {
         reason = Unavailable(player, true) is { } problem ? $"You {problem}." :
@@ -215,7 +217,7 @@ internal static class LegendsTranslocationPatch
             Summon = summon, Start = start };
         var prompt = summon ? $"{Name(sender)} wants to teleport you to them. Accept?" :
             $"{Name(sender)} wants to teleport to you. Accept?";
-        UnifiedPopup.Push(new YesNoPopup("Translocation", prompt,
+        UnifiedPopup.Push(new YesNoPopup(TranslationPatch.Text("Translocation"), TranslationPatch.Text(prompt),
             () => { UnifiedPopup.Pop(); Answer(id, true); },
             () => { UnifiedPopup.Pop(); Answer(id, false); }, localizeText: false, coverBackground: true));
     }
@@ -474,9 +476,9 @@ internal static class LegendsTranslocationPatch
             panel.name = "Perspex Translocation Menu";
             var created = panel.AddComponent<TranslocationMenu>();
 
-            Label(panel.transform, "Translocation", Top, new Vector2(0f, -45f), gui.AveriaSerifBold, 32,
+            Label(panel.transform, TranslationPatch.Text("Translocation"), Top, new Vector2(0f, -45f), gui.AveriaSerifBold, 32,
                 gui.ValheimOrange, Width - 60f, 44f, TextAnchor.MiddleCenter);
-            Label(panel.transform, "Choose a player. They must accept the request.", Top, new Vector2(0f, -82f),
+            Label(panel.transform, TranslationPatch.Text("Choose a player. They must accept the request."), Top, new Vector2(0f, -82f),
                 gui.AveriaSerif, 18, gui.ValheimBeige, Width - 60f, 28f, TextAnchor.MiddleCenter);
 
             var content = List(panel.transform, players.Length, listHeight);
@@ -542,8 +544,8 @@ internal static class LegendsTranslocationPatch
             name.resizeTextForBestFit = true;
             name.resizeTextMinSize = 12;
             name.resizeTextMaxSize = 20;
-            Click(gui.CreateButton("Go To", rect, Right, Right, new Vector2(-175f, 0f), 105f, 38f), () => select(player.id, false));
-            Click(gui.CreateButton("Summon", rect, Right, Right, new Vector2(-62f, 0f), 105f, 38f), () => select(player.id, true));
+            Click(gui.CreateButton(TranslationPatch.Text("Go To"), rect, Right, Right, new Vector2(-175f, 0f), 105f, 38f), () => select(player.id, false));
+            Click(gui.CreateButton(TranslationPatch.Text("Summon"), rect, Right, Right, new Vector2(-62f, 0f), 105f, 38f), () => select(player.id, true));
         }
 
         private static Text Label(Transform parent, string value, Vector2 anchor, Vector2 position, Font font, int size,

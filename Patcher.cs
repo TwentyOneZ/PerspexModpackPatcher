@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.41")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.42")]
 [BepInDependency(MarketplaceQuestPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
@@ -47,7 +47,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.41 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.42 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -55,12 +55,20 @@ public sealed class Patcher : BaseUnityPlugin
     private void Start()
     {
         TrophyXpPatch.Install();
+        Install("Translations", () => TranslationPatch.Install(harmony));
+        Install("Rail panel translations", () => RailTranslationPatch.Install(harmony));
         ExplorationPatch.RemoveConflictingPatches(harmony);
         var loaded = AppDomain.CurrentDomain.GetAssemblies().Select(assembly => assembly.GetName().Name).ToArray();
         if (AccessTools.TypeByName("MyriadJewels.HerbPlantableFix") != null &&
             !loaded.Contains("MyriadJewelsPerformancePatch") &&
             Install("MyriadJewels prefab search", () => MyriadJewelsPerformancePatch.Install(harmony)))
             Logger.LogInfo("MyriadJewels sage/mint prefab search limited to one global scan per 90 frames.");
+        if (loaded.Contains("MyriadJewels") && loaded.Contains("Jewelcrafting") &&
+            !loaded.Contains("BalrondBattleFlow") && !loaded.Contains("BalrondDualMastery") &&
+            Install("MyriadJewels effects", () => MyriadJewelsEffectsPatch.Install(harmony)))
+            Logger.LogInfo("MyriadJewels adrenaline, dual wield and regeneration gems adapted.");
+        if (loaded.Contains("Jewelcrafting") && loaded.Contains("EpicJewels") && loaded.Contains("MyriadJewels"))
+            Install("Gem synergy page", () => GemSynergyPage.Install(harmony));
         if (loaded.Contains("EpicMMOSystem"))
             Install("EpicMMO levels", () => EpicMmoPatch.Install(harmony));
         if (loaded.Contains("ItemRequiresSkillLevel") && loaded.Contains("BowsBeforeHoes"))
@@ -109,6 +117,7 @@ public sealed class Patcher : BaseUnityPlugin
                 Install("Legends martial damage", () => LegendsMartialDamagePatch.Install(harmony));
                 Install("Dual wield balance", () => LegendsDualWieldBalancePatch.Install(harmony));
                 Install("Legends Metavoker motion", () => LegendsMetavokerMotionPatch.Install(harmony));
+                Install("Legends Warp", () => LegendsWarpPatch.Install(harmony));
                 Install("Legends ally support", () => LegendsAllyPatch.Install(harmony));
                 Install("Legends hit marks", () => LegendsHitMarks.Install(harmony));
                 Install("Legends Venom", () => LegendsVenomPatch.Install(harmony));
@@ -397,7 +406,7 @@ internal static class HearthstonePatch
             var zdo = __instance.GetComponent<ZNetView>()?.GetZDO();
             if (player != null && zdo != null &&
                 (zdo.GetLong("owner", 0L) == player.GetPlayerID() || __instance.IsCurrent()))
-                __result += "\n[<color=yellow><b>P</b></color>] Set hearthstone";
+                __result += "\n[<color=yellow><b>P</b></color>] " + TranslationPatch.Text("Set hearthstone");
         }
     }
 

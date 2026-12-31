@@ -32,12 +32,15 @@ internal static class LegendsDualWieldBalancePatch
         player.LeftItem?.m_shared.m_itemType == ItemDrop.ItemData.ItemType.OneHandedWeapon &&
         player.RightItem?.m_shared.m_itemType == ItemDrop.ItemData.ItemType.OneHandedWeapon;
 
+    internal static bool IsDualSkill(Skills.SkillType type) => dualSkills != null && dualSkills.ContainsValue(type);
+
     // The game's own curve: 40% to 100%, with 15% of variation.
     private static void OffhandFactor(Player __instance, Skills.SkillType __0, ref float __result)
     {
         if (!dualSkills.ContainsValue(__0)) return;
         var middle = Mathf.Lerp(0.4f, 1f, __instance.GetSkillFactor(__0));
         __result = UnityEngine.Random.Range(Mathf.Clamp01(middle - 0.15f), Mathf.Clamp01(middle + 0.15f));
+        if (MyriadJewelsEffectsPatch.Installed) __result *= MyriadJewelsEffectsPatch.OffhandBonus(__instance);
     }
 
     // Shares differ because DualWield swings each weapon type at its own speed.

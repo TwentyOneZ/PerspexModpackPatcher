@@ -169,7 +169,7 @@ internal static class ProfessionsPatch
             if (!selected && active.Count >= allowed)
             {
                 element.Select.interactable = true;
-                element.buttontxt.text = "Unlock";
+                element.buttontxt.text = TranslationPatch.Text("Unlock");
             }
             element.m_Title.text = LevelSuffix.Replace(element.m_Title.text, "");
             var skill = (Skills.SkillType)SkillType.Invoke(null, new object[] { pair.Key });
@@ -179,11 +179,13 @@ internal static class ProfessionsPatch
         var panel = ((GameObject)Panel.GetValue(null))?.GetComponent<ProfessionPanel>();
         if (panel == null) return;
         var text = panel.description.text;
-        var suffixStart = text.IndexOf("\nCraftsman Trophy x ", StringComparison.Ordinal);
+        var trophy = "\n" + TranslationPatch.Text("Craftsman Trophy") + " x ";
+        var suffixStart = text.IndexOf(trophy, StringComparison.Ordinal);
         if (suffixStart >= 0) text = text.Substring(0, suffixStart);
         text = SelectionCount.Replace(text, $" / {allowed} professions selected.");
         var label = ((ConfigEntry<Professions.Professions.Toggle>)Reset.GetValue(null)).Value == Professions.Professions.Toggle.On ? "50%" : "100%";
-        panel.description.text = text + $"\nCraftsman Trophy x {Cost(allowed)} unlocks another profession.\nRelearn at {label} of your previous level.";
+        panel.description.text = text + trophy + Cost(allowed) + " " + TranslationPatch.Text("unlocks another profession.") + "\n" +
+            TranslationPatch.Text($"Relearn at {label} of your previous level.");
     }
 
     private static void ShowLevel(Skill_Element element, int level)

@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.2.42 — unreleased
+
+- Brazilian Portuguese: players whose game uses that language see Valheim Legends and the patcher's own messages in Portuguese: ability names, skills, status effects, messages, raven texts and slot trophies. Class texts keep the original ability name in parentheses. Other languages still see English.
+- Brazilian Portuguese: the modpack's own items, set bonuses and build pieces are translated too, as well as the names, descriptions and dialogues of the quests and skill training, and the main quest window texts.
+- Brazilian Portuguese: the other mods of the modpack are translated as well, mainly Jewelcrafting and MyriadJewels gems, MagicPlugin, professions, vehicles, elevators, banners, lights, Marketplace windows, and the effects and infusions in creature names. The settings menus stay in English.
+- Changing the game's language no longer turns gem names and effects into codes such as "[jc_...]" until the next start.
+- Only what is shown on the screen is translated. Item, creature and effect names are unchanged in the game's data, saves and network messages.
+- All classes: abilities no longer run once for every player nearby. Legends used the other player's body and altitude with your keys, so a Warp could spend its cooldown and move nobody.
+- Metavoker: a Warp released above 100 FPS is no longer lost. Legends skipped frames while it charged, and the key could be released in a skipped one.
+- Metavoker: a Warp that fails now says why: an obstacle, a fall, a dodge, an open window, build mode, a recent teleport, a seat or saddle, or an error.
+- Compendium: a new page, "Gem synergies", lists the 33 synergies of Jewelcrafting, EpicJewels and MyriadJewels, with what each one requires and gives. It is also in Brazilian Portuguese.
+- Compendium: the Valheim Legends class pages are easier to read. Each ability has its own block with a colored name, its costs and cooldown on a separate line, highlighted key combinations and one detail per line, under headings for abilities, passives, repair and attributes. The information is the same.
+- EpicJewels: its Brazilian Portuguese texts, which were a machine translation with wrong meanings, are replaced. PotionsPlus had Brazilian Portuguese texts that the game never loaded, and the tiered saddles of MountUpRestored were in English; both are now translated.
+- Brazilian Portuguese: ValheimRAFT's rail, station, logistics crate and power panels are translated, including states, schedules, error messages and crosshair texts, and so are the 74 loading screen tips.
+- Brazilian Portuguese: corrected texts that came with EpicMMO, ExtraSlots, Seasons and Resurrection. In EpicMMO, stamina and the Endurance attribute had the same name, and so did stamina and Vigour; the attribute is now "Vitalidade", as in the class texts.
+- MyriadJewels: the Bloodstone gems, Adrenal Spike, the dual wield Tourmaline gems and six synergies did nothing without two Balrond mods. They now use the game's own adrenaline and Smoothbrain DualWield, with new values:
+  - Values are simple / advanced / perfect. High adrenaline is 60% or more of the trinket's maximum. Without a trinket, the adrenaline effects do nothing.
+  - Manic Cycle: +8 / 14 / 20% adrenaline gained. Crest Amp: +4 / 7 / 10% damage at high adrenaline.
+  - Surge Detonate: the first attack within 5 s of the trinket activating deals +30 / 45 / 60% damage. Overcharge Lean: +6 / 10 / 15% damage for 6 s after it activates. Trinket Resonance: its effect lasts 10 / 15 / 20% longer.
+  - High-Water Anchor: high adrenaline decays 12 / 20 / 30% slower and damage taken is reduced by 2 / 3 / 5%.
+  - Adrenal Spike: 8 / 12 / 15% chance on each attack for 1 / 1.5 / 2 adrenaline. With Warpath, the average is limited to 0.5 per attack.
+  - Off-Hand Catch-Up: +5 / 9 / 14% damage with the second weapon. Paired Rhythm: +3 / 5 / 8% damage for 3 s every 4 hits. Twin Blade Aptitude keeps its values.
+  - Manic Engine: +10% adrenaline gained and +15 points on Surge Detonate. Crest Sovereign: adrenaline is high from 45%, with +4% damage. Fused Pulse: +15% eitr regeneration at high adrenaline. Warpath: +0.3 adrenaline per attack. Pack & Pulse: familiars deal +20% damage for 6 s after the trinket activates. Twin Tempest: +5% damage with a pair, and Paired Rhythm lasts 5 s.
+  - Opposed Hearts: the 6% damage reduction, which was permanent by mistake, now applies below 30% adrenaline. It also gives +6% damage for 6 s after the trinket activates.
+- MyriadJewels: Second Wind, Clear Head, Second Lung and Orange Reservoir shortened the regeneration delay again on every update until it was almost zero, and Combat Breath and Second Lung did the same to the block cost. They now give the reduction written on the gem.
+- MyriadJewels: Combat Crow summoned nothing, because its creature comes from another mod. It now summons a small volture.
+- MyriadJewels: the texts of these effects describe what they do, and High-Water Anchor, Off-Hand Catch-Up and Pack & Pulse no longer show a broken name.
+
 ## 0.2.41 — 2026-12-30
 
 - MerchantSignposts and Smoothbrain Building: the server can place merchant signposts again. Building looked for a local player, failed on the dedicated server, and every attempt left a post and a blank sign in the world.

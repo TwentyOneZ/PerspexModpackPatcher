@@ -75,8 +75,9 @@ internal static class LegendsMetavokerMotionPatch
     // With nothing in sight the hit point stayed at the centre of the world, and the Warp stopped at that distance.
     private static bool Aim(Vector3 origin, Vector3 direction, out RaycastHit hit, float distance, int mask)
     {
-        if (Physics.Raycast(origin, direction, out hit, distance, mask)) return true;
-        hit.point = origin + direction * 1000f;
-        return false;
+        var found = Physics.Raycast(origin, direction, out hit, distance, mask);
+        if (!found) hit.point = origin + direction * 1000f;
+        LegendsWarpPatch.Released(found ? hit.collider : null);
+        return found;
     }
 }

@@ -68,7 +68,7 @@ internal static class RepairPatch
                 var cost = player.NoCostCheat() ? 0 : CoinsNeeded(item);
                 var color = cost <= coins ? "white" : "red";
                 lines.Add("<color=" + color + ">" + Localization.instance.Localize(item.m_shared.m_name) +
-                          ": " + (cost == 0 ? "Free" : cost + " coins") + "</color>");
+                          ": " + TranslationPatch.Text(cost == 0 ? "Free" : cost + " coins") + "</color>");
             }
             repairTooltip = string.Join("\n", lines);
         }

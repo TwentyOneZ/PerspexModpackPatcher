@@ -1,0 +1,562 @@
+# Texts written in the code of ValheimRAFT's rail, station and power panels (RailTranslationPatch.cs). Kept apart from the
+# other texts because the words are short. The rest of those panels is in Portuguese_Brazilian.mods.txt, by its name, so
+# some lines below start in Portuguese: the panel puts an English word in the middle of a translated text.
+# {0!} is a part that is translated on its own.
+
+# --- States ---
+Docked
+= Atracado
+Moving
+= Em movimento
+Stopped
+= Parado
+OutOfFuel
+= Sem combustível
+WaitingForPower
+= Esperando energia
+EnteringDock
+= Entrando na doca
+ExitingDock
+= Saindo da doca
+Transitioning
+= Em transição
+Entering Dock
+= Entrando na doca
+Exiting Dock
+= Saindo da doca
+Out of Fuel
+= Sem combustível
+Waiting Power
+= Esperando energia
+Unlinked
+= Sem ligação
+Unknown
+= Desconhecido
+Docked (Here)
+= Atracado (aqui)
+Docked (Unknown Station)
+= Atracado (estação desconhecida)
+Docked ({0})
+= Atracado ({0})
+Moving To ({0})
+= Indo para ({0})
+Entering Dock ({0})
+= Entrando na doca ({0})
+Exiting Dock ({0})
+= Saindo da doca ({0})
+Transitioning ({0})
+= Em transição ({0})
+Stopped ({0})
+= Parado ({0})
+Out of Fuel ({0})
+= Sem combustível ({0})
+Waiting Power ({0})
+= Esperando energia ({0})
+Sched: Off
+= Horário: desligado
+Sched: Paused
+= Horário: pausado
+Sched: No Stops
+= Horário: sem paradas
+Sched: Active
+= Horário: ativo
+<color={0}>{1!}</color>
+= <color={0}>{1!}</color>
+Arriving
+= Chegando
+{0}  |  Estado: {1!}
+= {0}  |  Estado: {1!}
+{0}  |  {1!}  |  {2!}
+= {0}  |  {1!}  |  {2!}
+Resume Route
+= Retomar a rota
+Resume Route ({0})
+= Retomar a rota ({0})
+
+# --- Why a schedule waits ---
+Paused by manual dispatch
+= Pausado por envio manual
+Paused by manual stop
+= Pausado por parada manual
+Paused by manual override
+= Pausado manualmente
+Schedule active
+= Horário ativo
+Schedule disabled
+= Horário desativado
+Schedule inactive
+= Horário inativo
+Scheduling disabled
+= Horários desativados
+Resumed mid-route
+= Retomado no meio da rota
+Resumed itinerary leg
+= Trecho retomado
+No schedule stops configured
+= Nenhuma parada configurada
+Car is {0!}
+= Veículo: {0!}
+Car is not docked at a station
+= O veículo não está em uma estação
+Next stop is current station
+= A próxima parada é a estação atual
+Dispatch failed: {0!} (retry in {1}s)
+= Falha no envio: {0!} (nova tentativa em {1}s)
+Dispatch failed: {0!}
+= Falha no envio: {0!}
+Dispatch cooldown ({0}s)
+= Próximo envio em {0}s
+Dispatching to {0}
+= Enviando para {0}
+Shuttle dispatching to {0}
+= Enviando por demanda para {0}
+Dwelling ({0}s / {1}s)
+= Em espera ({0}s / {1}s)
+Waiting for demand
+= Esperando demanda
+Waiting for logistics transfer to finish
+= Esperando a transferência de itens terminar
+Max dwell timeout reached
+= Tempo máximo de espera atingido
+Ready to depart
+= Pronto para partir
+All departure conditions met
+= Todas as condições de partida cumpridas
+Departure condition met
+= Condição de partida cumprida
+Waiting for condition
+= Esperando uma condição
+Logistics system not active
+= A logística não está ativa
+Time elapsed
+= Tempo decorrido
+Waiting ({0}s / {1}s)
+= Esperando ({0}s / {1}s)
+Within time window
+= Dentro da janela de horário
+Waiting for time window ({0})
+= Esperando a janela de horário ({0})
+Cargo ready ({0} any item)
+= Carga pronta ({0} de qualquer item)
+Cargo ready ({0})
+= Carga pronta ({0})
+Waiting for cargo ({0} any item)
+= Esperando carga ({0} de qualquer item)
+Waiting for cargo ({0})
+= Esperando carga ({0})
+Cargo empty (any item)
+= Sem carga (qualquer item)
+Cargo empty ({0})
+= Sem carga ({0})
+Waiting for cargo unload ({0} any item left)
+= Esperando descarregar ({0} de qualquer item)
+Waiting for cargo unload ({0} left)
+= Esperando descarregar ({0})
+Cargo full ({0}%)
+= Carga cheia ({0}%)
+Waiting for cargo fill ({0}% / {1}%)
+= Esperando encher a carga ({0}% / {1}%)
+Supply available ({0} any item)
+= Fornecimento disponível ({0} de qualquer item)
+Supply available ({0})
+= Fornecimento disponível ({0})
+Waiting for supply ({0} any item)
+= Esperando fornecimento ({0} de qualquer item)
+Waiting for supply ({0})
+= Esperando fornecimento ({0})
+Demand active ({0} any item)
+= Demanda ativa ({0} de qualquer item)
+Demand active ({0})
+= Demanda ativa ({0})
+Waiting for demand ({0} any item)
+= Esperando demanda ({0} de qualquer item)
+Waiting for demand ({0})
+= Esperando demanda ({0})
+Unknown condition
+= Condição desconhecida
+
+# --- Schedules ---
+Paused
+= Pausado
+Active
+= Ativo
+No Schedule
+= Sem horário
+TimetableLoop
+= Percurso em ciclo
+DemandShuttle
+= Por demanda
+TimetableLoop ({0} paradas)
+= Percurso em ciclo ({0} paradas)
+DemandShuttle ({0} paradas)
+= Por demanda ({0} paradas)
+Ativo ({0!})
+= Ativo ({0!})
+Estado do horário: {0!}
+= Estado do horário: {0!}
+Horário ativo: {0!} ({1!})
+= Horário ativo: {0!} ({1!})
+Modo: {0!}
+= Modo: {0!}
+{0} (Espera {1}s-{2}s, All, {3} cond.)
+= {0} (Espera {1}s-{2}s, todas, {3} cond.)
+{0} (Espera {1}s-{2}s, Any, {3} cond.)
+= {0} (Espera {1}s-{2}s, qualquer uma, {3} cond.)
+  • {0} (TimetableLoop, {1} paradas)
+=   • {0} (percurso em ciclo, {1} paradas)
+  • {0} (DemandShuttle, {1} paradas)
+=   • {0} (por demanda, {1} paradas)
+Time Elapsed
+= Tempo decorrido
+Time of Day
+= Hora do dia
+Station Supply
+= Fornecimento da estação
+Station Demand
+= Demanda da estação
+Cargo >=
+= Carga >=
+Cargo Empty
+= Sem carga
+Cargo Full
+= Carga cheia
+  • (Invalid condition)
+=   • (Condição inválida)
+  • Time >= {0}
+=   • Tempo >= {0}
+  • Day Window {0}
+=   • Janela do dia {0}
+  • Supply @ {0}: Any >= {1}
+=   • Fornecimento em {0}: qualquer item >= {1}
+  • Supply @ {0}: {1} >= {2}
+=   • Fornecimento em {0}: {1} >= {2}
+  • Supply: Any >= {0}
+=   • Fornecimento: qualquer item >= {0}
+  • Supply: {0} >= {1}
+=   • Fornecimento: {0} >= {1}
+  • Demand @ {0}: Any >= {1}
+=   • Demanda em {0}: qualquer item >= {1}
+  • Demand @ {0}: {1} >= {2}
+=   • Demanda em {0}: {1} >= {2}
+  • Demand: Any >= {0}
+=   • Demanda: qualquer item >= {0}
+  • Demand: {0} >= {1}
+=   • Demanda: {0} >= {1}
+  • Cargo >= Any ({0})
+=   • Carga >= qualquer item ({0})
+  • Cargo >= {0}
+=   • Carga >= {0}
+  • Cargo Empty (Any)
+=   • Sem carga (qualquer item)
+  • Cargo Empty ({0})
+=   • Sem carga ({0})
+  • Cargo Full >= {0}
+=   • Carga cheia >= {0}
+
+# --- Energy, distances and options ---
+Eitr: --
+= Éter: --
+0/0 (No Capacity)
+= 0/0 (sem capacidade)
+{0}/{1} (Empty)
+= {0}/{1} (vazio)
+{0}/{1} (Low)
+= {0}/{1} (baixo)
+{0}/{1} (Ready)
+= {0}/{1} (pronto)
+Wood Fuel: {0}  |  Eitr: {1} (Storage: {2})
+= Madeira: {0}  |  Éter: {1} (reservatório: {2})
+Wood Fuel: {0}  |  Eitr: {1}
+= Madeira: {0}  |  Éter: {1}
+Wood Fuel: {0} | Eitr: {1}
+= Madeira: {0} | Éter: {1}
+Dedicated Station Power: Not Connected (0 Eitr)
+= Energia da estação: sem conexão (0 de éter)
+Dedicated Station Power ({0}): {1} Eitr
+= Energia da estação ({0}): {1} de éter
+Rail Network Storage: Not Connected (0 Eitr)
+= Reserva da rede ferroviária: sem conexão (0 de éter)
+Rail Network Storage ({0} net(s)): {1} Eitr
+= Reserva da rede ferroviária ({0} rede(s)): {1} de éter
+Position unavailable
+= Posição indisponível
+{0}m from station
+= a {0}m da estação
+{0}m away
+= a {0}m
+{0} (Local X:{1}m, Y:{2}m, Z:{3}m):
+= {0} (local X:{1}m, Y:{2}m, Z:{3}m):
+{0} (Return, {1}m, ~{2}s)
+= {0} (retorno, {1}m, ~{2}s)
+{0} (Reconnect + {1} hop, {2}m, ~{3}s)
+= {0} (reconectar + {1} trecho(s), {2}m, ~{3}s)
+{0} ({1} hop, {2}m, ~{3}s)
+= {0} ({1} trecho(s), {2}m, ~{3}s)
+{0} (Current Station)
+= {0} (estação atual)
+{0} | Prev ({1}): {2}m | Next ({3}): {4}m
+= {0} | Anterior ({1}): {2}m | Próxima ({3}): {4}m
+Manual Connection ({0} Placed Poles — Free)
+= Conexão manual ({0} torres colocadas, grátis)
+Automatic Connection ({0} Poles — {1} Network Eitr, {2})
+= Conexão automática ({0} torres, {1} de éter da rede, {2})
+Automatic Connection ({0} Poles — {1})
+= Conexão automática ({0} torres, {1})
+[{0}] Bi-Dir ({1}) | {2}, {3}p
+= [{0}] Ida e volta ({1}) | {2}, {3} torres
+[{0}] Outbound ({1}) | {2}, {3}p
+= [{0}] Só ida ({1}) | {2}, {3} torres
+[{0}] Inbound ({1}) | {2}, {3}p
+= [{0}] Só chegada ({1}) | {2}, {3} torres
+ID da linha atual: Unassigned
+= ID da linha atual: nenhum
+ID da linha atribuída: Unassigned
+= ID da linha atribuída: nenhum
+Alinhar à linha: Bottom
+= Alinhar à linha: embaixo
+Alinhar à linha: Center
+= Alinhar à linha: centro
+Alinhar à linha: Top
+= Alinhar à linha: em cima
+Ordenar: Name{0}
+= Ordenar: nome{0}
+Ordenar: Distance{0}
+= Ordenar: distância{0}
+Ordenar: Status{0}
+= Ordenar: estado{0}
+Ordenar: Date{0}
+= Ordenar: data{0}
+Ordenar: Version{0}
+= Ordenar: versão{0}
+Ordenar: Pack{0}
+= Ordenar: pacote{0}
+[Here] {0}
+= [Aqui] {0}
+{0} (unlinked) #{1}
+= {0} (sem ligação) #{1}
+Pole (unassigned)
+= Torre (sem linha)
+Route #{0}
+= Rota #{0}
+
+# --- Builder ---
+Holograma: Off
+= Holograma: desligado
+Holograma: StationPreview
+= Holograma: prévia na estação
+Holograma: DockProjection
+= Holograma: projeção na doca
+Tipo de veículo a criar: Inherit
+= Tipo de veículo a criar: do projeto
+Tipo de veículo a criar: Water
+= Tipo de veículo a criar: aquático
+Tipo de veículo a criar: Land
+= Tipo de veículo a criar: terrestre
+Tipo de veículo a criar: Rail
+= Tipo de veículo a criar: ferroviário
+Tipo: Water
+= Tipo: aquático
+Tipo: Sub
+= Tipo: submarino
+Tipo: Land
+= Tipo: terrestre
+Tipo: Air
+= Tipo: aéreo
+Tipo: Rail
+= Tipo: ferroviário
+Tipo: All
+= Tipo: todos
+
+# --- Logistics crates ---
+Caixote de logística Supply {0}
+= Caixote de fornecimento {0}
+Caixote de logística Demand {0}
+= Caixote de demanda {0}
+Caixote de logística Buffer {0}
+= Caixote de transporte {0}
+Caixote de logística Collector {0}
+= Caixote coletor {0}
+Modo de coleta: AllowAll
+= Modo de coleta: aceitar tudo
+Modo de coleta: AllowList
+= Modo de coleta: só da lista
+Modo de coleta: ExcludeList
+= Modo de coleta: menos a lista
+
+# --- Power history ---
+Consumer
+= Consumidor
+Charge Plate
+= Placa de recarga
+Drain Plate
+= Placa de drenagem
+Vehicle Charge
+= Recarga de veículo
+Vehicle Export
+= Energia do veículo
+Storage Refill
+= Reservatório
+Met
+= Atendida
+Low
+= Insuficiente
+
+# --- What the crosshair shows ---
+Connected Lines: {0}
+= Linhas conectadas: {0}
+[<color=yellow><b>E</b></color>] Open Rail Network
+= [<color=yellow><b>E</b></color>] Abrir a rede ferroviária
+Rail Pylon Tower
+= Torre da ferrovia
+Route: Unassigned
+= Rota: nenhuma
+Route: {0}
+= Rota: {0}
+Position: ({0})
+= Posição: ({0})
+[<color=yellow><b>E</b></color>] Assign Route
+= [<color=yellow><b>E</b></color>] Atribuir uma rota
+Rail Controller
+= Controle da ferrovia
+Rail Controller (Not linked to a Rail Platform)
+= Controle da ferrovia (sem ligação com uma plataforma)
+Status: {0!}
+= Estado: {0!}
+[<color=yellow><b>E</b></color>] Open Rail Controls
+= [<color=yellow><b>E</b></color>] Abrir os controles
+[<color=yellow><b>Shift+E</b></color>] Quick Stop / Continue
+= [<color=yellow><b>Shift+E</b></color>] Parar / continuar
+[<color=yellow><b>1-8</b></color>] Add Wood Fuel
+= [<color=yellow><b>1-8</b></color>] Colocar madeira
+
+# --- Messages ---
+Saved
+= Salvo
+Error: {0!}
+= Erro: {0!}
+Erro: {0!}
+= Erro: {0!}
+Unknown error.
+= Erro desconhecido.
+Waiting for server registration for station '{0}'. Use 'Retry Sync / Register Station' above if sync does not complete automatically.
+= Esperando o servidor registrar a estação '{0}'. Se a sincronização não terminar sozinha, use 'Sincronizar / registrar' acima.
+Station '{0}' is not yet registered in the local server rail graph. Use 'Register Station' above to register it now.
+= A estação '{0}' ainda não está registrada na rede do servidor local. Use 'Registrar estação' acima para registrá-la agora.
+Enter a numeric {0} offset.
+= Digite um número para a posição {0}.
+Invalid {0} offset '{1}'.
+= Posição {0} inválida: '{1}'.
+{0} offset must be between {1} and {2}.
+= A posição {0} precisa estar entre {1} e {2}.
+Station is not connected to an Eitr Power Network (need {0} Eitr to auto-build).
+= A estação não está conectada a uma rede de éter (a construção automática exige {0} de éter).
+Not enough Eitr on power network ({0} Eitr required to auto-build).
+= Falta éter na rede de energia ({0} de éter para a construção automática).
+Invalid station stop.
+= Parada inválida.
+Invalid replacement station stop.
+= Parada substituta inválida.
+Selected schedule stop no longer exists.
+= A parada escolhida não existe mais.
+Pylon tower not found.
+= Torre não encontrada.
+Pole is {0}m from the nearest point on '{1}' (max {2}m).
+= A torre está a {0}m do ponto mais próximo de '{1}' (máx. {2}m).
+Both stations must exist before connecting.
+= As duas estações precisam existir para serem conectadas.
+Both stations must exist in the rail network before creating a line.
+= As duas estações precisam existir na rede para criar uma linha.
+Both endpoints must be specified.
+= Informe as duas pontas da linha.
+A rail line cannot connect a station to itself.
+= Uma linha não pode ligar uma estação a ela mesma.
+Rail ID cannot be empty.
+= O ID da linha não pode ficar vazio.
+Rail car not found.
+= Veículo ferroviário não encontrado.
+Rail car '{0}' not found.
+= Veículo ferroviário '{0}' não encontrado.
+Moving or docking rail vehicles must be stopped before reconnecting.
+= O veículo precisa estar parado para se reconectar.
+No rail route line is within {0}m of the vehicle.
+= Nenhuma rota a menos de {0}m do veículo.
+The nearest rail route is missing one or both station endpoints.
+= A rota mais próxima está sem uma ou as duas estações das pontas.
+Dispatch failed.
+= Falha no envio.
+Rail car is already entering dock at that destination.
+= O veículo já está entrando na doca desse destino.
+Rail car is already en route to that destination.
+= O veículo já está a caminho desse destino.
+Rail car is already at the destination station.
+= O veículo já está na estação de destino.
+Rail car is already moving.
+= O veículo já está em movimento.
+Rail car is not currently moving.
+= O veículo não está em movimento.
+Rail car is not stopped.
+= O veículo não está parado.
+Rail car must be at a known station or on a nearby rail route to start a new itinerary.
+= Para iniciar uma viagem, o veículo precisa estar em uma estação ou perto de uma rota.
+Target station belongs to a different Rail Network. Subscribe this Rail Controller to that network first.
+= A estação de destino é de outra rede ferroviária. Ligue antes este controle a essa rede.
+No valid route from current mid-line position.
+= Nenhuma rota válida a partir da posição atual.
+No route.
+= Sem rota.
+No connected rail route from '{0}' to '{1}'.
+= Nenhuma rota liga '{0}' a '{1}'.
+Current station has no connected rail lines.
+= A estação atual não tem linhas conectadas.
+Rail car state is missing.
+= Faltam os dados do veículo.
+Automated travel requires {0} Eitr (onboard: {1}). Dock at an Eitr-powered station to recharge.
+= A viagem automática exige {0} de éter (a bordo: {1}). Atraque em uma estação com éter para recarregar.
+Insufficient fuel for {0}m trip (need {1} wood fuel or {2} Eitr).
+= Falta combustível para a viagem de {0}m (precisa de {1} de madeira ou {2} de éter).
+Vehicle position is unavailable for nearby rail route recovery.
+= A posição do veículo não está disponível para buscar rotas próximas.
+Station or vehicle data unavailable.
+= Os dados da estação ou do veículo não estão disponíveis.
+Vehicle is currently moving.
+= O veículo está em movimento.
+Vehicle is currently entering dock.
+= O veículo está entrando na doca.
+Vehicle is currently exiting dock.
+= O veículo está saindo da doca.
+Vehicle is currently transitioning.
+= O veículo está em transição.
+Already docked at this station.
+= Já está atracado nesta estação.
+Vehicle position unavailable.
+= A posição do veículo não está disponível.
+Out of docking range ({0}m / {1}m max).
+= Longe demais para atracar ({0}m / máx. {1}m).
+Clipboard or JSON input is empty.
+= Não há nenhum horário copiado.
+Enter a schedule name before saving.
+= Digite um nome para o horário antes de salvar.
+Schedule JSON could not be parsed.
+= Não foi possível ler o horário copiado.
+Schedule JSON is missing a Stops list.
+= O horário copiado não tem a lista de paradas.
+Invalid schedule JSON: {0}
+= Horário copiado inválido: {0}
+Unsupported schedule JSON version ({0}).
+= Versão do horário copiado não aceita ({0}).
+Failed to save schedule preset: {0}
+= Não foi possível salvar o modelo de horário: {0}
+Failed to delete schedule preset: {0}
+= Não foi possível apagar o modelo de horário: {0}
+Station is currently busy.
+= A estação está ocupada.
+Vehicle is already being scrapped.
+= O veículo já está sendo desmontado.
+A blueprint must be pinned before starting fabrication.
+= Fixe um projeto antes de iniciar a fabricação.
+Cannot change pinned blueprint while fabrication or scrapping is in progress.
+= Não é possível trocar o projeto fixado durante uma fabricação ou desmontagem.
+Cannot unpin while fabrication or scrapping is in progress.
+= Não é possível desafixar durante uma fabricação ou desmontagem.
+Invalid vehicle persistent ID.
+= ID do veículo inválido.

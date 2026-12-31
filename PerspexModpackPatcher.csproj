@@ -13,7 +13,11 @@
     <Compile Remove="authority\obj\**\*.cs" />
     <Compile Remove="authority.Tests\**\*.cs" />
     <Compile Remove="tests\**\*.cs" />
+    <Compile Remove="translation.Tests\**\*.cs" />
     <EmbeddedResource Include="TrophyXpDefaults.txt" />
+    <EmbeddedResource Include="Translations\Portuguese_Brazilian.txt" />
+    <EmbeddedResource Include="Translations\Portuguese_Brazilian.mods.txt" />
+    <EmbeddedResource Include="Translations\Rail\Portuguese_Brazilian.txt" LogicalName="PerspexModpackPatcher.Translations.Portuguese_Brazilian.rail.txt" />
     <EmbeddedResource Include="Assets\Hearthstone.png" />
     <EmbeddedResource Include="Assets\Marketstone.png" />
     <Reference Include="BepInEx"><HintPath>$(Core)\BepInEx.dll</HintPath><Private>false</Private></Reference>
@@ -36,5 +40,7 @@
     <Reference Include="ValheimLegends"><HintPath>$(MSBuildProjectDirectory)\obj\reference\ValheimLegends.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Professions"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\PerspexModpack\BepInEx\plugins\Smoothbrain-Professions\Professions.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="EpicMMOSystem"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\PerspexModpack\BepInEx\plugins\WackyMole-WackyEpicMMOSystem\EpicMMOSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Jewelcrafting"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\PerspexModpack\BepInEx\plugins\Smoothbrain-Jewelcrafting\Jewelcrafting.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MyriadJewels"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\PerspexModpack\BepInEx\plugins\Myriad-MyriadJewels\MyriadJewels.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

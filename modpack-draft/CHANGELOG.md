@@ -1,3 +1,25 @@
+<h3>Changelog 1.4.27</h3>
+<ul>
+<li><b>Brazilian Portuguese:</b> players whose game uses that language now see the modpack in Portuguese: Valheim Legends classes and abilities, items, set bonuses, build pieces, missions, gems, magic, professions, vehicles and their rail and station panels, the Marketplace, loading tips and creature effects. Every other language still sees English. The settings menus and a few texts stay in English.</li>
+<li><b>Classes:</b> abilities no longer run once for every player nearby.</li>
+<li><b>Metavoker:</b> Warp no longer spends its cooldown without moving you when other players are near or when the game runs above 100 FPS. When it cannot move you, a message now says why.</li>
+<li><b>Mining:</b> the chance of a mining explosion at skill 100 is now 3% (was 1%).</li>
+<li><b>Fisherman Joe:</b> the Ashlands mission now asks for Magmafish and the Deep North mission for Northern Salmon. The two fish were swapped. The Ocean and Mistlands missions now name their fish and bait.</li>
+<li><b>Fisherman Joe:</b> the fishing rod mission no longer asks for fish. Joe's Spare Rod: bring 1 Neck Trophy, 300 coins, 10 Resin, 5 Leather Scraps and 5 Fine Wood.</li>
+<li><b>Fisherman Joe:</b> each mission can now be done only once. Before, a mission closed the next one again if you took more than 30 days. The texts now say that only level 1 fish are accepted.</li>
+<li><b>Merchants:</b> the server can place the merchant signposts again, and removes the repeated posts and blank signs left by the error.</li>
+<li><b>Compendium:</b> the class pages are easier to read, with colors, headings, one block for each ability, and costs and cooldowns on their own line.</li>
+<li><b>Gems:</b> changing the language of the game no longer turns gem names into codes until the next start.</li>
+<li><b>Gems:</b> the compendium has a new page, "Gem synergies", that lists the 33 synergies with what each one requires and gives.</li>
+<li><b>Gems:</b> the Bloodstone gems now work. They use the adrenaline of your trinket: more adrenaline gained, more damage while it is high or after the trinket activates, less damage taken, and a longer trinket effect. They do nothing without a trinket.</li>
+<li><b>Gems:</b> Adrenal Spike and the Tourmaline gems for two one-handed weapons (Twin Blade Aptitude, Off-Hand Catch-Up and Paired Rhythm) now work.</li>
+<li><b>Gems:</b> Combat Crow now summons a small volture that fights for you.</li>
+<li><b>Synergies:</b> Manic Engine, Crest Sovereign, Fused Pulse, Warpath, Pack &amp; Pulse and Twin Tempest now work.</li>
+<li><b>Synergies:</b> Opposed Hearts now reduces damage taken by 6% only below 30% adrenaline, instead of always, and gives 6% more damage for 6 seconds after your trinket activates.</li>
+<li><b>Gems:</b> Second Wind, Clear Head, Combat Breath, Second Lung and Orange Reservoir now give the reduction written on them. An error made stamina and eitr return almost at once, and blocking cost less with every block, so you will feel these gems weaker.</li>
+<li><b>Gems:</b> the texts of all these effects now say exactly what they do.</li>
+<li>Updated the integrated PerspexModpackPatcher to 0.2.42. The server and every player should update together.</li>
+</ul>
 <h3>Changelog 1.4.26</h3>
 <ul>
 <li><b>Portals:</b> the Black Marble Portal (Yagluth) now carries metals only up to silver, as intended. An update of Advanced Portals had reset it to allow everything.</li>
