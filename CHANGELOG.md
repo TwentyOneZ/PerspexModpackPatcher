@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.45 — 2026-12-31
+
+- Alchemist wands: Alchemy is now needed only to make and upgrade them, and Intellect only to use them. Both were needed for both. The levels are the same, and Odin's hats stay with alchemists.
+- Brazilian Portuguese: translations of the new wand messages and of the new and changed loading tips.
+
 ## 0.2.44 — 2026-12-31
 
 - Duelist: Seismic Slash damage now scales with Specializing, as its text already said and as Riposte does: from 75% with 0 points to 125% with 100. With 50 points it is the same as before. It used the weapon and Discipline only.

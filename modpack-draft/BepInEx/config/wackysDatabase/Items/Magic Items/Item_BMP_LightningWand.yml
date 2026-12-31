@@ -5,10 +5,10 @@ m_description: >-
   $bmp_lightningwand_description
 
 
-  <color=YELLOW>Requires <color=GREEN>Alchemy Proficiency</color>, Intellect 8</color>
+  <color=YELLOW>Requires Intellect 8</color>
 
 
-  <color=YELLOW>Each level requires more Alchemy and Intellect.</color>
+  <color=YELLOW>Each level requires more Intellect to use. Only alchemists can make and upgrade it.</color>
 clonePrefabName: 
 mockName: 
 customIcon: 

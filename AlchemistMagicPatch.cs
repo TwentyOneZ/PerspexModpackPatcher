@@ -6,8 +6,9 @@ using HarmonyLib;
 
 namespace PerspexModpackPatcher;
 
-// The Flame, Ice, Lightning and Poison Wands belong to alchemists: they have one level per biome, and each level asks
-// for more Alchemy and Intellect. ItemRequiresSkillLevel has one requirement per item, so it keeps the one of level 1.
+// Only alchemists make and upgrade the Flame, Ice, Lightning and Poison Wands, but anyone can use them. They have one
+// level per biome: each asks for more Alchemy to make and more Intellect to use. ItemRequiresSkillLevel has one
+// requirement per item, so it keeps the one of level 1.
 // Odin's hats, also made by alchemists, strengthen the wands (Wizard) and the Staff of Healing (Warlock).
 internal static class AlchemistMagicPatch
 {
@@ -63,29 +64,34 @@ internal static class AlchemistMagicPatch
 
     private static int Row(int quality) => Math.Min(Math.Max(quality, 1), Alchemy.Length) - 1;
 
-    private static bool Able(Player player, int quality) =>
-        player.GetSkills().GetSkillLevel(AlchemySkill) >= Alchemy[Row(quality)] &&
+    private static bool CanMake(Player player, int quality) =>
+        player.GetSkills().GetSkillLevel(AlchemySkill) >= Alchemy[Row(quality)];
+
+    private static bool CanUse(int quality) =>
         LevelSystem.Instance.getParameter(Parameter.Intellect) >= Intellect[Row(quality)];
 
-    private static string Requirement(Player player, int quality) =>
-        "\n" + TranslationPatch.Text($"<color={(Able(player, quality) ? "#00FF00" : "#FF0000")}>" +
-            $"Wand level {quality} requires Alchemy {Alchemy[Row(quality)]}, Intellect {Intellect[Row(quality)]}</color>");
+    private static string MakeText(int quality) => $"Wand level {quality} requires Alchemy {Alchemy[Row(quality)]} to make";
 
-    private static void Refuse(Player player, int quality) => player.Message(MessageHud.MessageType.Center,
-        TranslationPatch.Text($"Wand level {quality} requires Alchemy {Alchemy[Row(quality)]} and Intellect {Intellect[Row(quality)]}"));
+    private static string UseText(int quality) => $"Wand level {quality} requires Intellect {Intellect[Row(quality)]} to use";
+
+    private static string Colored(bool able, string text) =>
+        $"\n<color={(able ? "#00FF00" : "#FF0000")}>{TranslationPatch.Text(text)}</color>";
+
+    private static void Refuse(Player player, string text) =>
+        player.Message(MessageHud.MessageType.Center, TranslationPatch.Text(text));
 
     private static void AfterIsEquipable(ItemDrop.ItemData __instance, ref bool __result)
     {
         var player = Player.m_localPlayer;
-        if (!__result || !player || !IsWand(__instance) || Able(player, __instance.m_quality)) return;
+        if (!__result || !player || !IsWand(__instance) || CanUse(__instance.m_quality)) return;
         __result = false;
-        Refuse(player, __instance.m_quality);
+        Refuse(player, UseText(__instance.m_quality));
     }
 
     private static void AfterTooltip(ItemDrop.ItemData __instance, ref string __result)
     {
-        var player = Player.m_localPlayer;
-        if (player && __instance.m_quality > 1 && IsWand(__instance)) __result += Requirement(player, __instance.m_quality);
+        if (Player.m_localPlayer && __instance.m_quality > 1 && IsWand(__instance))
+            __result += Colored(CanUse(__instance.m_quality), UseText(__instance.m_quality));
     }
 
     private static void AfterUpdateRecipe(InventoryGui __instance, Player player)
@@ -96,8 +102,9 @@ internal static class AlchemistMagicPatch
             itemOf.Invoke(selected, null) is not ItemDrop.ItemData item) return;
         var next = item.m_quality + 1;
         if (next > recipe.m_item.m_itemData.m_shared.m_maxQuality) return;
-        __instance.m_recipeDecription.text += Requirement(player, next);
-        if (!Able(player, next)) __instance.m_craftButton.interactable = false;
+        __instance.m_recipeDecription.text += Colored(CanMake(player, next), MakeText(next)) +
+            Colored(CanUse(next), UseText(next));
+        if (!CanMake(player, next)) __instance.m_craftButton.interactable = false;
     }
 
     private static bool BeforeCrafting(Player player, Recipe ___m_craftRecipe, ItemDrop.ItemData ___m_craftUpgradeItem)
@@ -105,8 +112,8 @@ internal static class AlchemistMagicPatch
         if (!player || !___m_craftRecipe || !___m_craftRecipe.m_item ||
             !Wands.Contains(___m_craftRecipe.m_item.gameObject.name)) return true;
         var quality = (___m_craftUpgradeItem?.m_quality ?? 0) + 1;
-        if (Able(player, quality)) return true;
-        Refuse(player, quality);
+        if (CanMake(player, quality)) return true;
+        Refuse(player, MakeText(quality));
         return false;
     }
 

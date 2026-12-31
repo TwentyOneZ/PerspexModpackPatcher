@@ -2087,16 +2087,16 @@ Yeah, you like that? You salty ham!
 = <color=GREEN>Combina com o estilo de luta dos Monges.</color>
 <color=YELLOW>Sacrifice this to earn experience.</color>
 = <color=YELLOW>Sacrifique isto para ganhar experiência.</color>
-<color=YELLOW>Each level requires more Alchemy and Intellect.</color>
-= <color=YELLOW>Cada nível exige mais Alquimia e Inteligência.</color>
+<color=YELLOW>Each level requires more Intellect to use. Only alchemists can make and upgrade it.</color>
+= <color=YELLOW>Cada nível exige mais Inteligência para usar. Só alquimistas podem fazê-la e melhorá-la.</color>
 <color=orange>+20% damage with the Flame, Ice, Lightning and Poison Wands.</color>
 = <color=orange>+20% de dano com as Varinhas de Chamas, Gelo, Raio e Veneno.</color>
 <color=orange>+25% healing with the Staff of Healing.</color>
 = <color=orange>+25% de cura com o Cajado de Cura.</color>
-<color={0}>Wand level {1} requires Alchemy {2}, Intellect {3}</color>
-= <color={0}>Varinha nível {1} requer Alquimia {2}, Inteligência {3}</color>
-Wand level {0} requires Alchemy {1} and Intellect {2}
-= A varinha de nível {0} requer Alquimia {1} e Inteligência {2}
+Wand level {0} requires Alchemy {1} to make
+= Fazer a varinha de nível {0} requer Alquimia {1}
+Wand level {0} requires Intellect {1} to use
+= Usar a varinha de nível {0} requer Inteligência {1}
 <color=YELLOW>Requires <color=GREEN>Alchemy Proficiency</color>, Intellect {0}</color>
 = <color=YELLOW>Requer <color=GREEN>proficiência em Alquimia</color>, Inteligência {0}</color>
 Blueprint: Fishnet Trap
@@ -4595,8 +4595,8 @@ Choose professions from Alchemist, Blacksmith, Builder, Cook, Farmer, Forager, E
 = Escolha entre as profissões de Alquimista, Ferreiro, Construtor, Cozinheiro, Fazendeiro, Coletor, Explorador, Joalheiro, Lenhador, Minerador, Criador e Navegador.
 You start with one profession. Craftsman Trophies unlock more at the same time. If you drop a profession, you relearn it at 50% of its previous level.
 = Você começa com uma profissão. Os Troféus de Artesão liberam mais profissões ao mesmo tempo. Se abandonar uma, você a reaprende com 50% do nível anterior.
-A skilled Sailor can build superior, customizable ships. Extract oil from fish in the workbench and craft Charcoal Paste and Coated-Wood crates to craft a ship.
-= Um bom Navegador pode construir navios superiores e personalizáveis. Extraia óleo de peixe na bancada e faça Pasta de carvão e Caixotes de Madeira Revestida para criar um navio.
+A skilled Sailor can craft blueprints for better ships, and at level 80 for a custom ship built piece by piece. Extract oil from fish in the workbench and craft Charcoal Paste and Coated-Wood crates to build a ship.
+= Um bom Navegador pode criar projetos de navios melhores e, no nível 80, o de um navio personalizado, montado peça por peça. Extraia óleo de peixe na bancada e faça Pasta de carvão e Caixotes de Madeira Revestida para construir um navio.
 A Rancher can craft saddles for Boars at skill 20, Wolves at 50, Lox at 65, Asksvins at 80 and Moose at 90. All of them are also available through marketplace quests.
 = O Criador pode fazer selas para javalis com nível 20, lobos com 50, lox com 65, asksvins com 80 e alces com 90. Todas também podem ser obtidas em missões do mercado.
 As a Rancher with 10 skill you can see the timer to hunger in creatures. At 20 skill, animals don't get afraid of you when taming and your presence increases taming speed and at 40 skill you see pregnancy information. From skill 50, offspring have a 5% chance to be born one level higher, 10% at skill 100.
@@ -4609,12 +4609,12 @@ A Miner can build a totem that levels the terrain at skill 30.
 = O Minerador pode construir um totem que nivela o terreno no nível 30.
 A Forager gets extra loot from collected berries, stones, wood, and flint on the floor. They can also plant berries bushes, mushrooms and other pickables after level 25. Extract their seeds at food preparation table.
 = O Coletor recebe mais ao coletar frutas silvestres, pedras, madeira e sílex do chão. Depois do nível 25, também pode plantar arbustos, cogumelos e outras plantas silvestres. Extraia as sementes na mesa de preparação de alimentos.
-An Alchemist can use alchemist wands and other apparatus, as well as have a chance to duplicate the outcome of any potion recipe.
-= O Alquimista pode usar varinhas alquímicas e outros aparatos, além de ter chance de duplicar o resultado de qualquer receita de poção.
+Only an Alchemist can make and upgrade the Flame, Ice, Lightning and Poison Wands, up to level 8, but anyone with enough Intellect can use them. Alchemists also have a chance to duplicate the outcome of any potion recipe.
+= Só o Alquimista pode fazer e melhorar as Varinhas de Chamas, Gelo, Raio e Veneno, até o nível 8, mas qualquer um com Inteligência suficiente pode usá-las. Ele também tem chance de duplicar o resultado de qualquer receita de poção.
 A Chef gets better stats from their cooked food. At level 30, the food they put on a cooking station comes off by itself when it is ready. At level 50, cooked food can be perfect, giving 10% extra speed for 3 minutes after eating.
 = O Cozinheiro faz comidas com atributos melhores. No nível 30, a comida que ele põe para assar se solta sozinha quando fica pronta. No nível 50, a comida pode sair perfeita e dar 10% de velocidade por 3 minutos a quem comer.
-A Jeweler has up to 15% better chances to improve a gem, as well as socketing items.
-= O Joalheiro tem até 15% mais chance de melhorar uma gema e de abrir engastes em itens.
+A Jeweler has up to 50% better chances to improve a gem, as well as socketing items.
+= O Joalheiro tem até 50% mais chance de melhorar uma gema e de abrir engastes em itens.
 A Lumberjack gets more from chopping trees, deals more damage, takes less damage from falling trees, and gets a bonus movement speed in forests. They can also build a ghost lumberyard that plants and chops trees for you at level 30.
 = O Lenhador recebe mais madeira das árvores, causa mais dano a elas, sofre menos dano com a queda delas e se move mais rápido em florestas. No nível 30, também pode construir uma serraria fantasma, que planta e corta árvores por você.
 A Blacksmith can increase the effective level of their working stations, starting at level 10.
@@ -4645,6 +4645,14 @@ Craft a Hearthstone in the Magic Crystal Table and use it to quickly return home
 = Crie uma Hearthstone na Mesa de Cristal Mágico e use-a para voltar rápido para casa.
 Ymir Flesh can be used to build Portals.
 = A Carne de Ymir pode ser usada para construir portais.
+Anyone can read the map from a Cartography Table and record their own on it. Share what you have explored with your friends!
+= Qualquer pessoa pode ler o mapa de uma Mesa de Cartografia e gravar o seu nela. Compartilhe com os amigos o que você explorou!
+The pieces for custom ships and land vehicles appear in the Hammer once you have held one of their blueprints. To let a friend help you build, hand them the blueprint before you place the base.
+= As peças de navios e veículos terrestres personalizados aparecem no Martelo depois que você tem em mãos um dos projetos deles. Para um amigo ajudar na construção, entregue o projeto a ele antes de colocar a base.
+No one in your group has the right profession? The Mysterious Wanderer trades trophies, fish and coins for saddles, totem and ship blueprints, and the Cartography Table blueprint.
+= Ninguém do grupo tem a profissão certa? O Andarilho Misterioso troca troféus, peixes e moedas por selas, projetos de totens e de navios e o projeto da Mesa de Cartografia.
+Odins Wizard Hat gives 20% more damage with the Flame, Ice, Lightning and Poison Wands. Odins Warlock Hat gives 25% more healing with the Staff of Healing.
+= O Chapéu de Mago de Odin dá 20% mais dano com as Varinhas de Chamas, Gelo, Raio e Veneno. O Chapéu de Bruxo de Odin dá 25% mais cura com o Cajado de Cura.
 
 # --- Compendium page of gem synergies (GemSynergyPage.cs) ---
 Gem synergies

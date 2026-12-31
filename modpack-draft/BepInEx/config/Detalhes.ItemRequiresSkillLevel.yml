@@ -1459,7 +1459,7 @@
   - Skill: Alchemy
     Level: 1
     BlockCraft: true
-    BlockEquip: true
+    BlockEquip: false
     EpicMMO: false
     ExhibitionName: 
 - PrefabName: BMP_FrostArm
@@ -1513,7 +1513,7 @@
   - Skill: Alchemy
     Level: 1
     BlockCraft: true
-    BlockEquip: true
+    BlockEquip: false
     EpicMMO: false
     ExhibitionName: 
 - PrefabName: BMP_LightBelt
@@ -1551,7 +1551,7 @@
   - Skill: Alchemy
     Level: 1
     BlockCraft: true
-    BlockEquip: true
+    BlockEquip: false
     EpicMMO: false
     ExhibitionName: 
 - PrefabName: BMP_ModersInheritence
@@ -1605,7 +1605,7 @@
   - Skill: Alchemy
     Level: 1
     BlockCraft: true
-    BlockEquip: true
+    BlockEquip: false
     EpicMMO: false
     ExhibitionName: 
 - PrefabName: BMP_SeekerBruteTotem

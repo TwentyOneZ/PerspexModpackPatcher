@@ -47,16 +47,16 @@ Monks have increased unarmed damage based on their level and Strength with their
 Enchanters can imbue weapons with elemental effects; their Evocation skill improves the added elemental damage.
 Choose professions from Alchemist, Blacksmith, Builder, Cook, Farmer, Forager, Explorer, Jeweler, Lumberjack, Miner, Rancher, or Sailor.
 You start with one profession. Craftsman Trophies unlock more at the same time. If you drop a profession, you relearn it at 50% of its previous level.
-A skilled Sailor can build superior, customizable ships. Extract oil from fish in the workbench and craft Charcoal Paste and Coated-Wood crates to craft a ship.
+A skilled Sailor can craft blueprints for better ships, and at level 80 for a custom ship built piece by piece. Extract oil from fish in the workbench and craft Charcoal Paste and Coated-Wood crates to build a ship.
 A Rancher can craft saddles for Boars at skill 20, Wolves at 50, Lox at 65, Asksvins at 80 and Moose at 90. All of them are also available through marketplace quests.
 As a Rancher with 10 skill you can see the timer to hunger in creatures. At 20 skill, animals don't get afraid of you when taming and your presence increases taming speed and at 40 skill you see pregnancy information. From skill 50, offspring have a 5% chance to be born one level higher, 10% at skill 100.
 A Builder can build taller structures and, at level 30, craft the blueprint for a Plan Totem, which builds the planned pieces around it.
 A Farmer can get extra crops and collect in the area at level 20, check crop timers at level 30, build a totem that takes care of their crops at level 30, and ignore biome restriction on crops at level 50. At level 50 they can also craft the blueprint for the Advanced Seed Totem, which covers a 12 x 12 m square.
 A Miner can build a totem that levels the terrain at skill 30.
 A Forager gets extra loot from collected berries, stones, wood, and flint on the floor. They can also plant berries bushes, mushrooms and other pickables after level 25. Extract their seeds at food preparation table.
-An Alchemist can use alchemist wands and other apparatus, as well as have a chance to duplicate the outcome of any potion recipe.
+Only an Alchemist can make and upgrade the Flame, Ice, Lightning and Poison Wands, up to level 8, but anyone with enough Intellect can use them. Alchemists also have a chance to duplicate the outcome of any potion recipe.
 A Chef gets better stats from their cooked food. At level 30, the food they put on a cooking station comes off by itself when it is ready. At level 50, cooked food can be perfect, giving 10% extra speed for 3 minutes after eating.
-A Jeweler has up to 15% better chances to improve a gem, as well as socketing items.
+A Jeweler has up to 50% better chances to improve a gem, as well as socketing items.
 A Lumberjack gets more from chopping trees, deals more damage, takes less damage from falling trees, and gets a bonus movement speed in forests. They can also build a ghost lumberyard that plants and chops trees for you at level 30.
 A Blacksmith can increase the effective level of their working stations, starting at level 10.
 An Explorer has increased discovery radius, movement speed and wishbone radius. At level 30 they can craft the cartography table, at level 40 they get the minimap, and at level 50 they have a chance to double the content of treasure chests. At level 80 they can craft the blueprint for a custom land vehicle.
@@ -72,3 +72,7 @@ Staying AFK for more than 5 minutes won't trigger raids.
 Craft a Rune Focus in the Magic Crystal Table and use it in Runestones in the world to learn Rune Magic.
 Craft a Hearthstone in the Magic Crystal Table and use it to quickly return home.
 Ymir Flesh can be used to build Portals.
+Anyone can read the map from a Cartography Table and record their own on it. Share what you have explored with your friends!
+The pieces for custom ships and land vehicles appear in the Hammer once you have held one of their blueprints. To let a friend help you build, hand them the blueprint before you place the base.
+No one in your group has the right profession? The Mysterious Wanderer trades trophies, fish and coins for saddles, totem and ship blueprints, and the Cartography Table blueprint.
+Odins Wizard Hat gives 20% more damage with the Flame, Ice, Lightning and Poison Wands. Odins Warlock Hat gives 25% more healing with the Staff of Healing.

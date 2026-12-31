@@ -1,3 +1,8 @@
+<h3>Changelog 1.4.30</h3>
+<ul>
+<li><b>Alchemy:</b> anyone with enough Intellect can now use the Flame, Ice, Lightning and Poison Wands. Making and upgrading them still takes an alchemist, who no longer needs the Intellect of that level. Alchemy per level: 1, 5, 10, 20, 30, 40, 50, 60. Intellect per level: 8, 21, 29, 39, 47, 54, 70, 90. Odins Wizard Hat (20% more damage with these wands) and Odins Warlock Hat are still only for alchemists.</li>
+<li><b>Loading tips:</b> updated to match 1.4.29 (Sailor, Alchemist and Jeweler), with four new ones about the Cartography Table, custom ship and vehicle pieces, the Mysterious Wanderer and the Odins hats.</li>
+</ul>
 <h3>Changelog 1.4.29</h3>
 <ul>
 <li><b>Duelist:</b> Seismic Slash damage now grows with Specializing, as its text already said and as Riposte does. It deals 75% of the previous damage with 0 points, the same with 50 and 125% with 100.</li>
