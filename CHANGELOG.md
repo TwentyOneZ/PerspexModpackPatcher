@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.48 — 2026-12-31
+
+- Valkyrie: Shield Release hit twice every enemy standing where its two areas overlap, about 3m to 4.5m ahead. Each enemy is now hit once. Its coefficient goes from 0.5 to 0.35 per charge.
+- Mage: Elemental Mastery's bonus (25% of the weapon's elemental damage) is now multiplied by the spell's own coefficient, up to 1: Fireball 0.8, Meteor 1, Ice Shard 0.4, Frost Nova 0.45, Blizzard 0.2. It was the same for every spell, so it was worth more than the Ice Shard and Blizzard hits it was added to.
+- Metavoker: Translocation costs 420s of Rested, minus up to 30% from Intellect and 30% from Evocation (168s with both at 100). It was 600s, down to 300s with Intellect.
+- Brazilian Portuguese for three new loading tips.
+
 ## 0.2.47 — 2026-12-31
 
 - Class repairs (Berserker, Duelist, Enchanter, Ranger and Valkyrie): repairing no longer uses the third ability's cooldown, and that cooldown no longer blocks it. It costs Rested time and stamina: each second of Rested plus 3 stamina restores 0.5 durability, up to 2.5 at class skill 100, always in whole points. Dexterity lowers the stamina cost by up to 30%.

@@ -180,7 +180,7 @@ internal static class LegendsMuninPatch
             "\n" +
             "<color=#8CE07A>Translocation</color> <color=#A8A8A8>- Evocation</color>\n" +
             "<color=yellow>Block + Replica</color> selects an online player.\n" +
-            "<color=#7FC8FF>Costs 25 stamina, reduced by Dexterity, and 600s of Rested, reduced by Intellect to 300s, on success | No cooldown</color>\n" +
+            "<color=#7FC8FF>Costs 25 stamina, reduced by Dexterity, and 420s of Rested, reduced by Intellect and Evocation to 168s, on success | No cooldown</color>\n" +
             "- Go To moves you to them; Summon brings them to you.\n" +
             "- The other player must accept.\n" +
             "- Without enough Rested, one Thunderstone pays for it and is consumed only on success.\n" +

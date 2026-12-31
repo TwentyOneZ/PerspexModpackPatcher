@@ -258,8 +258,8 @@ Absorbs damage using Eitr and Arcane charges.
 = Absorve dano usando éter e cargas Arcanas.
 Eitr costs stamina first. Consumes an Arcane charge every 20 seconds.
 = Os custos de éter usam vigor primeiro. Consome uma carga Arcana a cada 20 segundos.
-Spells gain a portion of equipped weapon elemental damage. Consumes an Arcane charge every 15 seconds.
-= Os feitiços ganham parte do dano elemental da arma equipada. Consome uma carga Arcana a cada 15 segundos.
+Spells gain up to 25% of the equipped weapon's elemental damage, less for weaker spells. Consumes an Arcane charge every 15 seconds.
+= Os feitiços ganham até 25% do dano elemental da arma equipada, menos nos feitiços mais fracos. Consome uma carga Arcana a cada 15 segundos.
 Need 1 Arcane Charge.
 = Você precisa de 1 carga Arcana.
 ElementalMastery: ON
@@ -1145,8 +1145,8 @@ Summons illusions of nearby enemies.
 = <color=#8CE07A>Translocação (Translocation)</color> <color=#A8A8A8>- Evocação</color>
 <color=yellow>Block + Replica</color> selects an online player.
 = <color=yellow>Bloqueio + Réplica</color> escolhe um jogador online.
-<color=#7FC8FF>Costs 25 stamina, reduced by Dexterity, and 600s of Rested, reduced by Intellect to 300s, on success | No cooldown</color>
-= <color=#7FC8FF>Custa 25 de vigor, reduzido por Destreza, e 600s de Descansado, reduzidos por Inteligência até 300s, quando dá certo | Sem recarga</color>
+<color=#7FC8FF>Costs 25 stamina, reduced by Dexterity, and 420s of Rested, reduced by Intellect and Evocation to 168s, on success | No cooldown</color>
+= <color=#7FC8FF>Custa 25 de vigor, reduzido por Destreza, e 420s de Descansado, reduzidos por Inteligência e Evocação até 168s, quando dá certo | Sem recarga</color>
 - Go To moves you to them; Summon brings them to you.
 = - Ir até leva você ao jogador; Invocar traz o jogador até você.
 - The other player must accept.
@@ -4625,6 +4625,12 @@ Monks have increased unarmed damage based on their level and Strength with their
 = O Monge causa mais dano com as mãos nuas, conforme o nível e a Força.
 Enchanters can imbue weapons with elemental effects; their Evocation skill and Specializing improve the added elemental damage.
 = O Encantador pode imbuir armas com efeitos elementais; a Evocação e a Especialização melhoram o dano elemental adicionado.
+Mages: with Elemental Mastery on, spells gain up to 25% of the elemental damage of the equipped weapon. Stronger spells gain more: Meteor gets all of it, Blizzard only a fifth.
+= Magos: com a Mestria Elemental ligada, os feitiços ganham até 25% do dano elemental da arma equipada. Feitiços mais fortes ganham mais: o Meteoro recebe tudo, a Nevasca só um quinto.
+Valkyries store a charge each time their shield blocks a hit completely. Spend one on Harpoon Pull, or all of them at once on Shield Release, which hits harder with more charges.
+= Valquírias guardam uma carga cada vez que o escudo bloqueia um golpe por completo. Gaste uma no Puxão de Arpão ou todas de uma vez na Liberação do Escudo, que fica mais forte com mais cargas.
+The Rested effect also pays for class abilities: the Metavoker's Translocation (Intellect and Evocation lower the cost) and, without a Spirit Binding Vial, the resurrection of Druids, Priests and Shamans (Intellect and Alteration).
+= O efeito Descansado também paga habilidades de classe: a Translocação do Metavoker (Inteligência e Evocação reduzem o custo) e, sem um Frasco de Vínculo Espiritual, a ressurreição de Druidas, Sacerdotes e Xamãs (Inteligência e Alteração).
 Choose professions from Alchemist, Blacksmith, Builder, Cook, Farmer, Forager, Explorer, Jeweler, Lumberjack, Miner, Rancher, or Sailor.
 = Escolha entre as profissões de Alquimista, Ferreiro, Construtor, Cozinheiro, Fazendeiro, Coletor, Explorador, Joalheiro, Lenhador, Minerador, Criador e Navegador.
 You start with one profession. Craftsman Trophies unlock more at the same time. If you drop a profession, you relearn it at 50% of its previous level.

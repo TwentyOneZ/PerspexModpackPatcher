@@ -1,3 +1,10 @@
+<h3>Changelog 1.4.33</h3>
+<ul>
+<li><b>Metavoker:</b> Translocation now spends 7 minutes of your Rested effect (was 10). Intellect and Evocation lower it by up to 30% each, to 2 minutes and 48 seconds with both at 100.</li>
+<li><b>Valkyrie:</b> Shield Release could hit the same enemy twice at about 3 to 4.5 meters. It now hits each enemy once, and deals 30% less damage per charge.</li>
+<li><b>Mage:</b> the bonus of Elemental Mastery now follows the strength of each spell. Meteor keeps all of it, Fireball 80%, Frost Nova 45%, Ice Shard 40% and Blizzard 20%.</li>
+<li><b>Loading tips:</b> new ones about Elemental Mastery, shield charges and what Rested can pay for.</li>
+</ul>
 <h3>Changelog 1.4.32</h3>
 <ul>
 <li><b>Class repairs:</b> the repair of Berserkers, Duelists, Enchanters, Rangers and Valkyries is now made between fights and no longer takes the place of an ability. Sit down and press the third ability once: the repair goes on by itself until the item is whole. Stand up or press it again to stop.</li>

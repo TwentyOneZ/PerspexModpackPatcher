@@ -80,7 +80,7 @@ internal static class LegendsMageFirePatch
         hit.m_pushForce = 2f;
         hit.m_skill = ValheimLegends.ValheimLegends.EvocationSkill;
         hit.SetAttacker(player);
-        LegendsMageArcanePatch.AddElemental(player, hit);
+        LegendsMageArcanePatch.AddElemental(player, hit, 0.8f);
         projectile.Setup(player, velocity, -1f, hit, null, null);
     }
 
@@ -157,7 +157,7 @@ internal static class LegendsMageFirePatch
             hit.m_damage.m_blunt = damage * 0.5f;
             hit.m_skill = ValheimLegends.ValheimLegends.EvocationSkill;
             hit.SetAttacker(player);
-            LegendsMageArcanePatch.AddElemental(player, hit);
+            LegendsMageArcanePatch.AddElemental(player, hit, 2f);
             projectile.Setup(player, direction * 50f, -1f, hit, null, null);
         }
     }

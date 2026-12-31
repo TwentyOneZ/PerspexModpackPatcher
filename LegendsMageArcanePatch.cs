@@ -55,7 +55,7 @@ internal static class LegendsMageArcanePatch
         effect.m_name = buff == Buff.Shield ? "Eitr Shield" : buff == Buff.Intellect ? "Arcane Intellect" : "Elemental Mastery";
         effect.m_tooltip = buff == Buff.Shield ? "Absorbs damage using Eitr and Arcane charges." :
             buff == Buff.Intellect ? "Eitr costs stamina first. Consumes an Arcane charge every 20 seconds." :
-            "Spells gain a portion of equipped weapon elemental damage. Consumes an Arcane charge every 15 seconds.";
+            "Spells gain up to 25% of the equipped weapon's elemental damage, less for weaker spells. Consumes an Arcane charge every 15 seconds.";
         effect.m_icon = MageVisuals.Icon(buff == Buff.Shield ? "StaminaUpgrade_Greydwarf" :
             buff == Buff.Intellect ? "HelmetPointyHat" : "Eitr");
         return effect;
@@ -109,15 +109,17 @@ internal static class LegendsMageArcanePatch
         MageVisuals.Spawn("sfx_lootspawn", player.GetEyePoint(), Quaternion.LookRotation(Vector3.up));
     }
 
-    internal static void AddElemental(Player player, HitData hit)
+    // The bonus follows the spell's own coefficient. A flat bonus was worth more than the weak, fast spells it was on.
+    internal static void AddElemental(Player player, HitData hit, float coefficient)
     {
         if (!Has(player, Buff.Elemental) || player.GetCurrentWeapon() == null) return;
         var weapon = LegendsEconomyPatch.WeaponDamage(player);
-        hit.m_damage.m_fire += weapon.m_fire * 0.25f;
-        hit.m_damage.m_frost += weapon.m_frost * 0.25f;
-        hit.m_damage.m_lightning += weapon.m_lightning * 0.25f;
-        hit.m_damage.m_poison += weapon.m_poison * 0.25f;
-        hit.m_damage.m_spirit += weapon.m_spirit * 0.25f;
+        var share = 0.25f * Mathf.Min(1f, coefficient);
+        hit.m_damage.m_fire += weapon.m_fire * share;
+        hit.m_damage.m_frost += weapon.m_frost * share;
+        hit.m_damage.m_lightning += weapon.m_lightning * share;
+        hit.m_damage.m_poison += weapon.m_poison * share;
+        hit.m_damage.m_spirit += weapon.m_spirit * share;
     }
 
     private static float Ratio(Player player) => Mathf.Clamp(3f -

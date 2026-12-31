@@ -151,8 +151,14 @@ internal static class LegendsTranslocationPatch
             "cannot teleport with " + TeleportMessages.RestrictedItem(player);
 
     // Paid with the Rested effect, or with one Thunderstone when there is not enough of it.
-    private static float RestedPrice() =>
-        600f - 3f * Mathf.Clamp(LevelSystem.Instance.getParameter(Parameter.Intellect), 0, 100);
+    // 420s, down to 168s with Intellect and Evocation at 100, like resurrecting without a vial.
+    private static float RestedPrice()
+    {
+        var intellect = Mathf.Clamp01(LevelSystem.Instance.getParameter(Parameter.Intellect) / 100f);
+        var evocation = Mathf.Clamp01(Player.m_localPlayer.GetSkills()
+            .GetSkillLevel(ValheimLegends.ValheimLegends.EvocationSkill) / 100f);
+        return Mathf.Round(420f * (1f - 0.3f * intellect - 0.3f * evocation));
+    }
 
     private static ItemDrop.ItemData Stone(Player player) =>
         player.GetInventory().GetAllItems().FirstOrDefault(item => item.m_dropPrefab != null && item.m_dropPrefab.name == "Thunderstone");

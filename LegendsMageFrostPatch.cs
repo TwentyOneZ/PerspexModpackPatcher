@@ -126,16 +126,17 @@ internal static class LegendsMageFrostPatch
             LegendsEconomyPatch.Reduction(LevelSystem.Instance.getParameter(Parameter.Intellect));
         projectile.m_gravity = falling ? 0.1f : 0f;
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.EvocationSkill);
+        var coefficient = falling ? 0.2f : 0.4f;
         var damage = LegendsEconomyPatch.Magic(skill,
             LevelSystem.Instance.getParameter(Parameter.Special),
-            falling ? 0.2f : 0.4f, VL_GlobalConfigs.c_mageFrostDagger);
+            coefficient, VL_GlobalConfigs.c_mageFrostDagger);
         var hit = new HitData();
         hit.m_damage.m_frost = damage * 0.5f;
         hit.m_damage.m_pierce = damage * 0.5f;
         hit.m_toolTier = falling ? (short)137 : (short)138;
         hit.m_skill = ValheimLegends.ValheimLegends.EvocationSkill;
         hit.SetAttacker(player);
-        LegendsMageArcanePatch.AddElemental(player, hit);
+        LegendsMageArcanePatch.AddElemental(player, hit, coefficient);
         if (falling) ReduceEffects(instance, projectile);
         projectile.Setup(player, direction * (falling ? 6f : 55f), -1f, hit, null, null);
         Traverse.Create(projectile).Field("m_skill").SetValue(ValheimLegends.ValheimLegends.EvocationSkill);
@@ -188,7 +189,7 @@ internal static class LegendsMageFrostPatch
             hit.m_dir = target.transform.position - player.transform.position;
             hit.m_skill = ValheimLegends.ValheimLegends.EvocationSkill;
             hit.SetAttacker(player);
-            LegendsMageArcanePatch.AddElemental(player, hit);
+            LegendsMageArcanePatch.AddElemental(player, hit, 0.45f);
             target.Damage(hit);
             var effects = target.GetSEMan();
             effects.RemoveStatusEffect("SE_VL_Slow".GetStableHashCode(), false);

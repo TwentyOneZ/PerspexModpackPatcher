@@ -50,6 +50,9 @@ Priests cause extra spirit damage (scaled by their Discipline skill and Vigour) 
 Monks cause extra spirit damage (scaled by their level and Discipline skill) when attacking with their fists.
 Monks have increased unarmed damage based on their level and Strength with their bare fists.
 Enchanters can imbue weapons with elemental effects; their Evocation skill and Specializing improve the added elemental damage.
+Mages: with Elemental Mastery on, spells gain up to 25% of the elemental damage of the equipped weapon. Stronger spells gain more: Meteor gets all of it, Blizzard only a fifth.
+Valkyries store a charge each time their shield blocks a hit completely. Spend one on Harpoon Pull, or all of them at once on Shield Release, which hits harder with more charges.
+The Rested effect also pays for class abilities: the Metavoker's Translocation (Intellect and Evocation lower the cost) and, without a Spirit Binding Vial, the resurrection of Druids, Priests and Shamans (Intellect and Alteration).
 Choose professions from Alchemist, Blacksmith, Builder, Cook, Farmer, Forager, Explorer, Jeweler, Lumberjack, Miner, Rancher, or Sailor.
 You start with one profession. Craftsman Trophies unlock more at the same time. If you drop a profession, you relearn it at 50% of its previous level.
 A skilled Sailor can craft blueprints for better ships, and at level 80 for a custom ship built piece by piece. Extract oil from fish in the workbench and craft Charcoal Paste and Coated-Wood crates to build a ship.

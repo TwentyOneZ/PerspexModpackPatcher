@@ -84,7 +84,30 @@ internal static class LegendsMonkValkyriePatch
     private static IEnumerable<CodeInstruction> ValkyrieImpactCalls(IEnumerable<CodeInstruction> source) =>
         Replace(source, nameof(Leap), null, 1, 0);
     private static IEnumerable<CodeInstruction> ValkyrieAttackCalls(IEnumerable<CodeInstruction> source) =>
-        Replace(source, nameof(ChillWave), nameof(IceLance), 1, 1);
+        AddListOnce(Replace(source, nameof(ChillWave), nameof(IceLance), 1, 1));
+
+    // Shield Release joins two areas that overlap, hitting twice whoever stood in both.
+    private static IEnumerable<CodeInstruction> AddListOnce(IEnumerable<CodeInstruction> source)
+    {
+        var count = 0;
+        foreach (var instruction in source)
+        {
+            if (instruction.operand is MethodInfo { Name: "AddRange" } method &&
+                method.DeclaringType == typeof(List<Character>))
+            {
+                instruction.opcode = OpCodes.Call;
+                instruction.operand = AccessTools.Method(typeof(LegendsMonkValkyriePatch), nameof(AddRangeOnce));
+                count++;
+            }
+            yield return instruction;
+        }
+        if (count != 1) throw new InvalidOperationException($"Unexpected Dekas Shield Release target lists: {count}");
+    }
+
+    private static void AddRangeOnce(List<Character> targets, IEnumerable<Character> others)
+    {
+        foreach (var target in others) AddOnce(targets, target);
+    }
 
     private static IEnumerable<CodeInstruction> Replace(IEnumerable<CodeInstruction> source, string damageName,
         string setupName, int expectedDamage, int expectedSetup)
@@ -167,7 +190,7 @@ internal static class LegendsMonkValkyriePatch
         var caster = Player.m_localPlayer;
         var status = caster.GetSEMan().GetStatusEffect("SE_VL_Valkyrie".GetStableHashCode()) as SE_Valkyrie;
         var amount = LegendsEconomyPatch.StrengthMagic(Skill(caster, ValheimLegends.ValheimLegends.AbjurationSkill),
-            Attribute(Parameter.Vigour), 0.5f * (status?.hitCount ?? 0), VL_GlobalConfigs.c_valkyrieBonusChillWave);
+            Attribute(Parameter.Vigour), 0.35f * (status?.hitCount ?? 0), VL_GlobalConfigs.c_valkyrieBonusChillWave);
         hit.m_damage.m_frost = amount * 0.75f;
         hit.m_damage.m_spirit = amount * 0.25f;
         hit.SetAttacker(caster);
