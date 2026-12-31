@@ -1,3 +1,7 @@
+<h3>Changelog 1.4.31</h3>
+<ul>
+<li><b>Summons:</b> the Metavoker's Replicas, the Ranger's Shadow Wolf and the Druid's Drusquitos and roots no longer drop gems or any other item, and their death no longer gives Ranching experience.</li>
+</ul>
 <h3>Changelog 1.4.30</h3>
 <ul>
 <li><b>Alchemy:</b> anyone with enough Intellect can now use the Flame, Ice, Lightning and Poison Wands. Making and upgrading them still takes an alchemist, who no longer needs the Intellect of that level. Alchemy per level: 1, 5, 10, 20, 30, 40, 50, 60. Intellect per level: 8, 21, 29, 39, 47, 54, 70, 90. Odins Wizard Hat (20% more damage with these wands) and Odins Warlock Hat are still only for alchemists.</li>

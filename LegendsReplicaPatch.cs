@@ -33,7 +33,7 @@ internal static class LegendsReplicaPatch
     private static void Attach(Character replica)
     {
         replica.m_faction = Character.Faction.Players;
-        replica.GetComponent<CharacterDrop>()?.m_drops.Clear();
+        LegendsSummonPatch.RemoveDrops(replica);
         if (replica.GetComponent<PerspexReplica>() == null) replica.gameObject.AddComponent<PerspexReplica>();
     }
 }

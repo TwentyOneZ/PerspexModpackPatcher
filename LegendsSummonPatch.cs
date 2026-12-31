@@ -26,6 +26,28 @@ internal static class LegendsSummonPatch
         harmony.Patch(AccessTools.Method(typeof(Attack), "Start"),
             prefix: new HarmonyMethod(typeof(LegendsSummonPatch), nameof(BeforeAttack)) { priority = Priority.First },
             postfix: new HarmonyMethod(typeof(LegendsSummonPatch), nameof(AfterAttack)));
+        harmony.Patch(AccessTools.Method(typeof(Character), "Awake"),
+            postfix: new HarmonyMethod(typeof(LegendsSummonPatch), nameof(Restore)));
+    }
+
+    // A summon can die on another player's game, or be loaded again. The owner tells the Druid's roots from the Elder's.
+    private static void Restore(Character __instance)
+    {
+        if (__instance is Player) return;
+        var view = __instance.GetComponent<ZNetView>();
+        if (view == null || !view.IsValid() || view.GetZDO().GetZDOID(OwnerKey) == ZDOID.None) return;
+        RemoveDrops(__instance);
+    }
+
+    // An empty list is not enough: Jewelcrafting adds its gems to it at the moment of death.
+    // Without the component no mod can add loot, and Ranching gives no experience for the "tamed" death.
+    internal static void RemoveDrops(Character summon)
+    {
+        var drop = summon.GetComponent<CharacterDrop>();
+        if (drop == null) return;
+        drop.m_drops.Clear();
+        drop.SetDropsEnabled(false);
+        UnityEngine.Object.Destroy(drop);
     }
 
     private static void BeforeAttack(Humanoid character) => attackingWolf =
@@ -87,6 +109,7 @@ internal static class LegendsSummonPatch
         if (view == null || !view.IsValid() || !view.IsOwner()) return;
         var zdo = view.GetZDO();
         zdo.Set(OwnerKey, caster.GetZDOID());
+        RemoveDrops(owner);
         if (__0 is SE_Companion) zdo.Set("VL_Companion_Summoner", caster.GetZDOID());
         zdo.Set(DamageKey, LegendsEconomyPatch.Magic(caster.GetSkills().GetSkillLevel(school),
             LevelSystem.Instance.getParameter(Parameter.Body), coefficient, config));

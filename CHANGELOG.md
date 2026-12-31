@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.46 — 2026-12-31
+
+- Summons: the Metavoker's Replicas, the Ranger's Shadow Wolf and the Druid's Drusquitos and roots no longer drop gems or anything else. The Replicas' drop list was cleared when they were created, but Jewelcrafting adds its gems at the moment of death. Summons now have no drop component, so no mod can add loot to them, and their death no longer gives Ranching experience. The Elder's roots are unchanged.
+
 ## 0.2.45 — 2026-12-31
 
 - Alchemist wands: Alchemy is now needed only to make and upgrade them, and Intellect only to use them. Both were needed for both. The levels are the same, and Odin's hats stay with alchemists.
