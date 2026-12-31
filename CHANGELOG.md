@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.2.42 — unreleased
+## 0.2.43 — 2026-12-31
+
+- Faster start: seven mods (Jewelcrafting, Marketplace, Sailing, AutomaticFuel, MountUpRestored, VikingBanners and VikingSails) searched the whole BepInEx folder and read their texts again after each of the 13 language files. They now do it for the first and the last file only. The texts are the same.
+
+## 0.2.42 — 2026-12-31
 
 - Brazilian Portuguese: players whose game uses that language see Valheim Legends and the patcher's own messages in Portuguese: ability names, skills, status effects, messages, raven texts and slot trophies. Class texts keep the original ability name in parentheses. Other languages still see English.
 - Brazilian Portuguese: the modpack's own items, set bonuses and build pieces are translated too, as well as the names, descriptions and dialogues of the quests and skill training, and the main quest window texts.

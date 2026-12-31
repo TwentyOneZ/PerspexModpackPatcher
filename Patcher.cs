@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.42")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.43")]
 [BepInDependency(MarketplaceQuestPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
@@ -47,7 +47,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.42 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.43 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -55,6 +55,7 @@ public sealed class Patcher : BaseUnityPlugin
     private void Start()
     {
         TrophyXpPatch.Install();
+        Install("Language loading", () => Logger.LogInfo($"Repeated text loading skipped for {LocalizationSpeedPatch.Install(harmony)} mods."));
         Install("Translations", () => TranslationPatch.Install(harmony));
         Install("Rail panel translations", () => RailTranslationPatch.Install(harmony));
         ExplorationPatch.RemoveConflictingPatches(harmony);

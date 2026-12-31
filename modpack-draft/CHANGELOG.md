@@ -1,3 +1,8 @@
+<h3>Changelog 1.4.28</h3>
+<ul>
+<li><b>Faster loading:</b> the game takes less time to reach the main menu and to enter a world. Seven mods no longer read their texts again 13 times whenever the game loads a language; in our tests this saved about 45 seconds or more in total. The texts are the same.</li>
+<li><b>Log:</b> WackysDatabase no longer writes thousands of debug lines when you enter a world.</li>
+</ul>
 <h3>Changelog 1.4.27</h3>
 <ul>
 <li><b>Brazilian Portuguese:</b> players whose game uses that language now see the modpack in Portuguese: Valheim Legends classes and abilities, items, set bonuses, build pieces, missions, gems, magic, professions, vehicles and their rail and station panels, the Marketplace, loading tips and creature effects. Every other language still sees English. The settings menus and a few texts stay in English.</li>
