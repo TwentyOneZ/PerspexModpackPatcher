@@ -82,27 +82,29 @@ internal static class LegendsMuninPatch
             "Using a Thunderstone clears the cooldowns and restores charges of every affinity.\n" +
             "\n" +
             "<color=orange>ATTRIBUTES</color>\n" +
+            "<color=#8CE07A>Specializing</color> strengthens frost spells and criticals; <color=#8CE07A>Intellect</color> widens fire spells and lowers the Eitr cost of arcane ones.\n" +
+            "An ability that names a class skill and an attribute is at its best with both at 100; each counts for half.\n" +
             "<color=#8CE07A>Dexterity</color> reduces ability stamina costs and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.",
         ["VL_Berserker"] =
             "<color=orange>BERSERKER</color>\n" +
             "Offering: <color=yellow>Spinel Gemstone</color>\n" +
             "\n" +
             "<color=orange>ABILITIES</color>\n" +
-            "<color=#8CE07A>Execute</color> <color=#A8A8A8>- Discipline</color>\n" +
-            "The next weapon hits deal 1.6 x to 2.5 x damage, growing with Discipline, and stagger more; damage is doubled again against targets below 20% health.\n" +
+            "<color=#8CE07A>Execute</color> <color=#A8A8A8>- Discipline, Specializing</color>\n" +
+            "The next weapon hits deal 1.25 x to 2 x damage and stagger more; damage is doubled again against targets below 20% health.\n" +
             "<color=#7FC8FF>10 stamina | 60s cooldown</color>\n" +
             "\n" +
-            "<color=#8CE07A>Berserk</color> <color=#A8A8A8>- Alteration</color>\n" +
-            "Trades health for movement speed and 1.15 x to 1.5 x melee damage, growing with Alteration; restores stamina on hits; ends at low health.\n" +
+            "<color=#8CE07A>Berserk</color> <color=#A8A8A8>- Alteration, Vigour</color>\n" +
+            "Trades health for movement speed and 1.15 x to 1.3 x melee damage; restores stamina on hits; ends at low health.\n" +
             "<color=#7FC8FF>0 stamina | 60s cooldown</color>\n" +
             "\n" +
-            "<color=#8CE07A>Dash</color> <color=#A8A8A8>- Discipline</color>\n" +
-            "Strikes every enemy in the path for 1 x to 1.5 x weapon damage, growing with Discipline; uses one Execute charge per enemy if Execute is active.\n" +
+            "<color=#8CE07A>Dash</color> <color=#A8A8A8>- Discipline, Specializing</color>\n" +
+            "Strikes every enemy in the path for 0.75 x to 1.25 x weapon damage; uses one Execute charge per enemy if Execute is active.\n" +
             "<color=#7FC8FF>15 stamina | 10s cooldown</color>\n" +
             "\n" +
             "<color=orange>PASSIVES</color>\n" +
-            "<color=#8CE07A>Rage</color>\n" +
-            "The lower your health, the more damage you deal, up to twice as much.\n" +
+            "<color=#8CE07A>Rage</color> <color=#A8A8A8>- Vigour</color>\n" +
+            "The lower your health, the more damage you deal: up to 25% more, or 50% with 100 Vigour.\n" +
             "The bonuses of Execute, Berserk and Rage add up instead of multiplying each other.\n" +
             "\n" +
             "<color=#8CE07A>Heavy Hands</color>\n" +
@@ -110,10 +112,14 @@ internal static class LegendsMuninPatch
             "Torch pairs do not count.\n" +
             "\n" +
             "<color=orange>REPAIR</color>\n" +
-            "<color=yellow>Sit and press Dash</color> to repair an equipped one- or two-handed weapon; Discipline improves repair efficiency.\n" +
-            "Repair consumes stamina and starts the Dash cooldown.\n" +
+            "<color=yellow>Sit and press Dash</color> to repair an equipped one- or two-handed weapon.\n" +
+            "It goes on by itself until the item is whole; stand up or press it again to stop.\n" +
+            "Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.\n" +
+            "Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Discipline 100. Dexterity lowers this stamina cost by up to 30%.\n" +
+            "It has no cooldown. Rested is not renewed by a fire during the repair.\n" +
             "\n" +
             "<color=orange>ATTRIBUTES</color>\n" +
+            "An ability that names a class skill and an attribute is at its best with both at 100; each counts for half.\n" +
             "<color=#8CE07A>Dexterity</color> reduces ability stamina costs and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.",
         ["VL_Druid"] =
             "<color=orange>DRUID</color>\n" +
@@ -124,7 +130,9 @@ internal static class LegendsMuninPatch
             "Nearby healing over time.\n" +
             "<color=#7FC8FF>15 stamina | 60s cooldown</color>\n" +
             "- <color=yellow>Block + Regeneration</color> crafts a Spirit Binding Vial from 1 Ancient Seed.\n" +
-            "- The vial has its own cooldown, shown as Spirit Vial Cooldown, and does not block your abilities.\n" +
+            "- The vial has its own 600s cooldown, shown as Spirit Vial Cooldown, reduced by Intellect and Alteration to 150s. It does not block your abilities.\n" +
+            "- Resurrecting a fallen group member uses a vial. Without one, you spend 420s of your Rested effect instead, with no material and no cooldown.\n" +
+            "- Intellect and Alteration lower this Rested cost by up to 30% each, to 168s with both at 100.\n" +
             "\n" +
             "<color=#8CE07A>Vines/Roots</color> <color=#A8A8A8>- Conjuration, Endurance</color>\n" +
             "Channeled piercing vines.\n" +
@@ -153,42 +161,43 @@ internal static class LegendsMuninPatch
             "Offering: <color=yellow>Diamond Gemstone</color>\n" +
             "\n" +
             "<color=orange>ABILITIES</color>\n" +
-            "<color=#8CE07A>Force Wave</color> <color=#A8A8A8>- Evocation</color>\n" +
+            "<color=#8CE07A>Force Wave</color> <color=#A8A8A8>- Evocation, Dexterity</color>\n" +
             "<color=yellow>Block + attack</color> knocks back enemies.\n" +
             "<color=#7FC8FF>15 stamina | 20s cooldown shared with Replica</color>\n" +
             "\n" +
-            "<color=#8CE07A>Light / Release</color> <color=#A8A8A8>- Illusion</color>\n" +
+            "<color=#8CE07A>Light / Release</color> <color=#A8A8A8>- Illusion, Dexterity</color>\n" +
             "Summons or launches a light.\n" +
             "<color=#7FC8FF>15 stamina | 20s cooldown</color>\n" +
             "\n" +
-            "<color=#8CE07A>Warp</color> <color=#A8A8A8>- Evocation</color>\n" +
+            "<color=#8CE07A>Warp</color> <color=#A8A8A8>- Evocation, Dexterity</color>\n" +
             "Teleport farther while held.\n" +
             "<color=#7FC8FF>15 stamina to start plus 15 stamina per second | 6s cooldown</color>\n" +
             "Excess distance adds to the lightning damage around the arrival point, up to double; if no enemy is hit, it returns up to half of the stamina spent.\n" +
             "\n" +
-            "<color=#8CE07A>Replica</color> <color=#A8A8A8>- Illusion</color>\n" +
+            "<color=#8CE07A>Replica</color> <color=#A8A8A8>- Illusion, Endurance</color>\n" +
             "Summons illusions of nearby enemies.\n" +
             "<color=#7FC8FF>25 stamina | 30s cooldown</color>\n" +
             "\n" +
             "<color=#8CE07A>Translocation</color> <color=#A8A8A8>- Evocation</color>\n" +
             "<color=yellow>Block + Replica</color> selects an online player.\n" +
-            "<color=#7FC8FF>Costs 25 stamina, reduced by Dexterity, on success | Cooldown: 600s, reduced by Intellect to 300s</color>\n" +
+            "<color=#7FC8FF>Costs 25 stamina, reduced by Dexterity, and 600s of Rested, reduced by Intellect to 300s, on success | No cooldown</color>\n" +
             "- Go To moves you to them; Summon brings them to you.\n" +
             "- The other player must accept.\n" +
-            "- During cooldown, one Thunderstone bypasses it and is consumed only on success.\n" +
+            "- Without enough Rested, one Thunderstone pays for it and is consumed only on success.\n" +
             "- Cannot start in combat; portal item restrictions apply.\n" +
             "\n" +
-            "<color=#8CE07A>Reactive Armor</color> <color=#A8A8A8>- Abjuration</color>\n" +
+            "<color=#8CE07A>Reactive Armor</color> <color=#A8A8A8>- Abjuration, Endurance, Dexterity</color>\n" +
             "<color=yellow>Block + Light</color> raises a shield with 3 or more charges.\n" +
             "<color=#7FC8FF>20 stamina | 120s cooldown</color>\n" +
             "- Each hit spends a charge and stamina instead of health, and staggers melee attackers.\n" +
-            "- Abjuration adds charges and lowers the stamina spent.\n" +
+            "- Abjuration adds charges with Endurance and lowers the stamina spent with Dexterity.\n" +
             "- <color=yellow>Block + Warp</color> releases the remaining charges, staggering one enemy within 6m per charge and shortening the cooldown.\n" +
             "\n" +
             "<color=#8CE07A>Safe Fall</color>\n" +
             "<color=yellow>Hold jump</color> in the air to fall slowly; it consumes 18 stamina per second.\n" +
             "\n" +
             "<color=orange>ATTRIBUTES</color>\n" +
+            "An ability that names a class skill and an attribute is at its best with both at 100; each counts for half.\n" +
             "<color=#8CE07A>Dexterity</color> reduces ability stamina costs and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.",
         ["VL_Duelist"] =
             "<color=orange>DUELIST</color>\n" +
@@ -199,12 +208,12 @@ internal static class LegendsMuninPatch
             "Weapon-based area attack.\n" +
             "<color=#7FC8FF>20 stamina | 30s cooldown</color>\n" +
             "\n" +
-            "<color=#8CE07A>Riposte</color> <color=#A8A8A8>- Discipline</color>\n" +
+            "<color=#8CE07A>Riposte</color> <color=#A8A8A8>- Discipline, Specializing, Dexterity</color>\n" +
             "Timed counter with a weapon and no shield.\n" +
             "<color=#7FC8FF>15 stamina | 6s cooldown</color>\n" +
             "A ranged counter moves behind the attacker.\n" +
             "\n" +
-            "<color=#8CE07A>Coin Shot / Quick Shot</color> <color=#A8A8A8>- Discipline</color>\n" +
+            "<color=#8CE07A>Coin Shot / Quick Shot</color> <color=#A8A8A8>- Discipline, Specializing</color>\n" +
             "<color=#7FC8FF>15 stamina and 1 coin per use | 10s cooldown</color>\n" +
             "\n" +
             "<color=#8CE07A>Challenge</color>\n" +
@@ -220,20 +229,24 @@ internal static class LegendsMuninPatch
             "With a one-handed sword, knife, axe or spear and an empty off-hand, melee hits have 5% plus your critical chance to deal half the weapon's backstab bonus as a critical.\n" +
             "\n" +
             "<color=#8CE07A>Parry</color>\n" +
-            "Discipline raises your parry strength without a shield, and much more while Riposte is active.\n" +
+            "Discipline and Dexterity raise your parry strength without a shield, and much more while Riposte is active.\n" +
             "\n" +
             "<color=orange>REPAIR</color>\n" +
-            "<color=yellow>Sit and press Seismic Slash</color> to repair an equipped one-handed blade; Discipline improves repair efficiency.\n" +
-            "Repair consumes stamina and starts the Seismic Slash cooldown.\n" +
+            "<color=yellow>Sit and press Seismic Slash</color> to repair an equipped one-handed blade.\n" +
+            "It goes on by itself until the item is whole; stand up or press it again to stop.\n" +
+            "Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.\n" +
+            "Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Discipline 100. Dexterity lowers this stamina cost by up to 30%.\n" +
+            "It has no cooldown. Rested is not renewed by a fire during the repair.\n" +
             "\n" +
             "<color=orange>ATTRIBUTES</color>\n" +
+            "An ability that names a class skill and an attribute is at its best with both at 100; each counts for half.\n" +
             "<color=#8CE07A>Dexterity</color> reduces ability stamina costs and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.",
         ["VL_Rogue"] =
             "<color=orange>ROGUE</color>\n" +
             "Offering: <color=yellow>Onyx Gemstone</color>\n" +
             "\n" +
             "<color=orange>ABILITIES</color>\n" +
-            "<color=#8CE07A>Poison Bomb</color> <color=#A8A8A8>- Alteration</color>\n" +
+            "<color=#8CE07A>Poison Bomb</color> <color=#A8A8A8>- Alteration, Specializing</color>\n" +
             "Area poison.\n" +
             "<color=#7FC8FF>40 stamina | 30s cooldown</color>\n" +
             "\n" +
@@ -252,7 +265,7 @@ internal static class LegendsMuninPatch
             "\n" +
             "<color=#8CE07A>Trick charges</color>\n" +
             "You gain 1 every 20s.\n" +
-            "- The maximum is 1, plus 1 for every 10 levels of Discipline.\n" +
+            "- The maximum is 1, up to 16 with Discipline and Dexterity.\n" +
             "They pay for the three tricks below, which cost no stamina:\n" +
             "\n" +
             "<color=#8CE07A>Pickpocket</color>\n" +
@@ -269,13 +282,13 @@ internal static class LegendsMuninPatch
             "Jump again in the air.\n" +
             "\n" +
             "<color=orange>PASSIVES</color>\n" +
-            "<color=#8CE07A>Venom</color>\n" +
-            "Hits with one or two knives add poison damage, which grows with your level and Alteration and adds up with each hit.\n" +
+            "<color=#8CE07A>Venom</color> <color=#A8A8A8>- Alteration, Specializing</color>\n" +
+            "Hits with one or two knives add poison damage, which grows with your level, Alteration and Specializing and adds up with each hit.\n" +
             "- The poison of Poison Bomb adds up too.\n" +
             "- Knives also gain up to 60% damage from level 30 to 100.\n" +
             "\n" +
-            "<color=#8CE07A>Light Feet</color>\n" +
-            "You move 50% faster while sneaking, plus 1% per level of Discipline.\n" +
+            "<color=#8CE07A>Light Feet</color> <color=#A8A8A8>- Discipline, Dexterity</color>\n" +
+            "You move 50% faster while sneaking, up to 200% faster with Discipline and Dexterity.\n" +
             "\n" +
             "<color=#8CE07A>Soft Landing</color>\n" +
             "You take 40% less fall damage, up to 80% less at 100 Dexterity.\n" +
@@ -284,6 +297,7 @@ internal static class LegendsMuninPatch
             "Attacks with two one-handed Knives equipped cost 30% less stamina.\n" +
             "\n" +
             "<color=orange>ATTRIBUTES</color>\n" +
+            "An ability that names a class skill and an attribute is at its best with both at 100; each counts for half.\n" +
             "<color=#8CE07A>Dexterity</color> reduces ability stamina costs and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.",
         ["VL_Priest"] =
             "<color=orange>PRIEST</color>\n" +
@@ -294,7 +308,9 @@ internal static class LegendsMuninPatch
             "Immediate nearby heal that also removes burning, poison, cold, wet and smoke from everyone, followed by one weaker pulse per second while held.\n" +
             "<color=#7FC8FF>25 stamina to start plus 25 stamina per second | 30s cooldown</color>\n" +
             "- <color=yellow>Block + Heal</color> crafts a Spirit Binding Vial from 1 Bone Fragments.\n" +
-            "- The vial has its own cooldown, shown as Spirit Vial Cooldown, and does not block your abilities.\n" +
+            "- The vial has its own 600s cooldown, shown as Spirit Vial Cooldown, reduced by Intellect and Alteration to 150s. It does not block your abilities.\n" +
+            "- Resurrecting a fallen group member uses a vial. Without one, you spend 420s of your Rested effect instead, with no material and no cooldown.\n" +
+            "- Intellect and Alteration lower this Rested cost by up to 30% each, to 168s with both at 100.\n" +
             "\n" +
             "<color=#8CE07A>Purge</color> <color=#A8A8A8>- Evocation and Alteration, Endurance</color>\n" +
             "Nearby fire/spirit damage and ally healing.\n" +
@@ -305,33 +321,35 @@ internal static class LegendsMuninPatch
             "<color=#7FC8FF>20 stamina | 45s cooldown</color>\n" +
             "\n" +
             "<color=orange>PASSIVES</color>\n" +
-            "<color=#8CE07A>Holy Weapon</color>\n" +
-            "Hits with clubs and maces add 25% to 50% of their damage as spirit damage, growing with Discipline.\n" +
+            "<color=#8CE07A>Holy Weapon</color> <color=#A8A8A8>- Discipline, Vigour</color>\n" +
+            "Hits with clubs and maces add 25% to 50% of their damage as spirit damage, growing with Discipline and Vigour.\n" +
             "It only hurts the undead and a few others.\n" +
             "\n" +
-            "<color=#8CE07A>Dying Light</color>\n" +
+            "<color=#8CE07A>Dying Light</color> <color=#A8A8A8>- Vigour</color>\n" +
             "A fatal hit leaves you at 1 Health instead.\n" +
-            "<color=#7FC8FF>600s cooldown</color>\n" +
+            "<color=#7FC8FF>900s cooldown, down to 600s with Vigour</color>\n" +
             "\n" +
             "<color=orange>ATTRIBUTES</color>\n" +
+            "An ability that names a class skill and an attribute is at its best with both at 100; each counts for half.\n" +
             "<color=#8CE07A>Dexterity</color> reduces ability stamina costs and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.",
         ["VL_Enchanter"] =
             "<color=orange>ENCHANTER</color>\n" +
             "Offering: <color=yellow>Garnet Gemstone</color>\n" +
             "\n" +
             "<color=orange>ABILITIES</color>\n" +
-            "<color=#8CE07A>Weaken</color> <color=#A8A8A8>- Alteration</color>\n" +
-            "Enemies in the area move slower and deal less damage, and hitting them returns stamina.\n" +
+            "<color=#8CE07A>Weaken</color> <color=#A8A8A8>- Alteration, Specializing</color>\n" +
+            "Enemies in the area move 20% to 30% slower and deal 15% to 30% less damage, and hitting them returns stamina.\n" +
             "<color=#7FC8FF>15 stamina | 60s cooldown</color>\n" +
             "\n" +
-            "<color=#8CE07A>Charm</color> <color=#A8A8A8>- Illusion</color>\n" +
-            "The target fights for you for up to 30s.\n" +
+            "<color=#8CE07A>Charm</color> <color=#A8A8A8>- Illusion, Specializing</color>\n" +
+            "The target fights for you for 15s to 30s.\n" +
             "<color=#7FC8FF>20 stamina | 60s cooldown</color>\n" +
             "- Hitting it ends the charm.\n" +
             "- After the time runs out it is immune for a while.\n" +
             "\n" +
-            "<color=#8CE07A>Zone Charge</color> <color=#A8A8A8>- Abjuration</color>\n" +
+            "<color=#8CE07A>Zone Charge</color> <color=#A8A8A8>- Abjuration, Endurance</color>\n" +
             "Grants you and nearby allies the buff of the current biome for 600s or more.\n" +
+            "- Every ally gets it with your strength, which grows with your level, Abjuration and Endurance.\n" +
             "<color=#7FC8FF>15 stamina to start plus 15 stamina per second while held | 600s cooldown</color>\n" +
             "\n" +
             "<color=#8CE07A>Biome buffs</color>\n" +
@@ -346,23 +364,27 @@ internal static class LegendsMuninPatch
             "- <color=#8CE07A>Ashlands</color>: Fire damage and resistance, light.\n" +
             "- <color=#8CE07A>Deep North</color>: No slipping or deep snow slowdown; one fatal hit consumes it and leaves you at 1 Health.\n" +
             "\n" +
-            "<color=#8CE07A>Zone Shock</color>\n" +
+            "<color=#8CE07A>Zone Shock</color> <color=#A8A8A8>- Alteration, Specializing</color>\n" +
             "<color=yellow>Block + Zone Charge</color> consumes an active biome buff, even during cooldown, to release damage proportional to its remaining time.\n" +
             "With no biome buff and the ability on cooldown, it consumes a Thunderstone to clear the ability cooldowns of players within 60m.\n" +
             "\n" +
-            "<color=#8CE07A>Armor enchantment</color> <color=#A8A8A8>- Abjuration</color>\n" +
+            "<color=#8CE07A>Armor enchantment</color> <color=#A8A8A8>- Abjuration, Endurance</color>\n" +
             "<color=yellow>Block + Weaken</color> cycles Flame (heals, resists magic), Ice (resists physical damage, slows attackers), Thunder (counters hits) and none.\n" +
             "\n" +
-            "<color=#8CE07A>Weapon enchantment</color> <color=#A8A8A8>- Evocation</color>\n" +
+            "<color=#8CE07A>Weapon enchantment</color> <color=#A8A8A8>- Evocation, Specializing</color>\n" +
             "<color=yellow>Block + Charm</color> cycles Flame, Ice, Thunder and none.\n" +
             "- Hits add that element, up to 30% of the hit, and build a chance to burst, at most once every 6s.\n" +
             "- A burst damages enemies, restores health, Eitr or stamina to nearby allies and cuts the time left on their ability cooldowns by 10%.\n" +
             "\n" +
             "<color=orange>REPAIR</color>\n" +
-            "<color=yellow>Sit and press Zone Charge</color> to repair an equipped staff; Alteration improves repair efficiency.\n" +
-            "Repair consumes stamina and starts the Zone Charge cooldown.\n" +
+            "<color=yellow>Sit and press Zone Charge</color> to repair an equipped staff.\n" +
+            "It goes on by itself until the item is whole; stand up or press it again to stop.\n" +
+            "Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.\n" +
+            "Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Alteration 100. Dexterity lowers this stamina cost by up to 30%.\n" +
+            "It has no cooldown. Rested is not renewed by a fire during the repair.\n" +
             "\n" +
             "<color=orange>ATTRIBUTES</color>\n" +
+            "An ability that names a class skill and an attribute is at its best with both at 100; each counts for half.\n" +
             "<color=#8CE07A>Dexterity</color> reduces ability stamina costs and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.",
         ["VL_Monk"] =
             "<color=orange>MONK</color>\n" +
@@ -372,25 +394,25 @@ internal static class LegendsMuninPatch
             "<color=orange>ABILITIES</color>\n" +
             "<color=#8CE07A>Chi</color>\n" +
             "Unarmed hits and full blocks give 1 Chi.\n" +
-            "- The maximum is 8, plus 1 for every 5 levels of Discipline.\n" +
+            "- The maximum is 8, up to 38 with Discipline and Dexterity.\n" +
             "- You lose 1 Chi for every 15s without gaining or spending any.\n" +
             "\n" +
-            "<color=#8CE07A>Chi Strike / Meteor Punch</color> <color=#A8A8A8>- Discipline, Specializing</color>\n" +
+            "<color=#8CE07A>Chi Strike / Meteor Punch</color> <color=#A8A8A8>- Discipline, Dexterity</color>\n" +
             "Weapon-based chi attack.\n" +
             "<color=#7FC8FF>3 Chi, no direct stamina, and it returns some stamina | 1s cooldown</color>\n" +
             "- In the air it becomes Chi Slam, an area impact that is stronger from higher up.\n" +
             "- A Chi ability gives back 1 Chi at most, no matter how many enemies it hits.\n" +
             "\n" +
-            "<color=#8CE07A>Flying Kick</color> <color=#A8A8A8>- Discipline</color>\n" +
+            "<color=#8CE07A>Flying Kick</color> <color=#A8A8A8>- Discipline, Dexterity</color>\n" +
             "Repeated unarmed hits.\n" +
             "<color=#7FC8FF>20 stamina | 6s cooldown</color>\n" +
             "\n" +
-            "<color=#8CE07A>Chi Blast / Psi Bolt</color> <color=#A8A8A8>- Discipline, Specializing</color>\n" +
+            "<color=#8CE07A>Chi Blast / Psi Bolt</color> <color=#A8A8A8>- Discipline, Vigour</color>\n" +
             "A projectile that is stronger the more Chi you hold.\n" +
             "<color=#7FC8FF>At least 1 Chi, no direct stamina | 1s cooldown</color>\n" +
             "\n" +
-            "<color=#8CE07A>Surge</color>\n" +
-            "<color=yellow>Block + Chi Blast</color> spends Chi over time to heal you and move faster.\n" +
+            "<color=#8CE07A>Surge</color> <color=#A8A8A8>- Discipline, Vigour, Dexterity</color>\n" +
+            "<color=yellow>Block + Chi Blast</color> spends Chi over time to heal you, more with Vigour, and move faster, more with Dexterity.\n" +
             "\n" +
             "<color=#8CE07A>Chi Power Up</color>\n" +
             "<color=yellow>Block + Chi Strike</color> spends 80% of maximum stamina for 1 Chi.\n" +
@@ -401,40 +423,44 @@ internal static class LegendsMuninPatch
             "<color=#8CE07A>Iron Fist</color>\n" +
             "Bare-handed damage is 80% blunt and 20% spirit and grows with your level, Unarmed and Discipline.\n" +
             "- Fist weapons hit harder than bare hands: they gain up to 40% damage from level 30 to 100, plus 30% of each hit as spirit damage, which only hurts the undead and a few others.\n" +
-            "- Discipline also raises your unarmed block.\n" +
+            "- Discipline and Dexterity also raise your unarmed block.\n" +
             "\n" +
             "<color=orange>ATTRIBUTES</color>\n" +
+            "An ability that names a class skill and an attribute is at its best with both at 100; each counts for half.\n" +
             "<color=#8CE07A>Dexterity</color> reduces the Flying Kick stamina cost and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.",
         ["VL_Shaman"] =
             "<color=orange>SHAMAN</color>\n" +
             "Offering: <color=yellow>Humite Gemstone</color>\n" +
             "\n" +
             "<color=orange>ABILITIES</color>\n" +
-            "<color=#8CE07A>Spirit Shock / Spirit Bomb</color> <color=#A8A8A8>- Evocation, Endurance</color>\n" +
+            "<color=#8CE07A>Spirit Shock / Spirit Bomb</color> <color=#A8A8A8>- Evocation, Specializing, Endurance</color>\n" +
             "Nearby lightning/spirit damage and spirit drain.\n" +
             "<color=#7FC8FF>15 stamina | 30s cooldown</color>\n" +
             "\n" +
-            "<color=#8CE07A>Chain Healing</color> <color=#A8A8A8>- Alteration, Endurance</color>\n" +
+            "<color=#8CE07A>Chain Healing</color> <color=#A8A8A8>- Alteration, Endurance, Specializing</color>\n" +
             "<color=yellow>Block + Spirit Shock</color> heals allies within 20m or more, players and the most wounded first, 30% less for each one after the first.\n" +
             "<color=#7FC8FF>20 stamina | 30s cooldown shared with Spirit Shock</color>\n" +
             "\n" +
-            "<color=#8CE07A>Shell</color> <color=#A8A8A8>- Abjuration</color>\n" +
-            "You and your allies take 40% to 80% less elemental damage, growing with your Abjuration, and add spirit damage to every hit, which only hurts the undead and a few others.\n" +
+            "<color=#8CE07A>Shell</color> <color=#A8A8A8>- Abjuration, Endurance</color>\n" +
+            "You and your allies take 40% to 80% less elemental damage and add 10 to 60 spirit damage to every hit, which only hurts the undead and a few others, for 25s to 55s.\n" +
             "<color=#7FC8FF>25 stamina | 120s cooldown</color>\n" +
             "- <color=yellow>Block + Shell</color> crafts a Spirit Binding Vial from 1 Thunderstone.\n" +
-            "- The vial has its own cooldown, shown as Spirit Vial Cooldown, and does not block your abilities.\n" +
+            "- The vial has its own 600s cooldown, shown as Spirit Vial Cooldown, reduced by Intellect and Alteration to 150s. It does not block your abilities.\n" +
+            "- Resurrecting a fallen group member uses a vial. Without one, you spend 420s of your Rested effect instead, with no material and no cooldown.\n" +
+            "- Intellect and Alteration lower this Rested cost by up to 30% each, to 168s with both at 100.\n" +
             "\n" +
-            "<color=#8CE07A>Enrage</color> <color=#A8A8A8>- Alteration</color>\n" +
-            "You and your allies move faster and regenerate 5 to 10 stamina per second.\n" +
+            "<color=#8CE07A>Enrage</color> <color=#A8A8A8>- Alteration, Endurance</color>\n" +
+            "You and your allies move 20% to 45% faster and regenerate 5 to 10 stamina per second, for 16s to 36s.\n" +
             "<color=#7FC8FF>25 stamina | 60s cooldown</color>\n" +
+            "- Shell and Enrage have your strength on every ally, not theirs.\n" +
             "\n" +
             "<color=#8CE07A>Water Glide</color>\n" +
             "<color=yellow>Hold jump</color> on the water to glide over it.\n" +
             "<color=#7FC8FF>18 stamina per second</color>\n" +
             "\n" +
             "<color=orange>PASSIVES</color>\n" +
-            "<color=#8CE07A>Windfury</color>\n" +
-            "Melee weapon hits have a 5% chance, higher with Evocation, to strike two more times for 40% to 120% of the damage each.\n" +
+            "<color=#8CE07A>Windfury</color> <color=#A8A8A8>- Evocation, Specializing</color>\n" +
+            "Melee weapon hits have a 5% chance, up to 24% with Evocation and Specializing, to strike two more times for 40% to 120% of the damage each.\n" +
             "- It recharges in 6s, or at once when a creature dies within 10m or you cast Spirit Shock.\n" +
             "- Each Windfury has a 25% chance to make Spirit Shock and Chain Healing ready again.\n" +
             "- It does not work unarmed.\n" +
@@ -443,39 +469,44 @@ internal static class LegendsMuninPatch
             "A creature dying within 10m returns 25 stamina and cuts the time left on your ability cooldowns by 30%, with a 10% chance to clear them all.\n" +
             "\n" +
             "<color=orange>ATTRIBUTES</color>\n" +
+            "An ability that names a class skill and an attribute is at its best with both at 100; each counts for half.\n" +
             "<color=#8CE07A>Dexterity</color> reduces ability stamina costs and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.",
         ["VL_Valkyrie"] =
             "<color=orange>VALKYRIE</color>\n" +
             "Offering: <color=yellow>Sapphire Gemstone</color>\n" +
             "\n" +
             "<color=orange>ABILITIES</color>\n" +
-            "<color=#8CE07A>Bulwark</color> <color=#A8A8A8>- Abjuration</color>\n" +
-            "Reduces the damage you take by 25%, up to 75% with Abjuration.\n" +
+            "<color=#8CE07A>Bulwark</color> <color=#A8A8A8>- Abjuration, Endurance</color>\n" +
+            "Reduces the damage you take by 25%, up to 75% with Abjuration and Endurance.\n" +
             "<color=#7FC8FF>20 stamina | 60s cooldown</color>\n" +
             "\n" +
             "<color=#8CE07A>Leap / Impact</color> <color=#A8A8A8>- Discipline, Vigour</color>\n" +
             "Aerial area impact, stronger from higher up.\n" +
             "<color=#7FC8FF>25 stamina | 15s cooldown</color>\n" +
             "\n" +
-            "<color=#8CE07A>Stagger</color> <color=#A8A8A8>- Discipline</color>\n" +
-            "Nearby stagger wave.\n" +
+            "<color=#8CE07A>Stagger</color> <color=#A8A8A8>- Discipline, Vigour</color>\n" +
+            "Stagger wave with a radius of 3m to 6m.\n" +
             "<color=#7FC8FF>15 stamina | 20s cooldown</color>\n" +
             "\n" +
             "<color=#8CE07A>Shield charges</color>\n" +
-            "Fully blocking a hit with a shield stores 1 charge.\n" +
+            "Fully blocking a hit with a shield stores 1 charge. The maximum is 8, up to 20 with Discipline and Vigour.\n" +
             "They pay for the two abilities below, which cost no stamina:\n" +
             "\n" +
-            "<color=#8CE07A>Harpoon Pull</color> <color=#A8A8A8>- Discipline</color>\n" +
+            "<color=#8CE07A>Harpoon Pull</color> <color=#A8A8A8>- Discipline, Endurance</color>\n" +
             "<color=yellow>Block + attack</color> spends 1 charge.\n" +
             "\n" +
-            "<color=#8CE07A>Shield Release</color> <color=#A8A8A8>- Abjuration</color>\n" +
+            "<color=#8CE07A>Shield Release</color> <color=#A8A8A8>- Abjuration, Strength, Vigour</color>\n" +
             "<color=yellow>Block + Leap</color> with a shield spends every charge in a wave of frost and spirit damage, stronger with more charges.\n" +
             "\n" +
             "<color=orange>REPAIR</color>\n" +
-            "<color=yellow>Sit and press Leap</color> to repair an equipped shield; Discipline improves repair efficiency.\n" +
-            "Repair consumes stamina and starts the Leap cooldown.\n" +
+            "<color=yellow>Sit and press Leap</color> to repair an equipped shield.\n" +
+            "It goes on by itself until the item is whole; stand up or press it again to stop.\n" +
+            "Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.\n" +
+            "Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Discipline 100. Dexterity lowers this stamina cost by up to 30%.\n" +
+            "It has no cooldown. Rested is not renewed by a fire during the repair.\n" +
             "\n" +
             "<color=orange>ATTRIBUTES</color>\n" +
+            "An ability that names a class skill and an attribute is at its best with both at 100; each counts for half.\n" +
             "<color=#8CE07A>Dexterity</color> reduces ability stamina costs and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.",
         ["VL_Ranger"] =
             "<color=orange>RANGER</color>\n" +
@@ -487,11 +518,11 @@ internal static class LegendsMuninPatch
             "<color=#7FC8FF>10 stamina for the buff, while normal shots still pay their weapon stamina | 60s cooldown</color>\n" +
             "<color=yellow>Block + Power Shot</color> crafts 20 Wood Arrows from 8 Wood.\n" +
             "\n" +
-            "<color=#8CE07A>Shadow Stalk</color> <color=#A8A8A8>- Discipline</color>\n" +
+            "<color=#8CE07A>Shadow Stalk</color> <color=#A8A8A8>- Discipline, Dexterity</color>\n" +
             "A burst of speed, then faster sneaking while enemies cannot sense you crouched; attacking ends it.\n" +
             "<color=#7FC8FF>15 stamina | 45s cooldown</color>\n" +
             "\n" +
-            "<color=#8CE07A>Shadow Wolf</color> <color=#A8A8A8>- Conjuration</color>\n" +
+            "<color=#8CE07A>Shadow Wolf</color> <color=#A8A8A8>- Conjuration, Endurance</color>\n" +
             "Summons a companion.\n" +
             "<color=#7FC8FF>30 stamina | 600s cooldown</color>\n" +
             "- It keeps the name you give it.\n" +
@@ -499,8 +530,8 @@ internal static class LegendsMuninPatch
             "- <color=yellow>Block + Shadow Wolf</color> dismisses it and shortens the cooldown, more for a healthy wolf.\n" +
             "\n" +
             "<color=orange>PASSIVES</color>\n" +
-            "<color=#8CE07A>Marksman</color>\n" +
-            "Bow shots and thrown spears have 5% plus your critical chance to deal the weapon's full backstab bonus as a critical.\n" +
+            "<color=#8CE07A>Marksman</color> <color=#A8A8A8>- Dexterity</color>\n" +
+            "Bow shots and thrown spears have a 5% chance, up to 25% with Dexterity, to deal the weapon's full backstab bonus as a critical.\n" +
             "\n" +
             "<color=#8CE07A>Quick Draw</color>\n" +
             "For 3s after a dodge, your shots leave as if the bow was almost fully drawn.\n" +
@@ -509,10 +540,14 @@ internal static class LegendsMuninPatch
             "Running costs 25% less stamina and you take 25% less poison damage.\n" +
             "\n" +
             "<color=orange>REPAIR</color>\n" +
-            "<color=yellow>Sit and press Power Shot</color> to repair an equipped bow or crossbow; Discipline improves repair efficiency.\n" +
-            "Repair consumes stamina and starts the Power Shot cooldown.\n" +
+            "<color=yellow>Sit and press Power Shot</color> to repair an equipped bow or crossbow.\n" +
+            "It goes on by itself until the item is whole; stand up or press it again to stop.\n" +
+            "Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.\n" +
+            "Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Discipline 100. Dexterity lowers this stamina cost by up to 30%.\n" +
+            "It has no cooldown. Rested is not renewed by a fire during the repair.\n" +
             "\n" +
             "<color=orange>ATTRIBUTES</color>\n" +
+            "An ability that names a class skill and an attribute is at its best with both at 100; each counts for half.\n" +
             "<color=#8CE07A>Dexterity</color> reduces ability stamina costs and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.",
     };
 

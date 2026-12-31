@@ -6,7 +6,7 @@ Install with Gale, which resolves this pack's Hexium and Thunderstore dependenci
 
 PerspexCharacterAuthority 1.0.7 is included inside `PerspexModpackPatcher.dll` and must run on the server and every client. It saves each character on the server in `BepInEx/config/PerspexCharacterAuthority/Characters/<account hash>/<character ID>/current.pca`, with backups alongside it. The first join uses the bundled `TwentyOneZ.PerspexCharacterAuthority.cfg` settings and begins fresh progression. Remove any separate `PerspexCharacterAuthority.dll` from an older installation.
 
-PerspexModpackPatcher 0.2.46 also includes the MyriadJewels login performance fix, the Deep North Zone Charge buff, quiver ammo requirement compatibility and the Resurrection dialog fix. Remove any separate `MyriadJewelsPerformancePatch.dll` from older profiles to avoid duplicate patches.
+PerspexModpackPatcher 0.2.47 also includes the MyriadJewels login performance fix, the Deep North Zone Charge buff, quiver ammo requirement compatibility and the Resurrection dialog fix. Remove any separate `MyriadJewelsPerformancePatch.dll` from older profiles to avoid duplicate patches.
 
 Features:
 <ul>
@@ -14,9 +14,9 @@ Features:
 <li>Many classes with unique balanced abilities to choose from. You can change it easily anytime:</li>
 <ul>
 <li><b>Mage</b>: has offensive elemental magic, can regenerate Eitr instantly.</li>
-<li><b>Druid</b>: balanced offensive magic and summons, based in conjuration. Also can heal and craft resurrection material (Ancient Seed).</li>
-<li><b>Priest</b>: balanced offensive magic and summons, based in evocation. Also can heal and craft resurrection material cheaply (Bone Fragment).</li>
-<li><b>Shaman</b>: offensive magic, extra melee attacks (windfury), area healing and buff. Also can heal and craft resurrection material (Thunderstone).</li>
+<li><b>Druid</b>: balanced offensive magic and summons, based in conjuration. Also can heal and craft resurrection material (Ancient Seed), or resurrect by spending Rested time.</li>
+<li><b>Priest</b>: balanced offensive magic and summons, based in evocation. Also can heal and craft resurrection material cheaply (Bone Fragment), or resurrect by spending Rested time.</li>
+<li><b>Shaman</b>: offensive magic, extra melee attacks (windfury), area healing and buff. Also can heal and craft resurrection material (Thunderstone), or resurrect by spending Rested time.</li>
 <li><b>Ranger</b>: offensive ranged skill, tactical skills for positioning, can summon a wolf and craft arrows anywhere.</li>
 <li><b>Berserker</b>: offensive melee skills for heavy damage, at the cost of own safety.</li>
 <li><b>Valkyrie</b>: defensive melee skills for tanking damage and attacking back, can leap.</li>
@@ -25,8 +25,9 @@ Features:
 <li><b>Rogue</b>: have many tactical skills, poison specialist. Can pickpocket enemies to earn coins.</li>
 <li><b>Monk</b>: balanced solo fighter, can heal self and deal heavy damage while unarmed or with fist weapons. Can concentrate their chi charges by attacking or powering up.</li>
 <li><b>Enchanter</b>: have offensive and defensive elemental enchantments, can buff party according to the biome. Can charm monsters and weaken them.</li>
+<li>Berserkers, Duelists, Enchanters, Rangers and Valkyries can repair the equipment of their class between fights: sit down, use the third ability and spend Rested time and stamina instead of coins.</li>
 </ul>
-<li>A level system with 6 attributes you are free to improve. These attributes affects class skills. Most equipment have requisites tied to these attributes, so pick your armor and weapon of choice!</li>
+<li>A level system with 6 attributes you are free to improve. These attributes affect class skills, and every class except the Druid has two main ones, shown in the compendium. Most equipment have requisites tied to these attributes, so pick your armor and weapon of choice!</li>
 <li>A profession system with 12 skills: Alchemist, Blacksmith, Builder, Cook, Explorer, Farmer, Forager, Jeweler, Lumberjack, Miner, Rancher or Sailor. Most have unique features or items they can craft. Pick 1 (configurable), but you can change it anytime (lowers that skill level by half). Increase this number by using Craftsman Trophies you can buy at the market or drop from bosses.</li>
 <li>You can mount boars, wolves, lox, asksvins and moose if a Rancher crafts saddles for you!</li>
 <li>You can build ships if you are a skilled Sailor!</li>

@@ -121,7 +121,7 @@ internal static class LegendsMageArcanePatch
     }
 
     private static float Ratio(Player player) => Mathf.Clamp(3f -
-        LegendsMageAffinityPatch.Evocation(player) * 0.02f, 1f, 3f);
+        LegendsMageAffinityPatch.Evocation(player, Parameter.Intellect) * 0.02f, 1f, 3f);
 
     private static void MaxEitr(Player __instance, ref float __result)
     {
@@ -169,7 +169,7 @@ internal static class LegendsMageArcanePatch
             return;
         }
         affinity.Consume(1);
-        var ratio = Mathf.Max(1f, 3f - LegendsMageAffinityPatch.Evocation(player) * (2f / 150f));
+        var ratio = Mathf.Max(1f, 3f - LegendsMageAffinityPatch.Evocation(player, Parameter.Intellect) * (2f / 150f));
         var eitr = player.GetEitr();
         var staminaPool = Has(player, Buff.Intellect) ? player.GetStamina() / Ratio(player) : 0f;
         var absorbed = Mathf.Min(total, (eitr + staminaPool) / ratio);

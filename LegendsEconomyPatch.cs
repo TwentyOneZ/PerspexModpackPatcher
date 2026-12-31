@@ -167,11 +167,11 @@ internal static class LegendsEconomyPatch
 
     internal static float Reduction(float attribute) => 1f - 0.005f * Math.Max(0f, Math.Min(100f, attribute));
 
-    internal static float Healing(float baseAmount, float skill)
+    internal static float Healing(float baseAmount, float skill, Parameter attribute = Parameter.Body)
     {
         var level = LevelSystem.Instance;
         return baseAmount * (float)Math.Sqrt(4f + 0.9f * level.getLevel()) *
-               (0.75f + 0.005f * Math.Max(0f, Math.Min(100f, level.getParameter(Parameter.Body)))) *
+               (0.75f + 0.005f * Math.Max(0f, Math.Min(100f, level.getParameter(attribute)))) *
                (0.75f + 0.005f * Math.Max(0f, Math.Min(100f, skill))) *
                VL_GlobalConfigs.g_DamageModifer;
     }
@@ -191,6 +191,23 @@ internal static class LegendsEconomyPatch
         return (4f + 0.9f * level.getLevel()) * (1f + level.getAddMagicDamage() / 100f) *
                (0.75f + 0.005f * Math.Max(0f, Math.Min(100f, school))) *
                coefficient * VL_GlobalConfigs.g_DamageModifer * config;
+    }
+
+    // Spells with one factor: the skill and the attribute share its 75% to 125%.
+    internal static float SharedMagic(float school, Parameter attribute, float coefficient, float config)
+    {
+        var level = LevelSystem.Instance;
+        return (4f + 0.9f * level.getLevel()) * (1f + level.getAddMagicDamage() / 100f) *
+               (0.75f + 0.5f * LegendsAttributes.Share(school, attribute)) *
+               coefficient * VL_GlobalConfigs.g_DamageModifer * config;
+    }
+
+    // Magic whose base grows with Strength. 100 points give the same 40% as 100 Intellect.
+    internal static float StrengthMagic(float school, float secondary, float coefficient, float config)
+    {
+        var level = LevelSystem.Instance;
+        return Magic(school, secondary, coefficient, config) / (1f + level.getAddMagicDamage() / 100f) *
+               (1f + 0.004f * LegendsAttributes.Points(Parameter.Strength));
     }
 
     internal static HitData.DamageTypes Physical(Player player, float school, float secondary,

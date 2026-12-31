@@ -19,7 +19,6 @@ internal static class LegendsTranslocationPatch
     private const string RpcCancel = "Perspex.Translocation.Cancel";
     private const string Disconnected = "The other player disconnected.";
     private const string Unconfirmed = "could not confirm the destination";
-    private const string EffectName = "SE_Perspex_Translocation_CD";
     private static readonly int Mask = LayerMask.GetMask("Default", "static_solid", "Default_small", "piece", "piece_nonsolid", "vehicle", "character", "character_net");
     private static readonly Dictionary<string, Request> Incoming = new();
     private static readonly Dictionary<string, float> Seen = new();
@@ -151,8 +150,9 @@ internal static class LegendsTranslocationPatch
         player.GetInventory().IsTeleportable(false) ? null :
             "cannot teleport with " + TeleportMessages.RestrictedItem(player);
 
-    private static float Remaining(Player player) =>
-        Mathf.Max(0, player.GetSEMan().GetStatusEffect(EffectName.GetStableHashCode())?.GetRemaningTime() ?? 0);
+    // Paid with the Rested effect, or with one Thunderstone when there is not enough of it.
+    private static float RestedPrice() =>
+        600f - 3f * Mathf.Clamp(LevelSystem.Instance.getParameter(Parameter.Intellect), 0, 100);
 
     private static ItemDrop.ItemData Stone(Player player) =>
         player.GetInventory().GetAllItems().FirstOrDefault(item => item.m_dropPrefab != null && item.m_dropPrefab.name == "Thunderstone");
@@ -163,7 +163,7 @@ internal static class LegendsTranslocationPatch
     private static bool CanPay(Player player, out string reason)
     {
         reason = player.GetStamina() < Cost() ? $"Translocation needs {Cost():0.#} stamina; you have {player.GetStamina():0.#}." :
-            Remaining(player) > 0 && Stone(player) == null ? $"Translocation is on cooldown for {Remaining(player):0} s; one Thunderstone can bypass it." : null;
+            RestedCost.Remaining(player) < RestedPrice() && Stone(player) == null ? $"Translocation needs {RestedPrice():0}s of Rested or one Thunderstone; you have {RestedCost.Remaining(player):0}s." : null;
         return reason == null;
     }
 
@@ -376,17 +376,13 @@ internal static class LegendsTranslocationPatch
 
     private static void Charge(Player player)
     {
-        if (Remaining(player) > 0)
+        if (RestedCost.Remaining(player) < RestedPrice() && Stone(player) is { } stone)
         {
-            var stone = Stone(player);
-            if (stone != null) player.GetInventory().RemoveOneItem(stone);
+            player.GetInventory().RemoveOneItem(stone);
+            Message("Consumed one Thunderstone.");
         }
+        else RestedCost.Spend(player, RestedPrice());
         player.UseStamina(Cost());
-        var previous = player.GetSEMan().GetStatusEffect(EffectName.GetStableHashCode());
-        if (previous != null) player.GetSEMan().RemoveStatusEffect(previous);
-        var effect = ScriptableObject.CreateInstance<PerspexTranslocationCooldown>();
-        effect.m_ttl = 600f - 3f * Mathf.Clamp(LevelSystem.Instance.getParameter(Parameter.Intellect), 0, 100);
-        player.GetSEMan().AddStatusEffect(effect);
         player.RaiseSkill(ValheimLegends.ValheimLegends.EvocationSkill, VL_Utility.GetWarpSkillGain);
         pending = null;
     }
@@ -440,19 +436,6 @@ internal static class LegendsTranslocationPatch
     }
 
     private static void Message(string value) => Player.m_localPlayer?.Message(MessageHud.MessageType.TopLeft, value);
-
-    private sealed class PerspexTranslocationCooldown : StatusEffect
-    {
-        public PerspexTranslocationCooldown()
-        {
-            name = EffectName;
-            m_name = "Translocation Cooldown";
-            m_tooltip = m_name;
-            m_icon = ValheimLegends.ValheimLegends.Ability2_Sprite;
-        }
-
-        public override bool CanAdd(Character character) => character.IsPlayer();
-    }
 
     // Built from the game's own panel, buttons and fonts, like the other windows.
     private sealed class TranslocationMenu : MonoBehaviour

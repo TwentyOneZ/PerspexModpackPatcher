@@ -53,11 +53,8 @@ internal static class LegendsClassStatusPatch
     {
         var player = Traverse.Create(__instance).Field("m_character").GetValue<Character>();
         if (player == null) return true;
-        var attributes = LevelSystem.Instance;
-        var bonus = attributes == null ? 0f : Mathf.Clamp(
-            attributes.getAddHp() / 400f + attributes.getAddStamina() / 200f, 0f, 0.5f);
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AbjurationSkill);
-        hit.m_damage.Modify(Mathf.Clamp(0.75f - skill * (1f + bonus) / 200f, 0.25f, 0.75f) *
+        hit.m_damage.Modify((0.75f - 0.5f * LegendsAttributes.Share(skill, Parameter.Body)) *
                             VL_GlobalConfigs.c_valkyrieBulwark);
         return false;
     }
@@ -69,7 +66,8 @@ internal static class LegendsClassStatusPatch
     private static void ShadowSpeed(SE_ShadowStalk __instance, ref float speed)
     {
         var character = Traverse.Create(__instance).Field("m_character").GetValue<Character>();
-        if (character != null && character.IsSneaking()) speed *= 1f + MartialModifier();
+        if (character != null && character.IsSneaking()) speed *= 1f + ShadowPower(
+            character.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill), true) / 300f;
     }
 
     private static void ShadowCanAdd(ref bool __result) => __result &= CanShadow();
@@ -107,6 +105,14 @@ internal static class LegendsClassStatusPatch
         return false;
     }
 
+    // The Fenring form keeps the Druid's rule: Strength and Dexterity raise Discipline by up to 50%.
+    internal static float ShadowPower(float skill, bool sneaking = false)
+    {
+        if (ValheimLegends.ValheimLegends.vl_player?.vl_class != ValheimLegends.ValheimLegends.PlayerClass.Druid)
+            return LegendsAttributes.Power(skill, Parameter.Agility);
+        return sneaking ? 300f * MartialModifier() : skill * (1f + MartialModifier());
+    }
+
     private static float MartialModifier()
     {
         var attributes = LevelSystem.Instance;
@@ -120,7 +126,7 @@ internal static class LegendsClassStatusPatch
         var player = Traverse.Create(__instance).Field("m_character").GetValue<Character>();
         if (player == null || !player.IsSneaking()) return;
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill);
-        speed *= (1.5f + 0.01f * skill * (1f + MartialModifier())) /
+        speed *= (1.5f + 0.01f * LegendsAttributes.Power(skill, Parameter.Agility)) /
                  (1.5f + 0.01f * skill);
     }
 
@@ -130,7 +136,7 @@ internal static class LegendsClassStatusPatch
         var player = Traverse.Create(__instance).Field("m_character").GetValue<Character>();
         if (player == null) return;
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill);
-        speed *= (1.2f + 0.003f * skill * (1f + MartialModifier())) /
+        speed *= (1.2f + 0.003f * LegendsAttributes.Power(skill, Parameter.Agility)) /
                  (1.2f + 0.003f * skill);
     }
 
@@ -145,7 +151,7 @@ internal static class LegendsClassStatusPatch
         {
             var player = Traverse.Create(__instance).Field("m_character").GetValue<Character>();
             var skill = player?.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill) ?? 0f;
-            var max = 1 + Mathf.RoundToInt(skill * 0.1f * (1f + MartialModifier()));
+            var max = 1 + Mathf.RoundToInt(0.1f * LegendsAttributes.Power(skill, Parameter.Agility));
             __instance.hitCount = Mathf.Clamp(__instance.hitCount + 1, 0, max);
             state.Remaining = 20f * VL_GlobalConfigs.c_rogueTrickCharge;
         }
@@ -173,8 +179,7 @@ internal static class LegendsClassStatusPatch
         {
             var player = Traverse.Create(__instance).Field("m_character").GetValue<Character>() as Player;
             var skill = player?.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill) ?? 0f;
-            var modifier = MartialModifier();
-            var max = 8 + Mathf.RoundToInt(Mathf.Sqrt(skill * (1f + modifier)));
+            var max = 8 + Mathf.RoundToInt(Mathf.Sqrt(LegendsAttributes.Power(skill, Parameter.Vigour)));
             __instance.hitCount = Mathf.Clamp(__instance.hitCount - 1, 0, max);
             state.Remaining = interval;
         }

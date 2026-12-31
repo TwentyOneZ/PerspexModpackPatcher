@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using EpicMMOSystem;
 using HarmonyLib;
 using UnityEngine;
 using ValheimLegends;
@@ -12,11 +13,11 @@ internal static class LegendsBerserkStatusPatch
 {
     internal static void Install(Harmony harmony)
     {
-        // Dekas: Execute 1.5x to 3x and Berserk 1.2x to 1.8x. LegendsClassPassivesPatch adds them to Rage.
-        Class_Berserker.execute_damagebonus = 1.6f;
-        Class_Berserker.execute_damagebonus_scaling = 0.009f;
-        Class_Berserker.berserk_damagebonus_base = 1.15f;
-        Class_Berserker.berserk_damagebonus_scaling = 0.0035f;
+        // Dekas grows both with the skill alone; Strengths sets the final value before each cast.
+        Class_Berserker.execute_damagebonus_scaling = 0f;
+        Class_Berserker.berserk_damagebonus_scaling = 0f;
+        harmony.Patch(AccessTools.Method(typeof(Class_Berserker), "Process_Input"),
+            prefix: new HarmonyMethod(typeof(LegendsBerserkStatusPatch), nameof(Strengths)) { priority = Priority.First });
         harmony.Patch(AccessTools.Constructor(typeof(SE_Berserk)),
             postfix: new HarmonyMethod(typeof(LegendsBerserkStatusPatch), nameof(Defaults)));
         harmony.Patch(AccessTools.Method(typeof(SE_Berserk), nameof(SE_Berserk.ModifySpeed)),
@@ -30,6 +31,21 @@ internal static class LegendsBerserkStatusPatch
         harmony.Patch(AccessTools.Method(typeof(Attack), "DoMeleeAttack"),
             prefix: new HarmonyMethod(typeof(LegendsBerserkStatusPatch), nameof(BeforeMelee)) { priority = Priority.First },
             finalizer: new HarmonyMethod(typeof(LegendsBerserkStatusPatch), nameof(AfterMelee)));
+    }
+
+    // Execute 1.25x to 2x and Berserk 1.15x to 1.3x. LegendsClassPassivesPatch adds them to Rage.
+    private static void Strengths(Player player)
+    {
+        if (player != Player.m_localPlayer || !VL_Utility.Ability1_Input_Down && !VL_Utility.Ability2_Input_Down) return;
+        var skills = player.GetSkills();
+        var execute = LegendsAttributes.Share(
+            skills.GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill), Parameter.Special);
+        var berserk = LegendsAttributes.Share(
+            skills.GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill), Parameter.Vigour);
+        Class_Berserker.execute_damagebonus = 1f + (0.25f + 0.75f * execute) *
+            VL_GlobalConfigs.g_DamageModifer * VL_GlobalConfigs.c_berserkerExecute;
+        Class_Berserker.berserk_damagebonus_base = 1f + (0.15f + 0.15f * berserk) *
+            VL_GlobalConfigs.g_DamageModifer * VL_GlobalConfigs.c_berserkerBerserk;
     }
 
     // Dekas multiplies the attack's own multiplier by Berserk on every strike and never undoes it. An attack that

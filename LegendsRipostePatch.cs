@@ -82,13 +82,8 @@ internal static class LegendsRipostePatch
             throw new InvalidOperationException($"Unexpected Dekas Riposte anchors: range={range}, damage={damage}, level={level}");
     }
 
-    private static float EffectiveLevel(Skills.Skill skill)
-    {
-        var level = LevelSystem.Instance;
-        var bonus = Math.Min(0.5f, Math.Max(0f,
-            level.getAddPhysicDamage() / 40f + level.getAddAttackSpeed() / 40f));
-        return skill.m_level * (1f + bonus);
-    }
+    private static float EffectiveLevel(Skills.Skill skill) =>
+        LegendsAttributes.Power(skill.m_level, Parameter.Agility);
 
     private static void Damage(Character target, HitData hit)
     {

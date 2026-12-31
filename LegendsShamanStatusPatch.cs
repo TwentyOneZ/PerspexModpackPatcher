@@ -11,15 +11,8 @@ namespace PerspexModpackPatcher;
 
 internal static class LegendsShamanStatusPatch
 {
-    // Stamina per second: 5 to 10. At 15 to 22 the whole group fought almost for free.
-    private const float StaminaBase = 5f;
-    private const float StaminaScaling = 0.05f;
-
     internal static void Install(Harmony harmony)
     {
-        // The caster and tames read these; other players calculate theirs in EnrageTick.
-        Class_Shaman.enrage_staminamodifier_base = StaminaBase;
-        Class_Shaman.enrage_staminamodifier_scaling = StaminaScaling;
         harmony.Patch(AccessTools.Constructor(typeof(SE_Shell)),
             postfix: new HarmonyMethod(typeof(LegendsShamanStatusPatch), nameof(ShellDefaults)));
         harmony.Patch(AccessTools.Method(typeof(SE_Shell), nameof(SE_Shell.UpdateStatusEffect)),
@@ -38,45 +31,71 @@ internal static class LegendsShamanStatusPatch
             harmony.Patch(AccessTools.Method(typeof(SEMan), nameof(SEMan.AddStatusEffect),
                     new[] { first, typeof(bool), typeof(int), typeof(float), typeof(short) }),
                 prefix: new HarmonyMethod(typeof(LegendsShamanStatusPatch),
-                    first == typeof(int) ? nameof(SendShellHash) : nameof(SendShell)));
+                    first == typeof(int) ? nameof(SendHash) : nameof(SendEffect)));
         harmony.Patch(AccessTools.Method(typeof(StatusEffect), nameof(StatusEffect.SetLevel)),
-            postfix: new HarmonyMethod(typeof(LegendsShamanStatusPatch), nameof(ShellLevel)));
+            postfix: new HarmonyMethod(typeof(LegendsShamanStatusPatch), nameof(CasterLevel)));
     }
 
-    // Abjuration of the Shaman whose input is being handled; it travels with Shell to every ally.
-    private static float casting = -1f;
+    // The Shaman whose input is being handled. The strength of Shell and Enrage travels with them to every ally,
+    // so all of them get the Shaman's: 0 to 100, half from the skill and half from Endurance.
+    private static Player caster;
 
-    private static void BeforeInput(Player player) => casting = player == Player.m_localPlayer
-        ? player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AbjurationSkill) : -1f;
+    private static void BeforeInput(Player player) => caster = player == Player.m_localPlayer ? player : null;
 
-    private static void AfterInput() => casting = -1f;
+    private static void AfterInput() => caster = null;
 
-    private static void SendShellHash(int nameHash, ref int itemLevel, ref float skillLevel)
+    private static void SendHash(int nameHash, ref int itemLevel, ref float skillLevel)
     {
-        if (casting < 0f || nameHash != "SE_VL_Shell".GetStableHashCode()) return;
+        if (caster == null) return;
+        if (nameHash == ShellHash) Send(ValheimLegends.ValheimLegends.AbjurationSkill, ref itemLevel, ref skillLevel);
+        else if (nameHash == EnrageHash) Send(ValheimLegends.ValheimLegends.AlterationSkill, ref itemLevel, ref skillLevel);
+    }
+
+    private static void SendEffect(StatusEffect statusEffect, ref int itemLevel, ref float skillLevel)
+    {
+        if (statusEffect != null) SendHash(statusEffect.NameHash(), ref itemLevel, ref skillLevel);
+    }
+
+    private static readonly int ShellHash = "SE_VL_Shell".GetStableHashCode();
+    private static readonly int EnrageHash = "SE_VL_Enrage".GetStableHashCode();
+
+    private static void Send(Skills.SkillType school, ref int itemLevel, ref float skillLevel)
+    {
         itemLevel = 1;
-        skillLevel = casting;
+        skillLevel = 100f * LegendsAttributes.Share(caster.GetSkills().GetSkillLevel(school), Parameter.Body);
     }
 
-    private static void SendShell(StatusEffect statusEffect, ref int itemLevel, ref float skillLevel)
+    private static void CasterLevel(StatusEffect __instance, int itemLevel, float skillLevel)
     {
-        if (casting < 0f || statusEffect is not SE_Shell) return;
-        itemLevel = 1;
-        skillLevel = casting;
+        if (itemLevel != 1) return;
+        var share = Mathf.Clamp01(skillLevel / 100f);
+        if (__instance is SE_Shell shell) SetShell(shell, share);
+        else if (__instance is SE_Enrage enrage) SetEnrage(enrage, share);
     }
 
-    // 40% to 80% less elemental damage. The old curve reached immunity at 100 and then went negative.
-    private static void ShellLevel(StatusEffect __instance, int itemLevel, float skillLevel)
+    // 40% to 80% less elemental damage, 10 to 60 spirit damage, 25s to 55s.
+    private static void SetShell(SE_Shell shell, float share)
     {
-        if (__instance is not SE_Shell shell || itemLevel != 1) return;
-        shell.resistModifier = 1f - Mathf.Clamp(
-            (0.4f + 0.004f * Mathf.Clamp(skillLevel, 0f, 100f)) * VL_GlobalConfigs.c_shamanShell, 0f, 0.95f);
-        ShellTooltip(shell);
+        shell.doOnce = false;
+        shell.m_ttl = SE_Shell.m_baseTTL + 30f * share;
+        shell.spiritDamageOffset = (10f + 50f * share) *
+            VL_GlobalConfigs.g_DamageModifer * VL_GlobalConfigs.c_shamanShell;
+        shell.resistModifier = 1f - Mathf.Clamp((0.4f + 0.4f * share) * VL_GlobalConfigs.c_shamanShell, 0f, 0.95f);
+        shell.m_tooltip = $"Reduces elemental damage taken by {(1f - shell.resistModifier) * 100f:0}% and adds " +
+                          $"{shell.spiritDamageOffset:0} Spirit damage to your attacks.";
     }
 
-    private static void ShellTooltip(SE_Shell shell) => shell.m_tooltip =
-        $"Reduces elemental damage taken by {(1f - shell.resistModifier) * 100f:0}% and adds " +
-        $"{shell.spiritDamageOffset:0} Spirit damage to your attacks.";
+    // 20% to 45% faster, 5 to 10 stamina per second, 16s to 36s.
+    private static void SetEnrage(SE_Enrage enrage, float share)
+    {
+        enrage.doOnce = false;
+        enrage.m_ttl = 16f + 20f * share;
+        enrage.staminaModifier = (5f + 5f * share) *
+            VL_GlobalConfigs.g_DamageModifer * VL_GlobalConfigs.c_shamanEnrage;
+        enrage.speedModifier = 1.2f + 0.25f * share;
+        enrage.m_tooltip = $"Enraged by a shaman, regenerating {enrage.staminaModifier:0.#} stamina per second and " +
+                           $"moving {(enrage.speedModifier - 1f) * 100f:0}% faster";
+    }
 
     // Legends charges 0.3 stamina per frame: 18 per second at 60 FPS and 43 at 144.
     private static IEnumerable<CodeInstruction> GlideCost(IEnumerable<CodeInstruction> source)
@@ -102,36 +121,22 @@ internal static class LegendsShamanStatusPatch
         __instance.m_tooltip = "Shell";
     }
 
+    // Only reached without a caster's strength: the minimum.
     private static void ShellTick(SE_Shell __instance)
     {
-        if (!__instance.doOnce) return;
-        __instance.doOnce = false;
-        var scale = LevelSystem.Instance.getLevel() * 10f / 6f;
-        __instance.m_ttl = SE_Shell.m_baseTTL + 0.3f * scale;
-        __instance.spiritDamageOffset = (6f + 0.3f * scale) *
-            VL_GlobalConfigs.g_DamageModifer * VL_GlobalConfigs.c_shamanShell;
-        ShellTooltip(__instance);
+        if (__instance.doOnce) SetShell(__instance, 0f);
     }
 
     private static void EnrageDefaults(SE_Enrage __instance)
     {
         __instance.speedModifier = 1.2f;
-        __instance.staminaModifier = StaminaBase;
+        __instance.staminaModifier = 5f;
         __instance.m_tooltip = "Enrage";
     }
 
     private static void EnrageTick(SE_Enrage __instance)
     {
-        if (!__instance.doOnce) return;
-        __instance.doOnce = false;
-        var level = LevelSystem.Instance;
-        var scale = level.getLevel() * 10f / 6f;
-        __instance.m_ttl = 20f + 0.2f * scale;
-        __instance.staminaModifier = (StaminaBase + StaminaScaling * Mathf.Min(scale, 100f)) * VL_GlobalConfigs.c_shamanEnrage;
-        __instance.speedModifier = 1.2f + 0.002f * scale *
-            (1f + Mathf.Clamp(level.getAddHp() / 400f + level.getAddMagicDamage() / 80f, 0f, 0.5f));
-        __instance.m_tooltip = $"Enraged by a shaman, regenerating {__instance.staminaModifier:0.#} stamina per second and " +
-                               $"moving {(__instance.speedModifier - 1f) * 100f:0}% faster";
+        if (__instance.doOnce) SetEnrage(__instance, 0f);
     }
 
     private static bool EnrageSpeed(SE_Enrage __instance, ref float speed)

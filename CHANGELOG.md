@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.47 — 2026-12-31
+
+- Class repairs (Berserker, Duelist, Enchanter, Ranger and Valkyrie): repairing no longer uses the third ability's cooldown, and that cooldown no longer blocks it. It costs Rested time and stamina: each second of Rested plus 3 stamina restores 0.5 durability, up to 2.5 at class skill 100, always in whole points. Dexterity lowers the stamina cost by up to 30%.
+- One press while sitting starts the repair, and it goes on by itself each time the stamina bar fills, until the item is whole, Rested ends, the player stands up, changes the item or presses again.
+- Repairing needs 15 seconds without dealing or taking damage and no enemy noticing or targeting the player.
+- Resting by a fire renews Rested all the time, which would make the repair free, so the resting timer is held at zero while repairing. Class skill experience is now one gain for each minute of Rested spent.
+- Metavoker: Translocation has no cooldown. A successful one costs 600s of Rested, down to 300s with Intellect, and the same stamina. Without enough Rested, one Thunderstone pays instead.
+- Druid, Priest and Shaman (`LegendsResurrectionPatch.cs`): without the items the Resurrection mod asks for, they can resurrect with Rested time: 420s, minus up to 30% from Intellect and 30% from Alteration (168s with both at 100). The vial is always used first. The mod's group, distance, cast time and interruption rules still apply. The body's hover text shows the cost.
+- Druid: Alteration now shortens the Spirit Binding Vial cooldown, as it does for Priest and Shaman.
+- Everything paid with Rested (`RestedCost.cs`) restarts the 20s of rest by a fire, which would otherwise renew the effect at once.
+- Two main attributes for each class except the Druid, which keeps its broad rules (`LegendsAttributes.cs`): Berserker Specializing and Vigour; Duelist Specializing and Dexterity; Enchanter Specializing and Endurance; Mage Specializing and Intellect; Metavoker Dexterity and Endurance; Monk Dexterity and Vigour; Priest Endurance and Vigour; Ranger Dexterity and Endurance; Rogue Dexterity and Specializing; Shaman Specializing and Endurance; Valkyrie Vigour and Endurance. The class skill and the attribute now count for half each, so the previous maximum needs both at 100.
+- Lower multipliers: Dash 0.75x to 1.25x (was 1x to 1.5x; the Druid's Fenring Dash is the same ability), Execute 1.25x to 2x (was 1.6x to 2.5x, still doubled below 20% health), Berserk 1.15x to 1.3x (was up to 1.5x), Rage up to 25%, or 50% with 100 Vigour (was up to 100%).
+- Effects that were fixed now start lower and grow with the class skill and the attribute: Weaken 15% to 30% less damage and 20% to 30% slower, Charm 15s to 30s, Stagger radius 3m to 6m. Dying Light's cooldown goes from 900s to 600s with Vigour.
+- Shell and Enrage use the caster's skill and attribute for everyone they reach. They used each ally's own. Shell: 40% to 80% less elemental damage, 10 to 60 spirit damage, 25s to 55s. Enrage: 20% to 45% speed, 5 to 10 stamina per second, 16s to 36s.
+- Zone Charge: the biome buffs also use the caster's level, Abjuration and Endurance for everyone they reach, instead of each ally's own.
+- The strength of these effects travels with the game's own status effect message, so every player needs this version.
+- Compendium, Brazilian Portuguese and loading tips updated.
+
 ## 0.2.46 — 2026-12-31
 
 - Summons: the Metavoker's Replicas, the Ranger's Shadow Wolf and the Druid's Drusquitos and roots no longer drop gems or anything else. The Replicas' drop list was cleared when they were created, but Jewelcrafting adds its gems at the moment of death. Summons now have no drop component, so no mod can add loot to them, and their death no longer gives Ranching experience. The Elder's roots are unchanged.

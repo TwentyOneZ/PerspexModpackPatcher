@@ -88,7 +88,7 @@ internal static class LegendsDruidPatch
         if (player.IsBlocking())
         {
             LegendsClassCraftPatch.CraftVial(player, "AncientSeed", VL_Utility.GetRegenerationCost,
-                VL_Utility.GetHealCooldownTime * 20f, VL_Utility.GetRegenerationSkillGain);
+                VL_Utility.GetRegenerationSkillGain);
             return false;
         }
         var effects = player.GetSEMan();

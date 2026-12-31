@@ -73,13 +73,9 @@ internal static class LegendsMageAffinityPatch
         return Focus.Arcane;
     }
 
-    internal static float Evocation(Player player)
-    {
-        var level = LevelSystem.Instance;
-        return player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.EvocationSkill) *
-               (1f + Mathf.Clamp(level.getAddCriticalChance() / 40f +
-                                   level.getAddMagicDamage() / 80f, 0f, 0.5f));
-    }
+    // Intellect strengthens Fire and Arcane; Specializing strengthens Frost and criticals.
+    internal static float Evocation(Player player, Parameter attribute) => LegendsAttributes.Power(
+        player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.EvocationSkill), attribute);
 
     internal static bool Ready(string ability) =>
         !Cooldowns.TryGetValue(ability, out var until) || Time.time >= until;
@@ -296,7 +292,7 @@ internal static class LegendsMageAffinityPatch
         Cooldowns.Clear();
         for (var i = 1; i <= 3; i++)
             player.GetSEMan().RemoveStatusEffect(("SE_VL_Ability" + i + "_CD").GetStableHashCode(), false);
-        var maxRoll = 3 + Mathf.FloorToInt(Evocation(player) / 5f);
+        var maxRoll = 3 + Mathf.FloorToInt(Evocation(player, Parameter.Intellect) / 5f);
         foreach (Focus focus in Enum.GetValues(typeof(Focus)))
             Get(player, focus)?.Add(UnityEngine.Random.Range(1, maxRoll + 1));
         player.Message(MessageHud.MessageType.Center, "Surge: Cooldowns & Charges Restored!");
@@ -311,7 +307,7 @@ internal static class LegendsMageAffinityPatch
         var chance = (5f + LevelSystem.Instance.getAddCriticalChance()) / 100f;
         if (UnityEngine.Random.value >= chance) return;
         var focus = Current(player);
-        var level = Evocation(player);
+        var level = Evocation(player, Parameter.Special);
         if (focus == Focus.Fire && hit.m_damage.GetTotalElementalDamage() > 0f)
         {
             var multiplier = 1f + level / 300f;

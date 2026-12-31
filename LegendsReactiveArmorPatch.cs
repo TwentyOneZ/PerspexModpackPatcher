@@ -158,12 +158,10 @@ internal sealed class PerspexReactiveArmor : StatusEffect
     public override void Setup(Character character)
     {
         base.Setup(character);
-        var level = LevelSystem.Instance;
         var skill = character.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AbjurationSkill);
-        var power = skill * (1f + Mathf.Clamp(level.getAddHp() / 400f + level.getAddStamina() / 200f, 0f, 0.5f));
-        MaxCharges = 3 + Mathf.RoundToInt(Mathf.Sqrt(power * 2f));
+        MaxCharges = 3 + Mathf.RoundToInt(Mathf.Sqrt(2f * LegendsAttributes.Power(skill, Parameter.Body)));
         Charges = MaxCharges;
-        StaminaModifier = 1f - power / 300f;
+        StaminaModifier = 1f - LegendsAttributes.Power(skill, Parameter.Agility) / 300f;
     }
 
     public override void UpdateStatusEffect(float dt)

@@ -119,8 +119,8 @@ internal static class LegendsMonkDamagePatch
                   !right.m_name.ToLowerInvariant().Contains("skoll") &&
                   !left.m_name.ToLowerInvariant().Contains("skoll"))) return;
         var level = LevelSystem.Instance;
-        var alteration = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill) *
-            (1f + Mathf.Clamp(level.getAddCriticalChance() / 40f + level.getAddMagicDamage() / 80f, 0f, 0.5f));
+        var alteration = LegendsAttributes.Power(player.GetSkills().GetSkillLevel(
+            ValheimLegends.ValheimLegends.AlterationSkill), Parameter.Special);
         // Few knives exist between Blackmetal and Gold: the passive makes up for it from level 30 to 100.
         hit.ApplyModifier(1f + 0.6f * Mathf.Clamp01((level.getLevel() - 30f) / 70f));
         // Venom adds up on the target. A pair of knives hits more often, so each hit carries less.
@@ -157,9 +157,7 @@ internal static class LegendsMonkDamagePatch
         if (player == null || __0?.m_shared?.m_name != "Unarmed" ||
             ValheimLegends.ValheimLegends.vl_player?.vl_class != ValheimLegends.ValheimLegends.PlayerClass.Monk) return;
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill);
-        var level = LevelSystem.Instance;
-        var multiplier = 1f + Mathf.Clamp(level.getAddPhysicDamage() / 40f +
-                                          level.getAddAttackSpeed() / 40f, 0f, 0.5f);
-        __1 += skill * VL_GlobalConfigs.c_monkBonusBlock * (0.5f * multiplier - 1f);
+        // Legends has already added the whole skill.
+        __1 += VL_GlobalConfigs.c_monkBonusBlock * (0.5f * LegendsAttributes.Power(skill, Parameter.Agility) - skill);
     }
 }

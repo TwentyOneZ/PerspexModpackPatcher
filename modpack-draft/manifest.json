@@ -1,6 +1,6 @@
 {
   "name": "PerspexModpack",
-  "version_number": "1.4.31",
+  "version_number": "1.4.32",
   "website_url": "https://github.com/twentyonez",
   "description": "This modpack focus on diversity of gameplay styles, choices, exploration and rewards. Balanced, slightly harder experience than vanilla. Jewecrafting, character classes, magic, mounts, hardcore exploration, ship building, potions and economy.",
   "dependencies": [
@@ -13,7 +13,7 @@
 		"Ezomic-Merki-1.0.0",
 		"Biozip-RoutePlanner-1.0.3",
 		"Razaotium-MoonPhases-2.0.1",
-		"Wire-WiresNotificationOverhaul-1.1.12",
+		"Wire-WiresNotificationOverhaul-1.2.1",
 		"OMGBrews-MerchantSignposts-0.2.1",
 		"Myriad-MyriadJewels-0.1.4",
 		"awuushy-PrecisionBuild-1.5.0",

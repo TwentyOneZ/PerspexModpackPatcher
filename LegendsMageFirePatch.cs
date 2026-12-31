@@ -72,7 +72,7 @@ internal static class LegendsMageFirePatch
         projectile.m_ttl = 60f;
         projectile.m_gravity = 2.5f;
         projectile.m_rayRadius = 0.1f;
-        projectile.m_aoe = 3f + 0.03f * LegendsMageAffinityPatch.Evocation(player);
+        projectile.m_aoe = 3f + 0.03f * LegendsMageAffinityPatch.Evocation(player, EpicMMOSystem.Parameter.Intellect);
         var hit = new HitData();
         var damage = Damage(player, 0.8f, VL_GlobalConfigs.c_mageFireball);
         hit.m_damage.m_fire = damage * 0.5f;
@@ -105,7 +105,7 @@ internal static class LegendsMageFirePatch
             if (player.GetStamina() <= 1f || affinity.Charges < next) { Finish(player); return; }
             player.UseStamina(VL_Utility.GetMeteorCost * Time.deltaTime);
             timer += Time.deltaTime;
-            var interval = Mathf.Max(3f, 8f - LegendsMageAffinityPatch.Evocation(player) / 30f);
+            var interval = Mathf.Max(3f, 8f - LegendsMageAffinityPatch.Evocation(player, EpicMMOSystem.Parameter.Intellect) / 30f);
             if (timer < interval) return;
             affinity.Consume(next);
             meteors++;
@@ -151,7 +151,7 @@ internal static class LegendsMageFirePatch
             projectile.name = "Meteor" + i;
             projectile.m_respawnItemOnHit = false;
             projectile.m_rayRadius = 0.1f;
-            projectile.m_aoe = 8f + 0.03f * LegendsMageAffinityPatch.Evocation(player);
+            projectile.m_aoe = 8f + 0.03f * LegendsMageAffinityPatch.Evocation(player, EpicMMOSystem.Parameter.Intellect);
             var hit = new HitData();
             hit.m_damage.m_fire = damage * 0.5f;
             hit.m_damage.m_blunt = damage * 0.5f;

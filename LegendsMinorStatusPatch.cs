@@ -18,10 +18,34 @@ internal static class LegendsMinorStatusPatch
             transpiler: new HarmonyMethod(typeof(LegendsMinorStatusPatch), nameof(WeakenCalls)));
         harmony.Patch(AccessTools.Method(typeof(Character), nameof(Character.Damage), new[] { typeof(HitData) }),
             prefix: new HarmonyMethod(typeof(LegendsMinorStatusPatch), nameof(WeakenVictim)) { priority = Priority.First });
+        harmony.Patch(AccessTools.Method(typeof(Class_Enchanter), "Process_Input"),
+            prefix: new HarmonyMethod(typeof(LegendsMinorStatusPatch), nameof(BeforeEnchanter)) { priority = Priority.First },
+            finalizer: new HarmonyMethod(typeof(LegendsMinorStatusPatch), nameof(AfterEnchanter)));
+        harmony.Patch(AccessTools.Method(typeof(SEMan), nameof(SEMan.AddStatusEffect),
+                new[] { typeof(StatusEffect), typeof(bool), typeof(int), typeof(float), typeof(short) }),
+            prefix: new HarmonyMethod(typeof(LegendsMinorStatusPatch), nameof(WeakenStrength)) { priority = Priority.First });
         harmony.Patch(AccessTools.Constructor(typeof(SE_PowerShot)),
             postfix: new HarmonyMethod(typeof(LegendsMinorStatusPatch), nameof(PowerShotDefaults)));
         harmony.Patch(AccessTools.Method(typeof(SE_PowerShot), nameof(SE_PowerShot.CanAdd)),
             postfix: new HarmonyMethod(typeof(LegendsMinorStatusPatch), nameof(PowerShotCanAdd)));
+    }
+
+    // The Enchanter whose input is being handled. Weaken received from another game keeps what it brought.
+    private static Player enchanter;
+
+    private static void BeforeEnchanter(Player player) => enchanter = player == Player.m_localPlayer ? player : null;
+
+    private static void AfterEnchanter() => enchanter = null;
+
+    // 15% to 30% less damage, 20% to 30% slower, 5% to 10% of the damage back as stamina.
+    private static void WeakenStrength(StatusEffect __0)
+    {
+        if (enchanter == null || __0 is not SE_Weaken weaken) return;
+        var share = LegendsAttributes.Share(enchanter.GetSkills().GetSkillLevel(
+            ValheimLegends.ValheimLegends.AlterationSkill), EpicMMOSystem.Parameter.Special);
+        weaken.damageReduction = (0.15f + 0.15f * share) * VL_GlobalConfigs.c_enchanterWeaken;
+        weaken.speedReduction = 0.8f - 0.1f * share;
+        weaken.staminaDrain = (0.1f + 0.1f * share) * VL_GlobalConfigs.c_enchanterWeaken;
     }
 
     private static void WeakenDefaults(SE_Weaken __instance) => __instance.damageReduction = 0.15f;

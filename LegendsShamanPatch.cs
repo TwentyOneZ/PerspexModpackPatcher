@@ -17,11 +17,8 @@ internal static class LegendsShamanPatch
     {
         if (player == Player.m_localPlayer && player.IsBlocking() && VL_Utility.Ability2_Input_Down)
         {
-            var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill);
-            var boosted = skill * (1f + Mathf.Clamp(LevelSystem.Instance.getAddCriticalChance() / 40f +
-                LevelSystem.Instance.getAddMagicDamage() / 80f, 0f, 0.5f));
             LegendsClassCraftPatch.CraftVial(player, "Thunderstone", VL_Utility.GetShellCost(player),
-                VL_Utility.GetHealCooldownTime * 20f / (1f + boosted / 150f), VL_Utility.GetHealSkillGain);
+                VL_Utility.GetHealSkillGain);
             return false;
         }
         return ChainHealing(player);
@@ -48,9 +45,7 @@ internal static class LegendsShamanPatch
         }
 
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill);
-        var radiusSkill = skill * (1f + Mathf.Clamp(
-            attributes.getAddCriticalChance() / 40f + attributes.getAddMagicDamage() / 80f,
-            0f, 0.5f));
+        var radiusSkill = LegendsAttributes.Power(skill, Parameter.Special);
         var radius = 20f + 0.2f * radiusSkill;
         var amount = LegendsEconomyPatch.Healing(12f, skill) * VL_GlobalConfigs.c_priestHeal;
 

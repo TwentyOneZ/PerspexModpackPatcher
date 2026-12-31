@@ -59,7 +59,7 @@ internal static class LegendsMageDamagePatch
     {
         var caster = Player.m_localPlayer;
         hit.m_damage.m_frost = LegendsEconomyPatch.Magic(School(caster),
-            LevelSystem.Instance.getParameter(Parameter.Vigour), 0.45f, VL_GlobalConfigs.c_mageFrostNova);
+            LevelSystem.Instance.getParameter(Parameter.Special), 0.45f, VL_GlobalConfigs.c_mageFrostNova);
         hit.SetAttacker(caster);
         target.Damage(hit);
     }
@@ -78,7 +78,7 @@ internal static class LegendsMageDamagePatch
     {
         var caster = (Player)owner;
         var amount = LegendsEconomyPatch.Magic(School(caster),
-            LevelSystem.Instance.getParameter(Parameter.Agility), 0.40f, VL_GlobalConfigs.c_mageFrostDagger);
+            LevelSystem.Instance.getParameter(Parameter.Special), 0.40f, VL_GlobalConfigs.c_mageFrostDagger);
         hit.m_damage.m_pierce = amount * 0.5f;
         hit.m_damage.m_frost = amount * 0.5f;
         hit.m_toolTier = 138;

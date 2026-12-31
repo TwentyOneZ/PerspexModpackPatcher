@@ -1,3 +1,35 @@
+<h3>Changelog 1.4.32</h3>
+<ul>
+<li><b>Class repairs:</b> the repair of Berserkers, Duelists, Enchanters, Rangers and Valkyries is now made between fights and no longer takes the place of an ability. Sit down and press the third ability once: the repair goes on by itself until the item is whole. Stand up or press it again to stop.</li>
+<li><b>Repair cost:</b> instead of a cooldown, it spends your Rested effect. Each second of Rested, plus 3 stamina, restores 0.5 durability, up to 2.5 at level 100 of the class skill (Discipline, or Alteration for Enchanters). Dexterity lowers the stamina cost by up to 30%. A fire does not renew Rested while you repair.</li>
+<li><b>Repair and combat:</b> you can only repair after 15 seconds without dealing or taking damage, and while no enemy notices you.</li>
+<li><b>Metavoker:</b> Translocation no longer has a cooldown. Each successful use spends 10 minutes of your Rested effect, down to 5 with 100 Intellect, plus the same stamina as before. If you do not have enough, one Thunderstone pays for it.</li>
+<li><b>Druid, Priest and Shaman:</b> you can now resurrect without a Spirit Binding Vial, with no material and no cooldown, by spending 7 minutes of your Rested effect. Intellect and Alteration lower it by up to 30% each, to 2 minutes and 48 seconds with both at 100. If you carry a vial, it is used first. The cost is shown when you look at the fallen player.</li>
+<li><b>Druid:</b> Alteration now shortens the cooldown of making a Spirit Binding Vial, as it already did for Priests and Shamans.</li>
+<li>After paying anything with Rested, you must rest by a fire for 20 seconds again to renew it.</li>
+<li><b>Two main attributes per class:</b> every class except the Druid now has two attributes that make its abilities stronger. The class skill and the attribute count for half each, so an ability is at its best with both at 100. The compendium shows which attribute each ability uses.
+<ul>
+<li>Berserker: Specializing and Vigour</li>
+<li>Duelist: Specializing and Dexterity</li>
+<li>Enchanter: Specializing and Endurance</li>
+<li>Mage: Specializing and Intellect</li>
+<li>Metavoker: Dexterity and Endurance</li>
+<li>Monk: Dexterity and Vigour</li>
+<li>Priest: Endurance and Vigour</li>
+<li>Ranger: Dexterity and Endurance</li>
+<li>Rogue: Dexterity and Specializing</li>
+<li>Shaman: Specializing and Endurance</li>
+<li>Valkyrie: Vigour and Endurance</li>
+</ul></li>
+<li><b>Druid:</b> still a generalist, using a little of every attribute.</li>
+<li><b>Berserker:</b> Execute deals 1.25x to 2x damage (was 1.6x to 2.5x), still doubled against enemies below 20% health. Dash deals 0.75x to 1.25x (was 1x to 1.5x), also for the Druid's Fenring form. Berserk gives 15% to 30% more damage (was up to 50%). Rage gives up to 25% more damage, or 50% with 100 Vigour (was up to 100%).</li>
+<li><b>Enchanter:</b> Weaken slows by 20% to 30% and lowers damage by 15% to 30%. Charm lasts 15 to 30 seconds. The biome bonuses of Zone Charge now use the Enchanter's level, Abjuration and Endurance for everyone who receives them.</li>
+<li><b>Shaman:</b> Shell and Enrage now use the Shaman's skill and Endurance for everyone who receives them. Shell: 40% to 80% less elemental damage and 10 to 60 spirit damage for 25 to 55 seconds. Enrage: 20% to 45% more speed and 5 to 10 stamina per second for 16 to 36 seconds.</li>
+<li><b>Priest:</b> Dying Light's cooldown goes from 15 minutes to 10 with 100 Vigour (was always 10).</li>
+<li><b>Valkyrie:</b> Stagger reaches 3 to 6 meters with Discipline and Vigour (was always 6).</li>
+<li><b>Loading tips:</b> updated, with new ones about the class attributes.</li>
+<li>Updated WiresNotificationOverhaul to 1.2.1.</li>
+</ul>
 <h3>Changelog 1.4.31</h3>
 <ul>
 <li><b>Summons:</b> the Metavoker's Replicas, the Ranger's Shadow Wolf and the Druid's Drusquitos and roots no longer drop gems or any other item, and their death no longer gives Ranching experience.</li>

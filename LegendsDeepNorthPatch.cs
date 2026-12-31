@@ -60,8 +60,8 @@ internal static class LegendsDeepNorthPatch
               Mathf.Max(0f, altitude - player.transform.position.y) >= 1f)) return true;
 
         var attributes = LevelSystem.Instance;
-        var abjuration = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AbjurationSkill) *
-            (1f + Mathf.Clamp(attributes.getAddHp() / 400f + attributes.getAddStamina() / 200f, 0f, 0.5f));
+        var abjuration = LegendsAttributes.Power(player.GetSkills().GetSkillLevel(
+            ValheimLegends.ValheimLegends.AbjurationSkill), Parameter.Body);
         var scale = attributes.getLevel() * 10f / 6f * (1f + abjuration / 300f);
         var charge = Traverse.Create(typeof(Class_Enchanter)).Field("zonechargeCount").GetValue<float>();
         var duration = 600f + (3f * scale + 2f * charge) * VL_GlobalConfigs.c_enchanterBiome;
@@ -73,8 +73,8 @@ internal static class LegendsDeepNorthPatch
             if (target == null || BaseAI.IsEnemy(target, player)) continue;
             var effect = Create();
             effect.m_ttl = duration;
-            if (target == player || !target.IsPlayer()) target.GetSEMan().AddStatusEffect(effect, resetTime: true);
-            else target.GetSEMan().AddStatusEffect(EffectHash, resetTime: true);
+            if (target == player || !target.IsPlayer()) target.GetSEMan().AddStatusEffect(effect, true, 1, duration);
+            else target.GetSEMan().AddStatusEffect(EffectHash, true, 1, duration);
             var vfx = ZNetScene.instance?.GetPrefab("fx_Potion_frostresist");
             if (vfx != null) UnityEngine.Object.Instantiate(vfx, target.GetCenterPoint(), Quaternion.identity);
         }
@@ -123,6 +123,12 @@ internal static class LegendsDeepNorthPatch
 
 internal sealed class PerspexDeepNorth : StatusEffect
 {
+    // The Enchanter who cast it sets the duration, for every ally.
+    public override void SetLevel(int itemLevel, float skillLevel)
+    {
+        if (itemLevel > 0 && skillLevel > 0f) m_ttl = skillLevel;
+    }
+
     public override void Setup(Character character)
     {
         base.Setup(character);

@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using EpicMMOSystem;
 using HarmonyLib;
 using UnityEngine;
 using ValheimLegends;
@@ -29,9 +30,15 @@ internal static class LegendsClassCraftPatch
     }
 
     // The Spirit Binding Vial has its own cooldown, so making one never blocks Heal, Regeneration or Shell.
-    internal static void CraftVial(Player player, string material, float stamina, float cooldown, float skillGain) =>
-        Craft(player, material, 1, Vial, 1, stamina, 0, cooldown,
+    internal static void CraftVial(Player player, string material, float stamina, float skillGain)
+    {
+        var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill);
+        var boosted = skill * (1f + Mathf.Clamp(LevelSystem.Instance.getAddCriticalChance() / 40f +
+                                                 LevelSystem.Instance.getAddMagicDamage() / 80f, 0f, 0.5f));
+        Craft(player, material, 1, Vial, 1, stamina, 0,
+            VL_Utility.GetHealCooldownTime * 20f / (1f + boosted / 150f),
             ValheimLegends.ValheimLegends.AlterationSkill, skillGain);
+    }
 
     internal static void Craft(Player player, string material, int materialCount, string product,
         int productCount, float stamina, int slot, float cooldown, Skills.SkillType skill, float skillGain)

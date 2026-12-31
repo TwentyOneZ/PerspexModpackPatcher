@@ -68,11 +68,8 @@ internal static class LegendsPriestPatch
     {
         if (player != Player.m_localPlayer || !player.IsBlocking() || !VL_Utility.Ability3_Input_Down)
             return true;
-        var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill);
-        var boosted = skill * (1f + Mathf.Clamp(LevelSystem.Instance.getAddCriticalChance() / 40f +
-                                                 LevelSystem.Instance.getAddMagicDamage() / 80f, 0f, 0.5f));
         LegendsClassCraftPatch.CraftVial(player, "BoneFragments", VL_Utility.GetHealCost,
-            VL_Utility.GetHealCooldownTime * 20f / (1f + boosted / 150f), VL_Utility.GetHealSkillGain);
+            VL_Utility.GetHealSkillGain);
         return false;
     }
 

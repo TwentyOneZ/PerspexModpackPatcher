@@ -239,14 +239,12 @@ internal static class LegendsEnchanterImbuePatch
     }
 
     private static float Evo(Player player) =>
-        player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.EvocationSkill) *
-        (1f + Mathf.Clamp(LevelSystem.Instance.getAddCriticalChance() / 40f +
-                          LevelSystem.Instance.getAddMagicDamage() / 80f, 0f, 0.5f));
+        LegendsAttributes.Power(player.GetSkills().GetSkillLevel(
+            ValheimLegends.ValheimLegends.EvocationSkill), Parameter.Special);
 
     private static float Abj(Player player) =>
-        player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AbjurationSkill) *
-        (1f + Mathf.Clamp(LevelSystem.Instance.getAddHp() / 400f +
-                          LevelSystem.Instance.getAddStamina() / 200f, 0f, 0.5f));
+        LegendsAttributes.Power(player.GetSkills().GetSkillLevel(
+            ValheimLegends.ValheimLegends.AbjurationSkill), Parameter.Body);
 
     private static void OnDamage(Character __instance, HitData hit)
     {

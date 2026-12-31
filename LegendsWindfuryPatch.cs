@@ -60,16 +60,16 @@ internal static class LegendsWindfuryPatch
             player.GetSEMan().HaveStatusEffect(Cooldown.GetStableHashCode())) return;
         var weapon = player.GetCurrentWeapon();
         if (weapon == null || !weapon.IsWeapon() || weapon.m_shared.m_name.ToLowerInvariant() == "unarmed") return;
-        var level = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.EvocationSkill) *
-                    (1f + Mathf.Clamp(LevelSystem.Instance.getAddCriticalChance() / 40f +
-                                      LevelSystem.Instance.getAddMagicDamage() / 80f, 0f, 0.5f));
-        if (Random.value >= 0.05f + level / 800f) return;
+        var share = LegendsAttributes.Share(player.GetSkills().GetSkillLevel(
+            ValheimLegends.ValheimLegends.EvocationSkill), Parameter.Special);
+        // 5% to 23.75%, and two strikes of 40% to 120% each.
+        if (Random.value >= 0.05f + 0.1875f * share) return;
         var bonus = new HitData();
         bonus.m_pushForce = weapon.GetDeflectionForce();
         bonus.m_dir = (player.transform.position - __instance.transform.position).normalized;
         bonus.m_point = player.GetEyePoint();
         bonus.m_damage = plain;
-        bonus.ApplyModifier(0.4f + 0.008f * Mathf.Min(level, 100f));
+        bonus.ApplyModifier(0.4f + 0.8f * share);
         bonus.SetAttacker(player);
         try
         {

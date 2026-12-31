@@ -111,7 +111,7 @@ internal static class LegendsCasterDamagePatch
     {
         var caster = Player.m_localPlayer;
         hit.m_damage.m_damage = LegendsEconomyPatch.Magic(Skill(caster, ValheimLegends.ValheimLegends.EvocationSkill),
-            LevelSystem.Instance.getParameter(Parameter.Vigour), 0.35f, VL_GlobalConfigs.c_metavokerBonusForceWave);
+            LevelSystem.Instance.getParameter(Parameter.Agility), 0.35f, VL_GlobalConfigs.c_metavokerBonusForceWave);
         hit.SetAttacker(caster);
         target.Damage(hit);
     }
@@ -145,8 +145,8 @@ internal static class LegendsCasterDamagePatch
     {
         if (hit.m_damage.GetTotalDamage() > 0f)
         {
-            var amount = LegendsEconomyPatch.Magic(Skill((Player)owner, ValheimLegends.ValheimLegends.IllusionSkill),
-                1f, VL_GlobalConfigs.c_meteavokerLight);
+            var amount = LegendsEconomyPatch.SharedMagic(Skill((Player)owner, ValheimLegends.ValheimLegends.IllusionSkill),
+                Parameter.Agility, 1f, VL_GlobalConfigs.c_meteavokerLight);
             hit.m_damage.m_lightning = amount * 0.5f;
             hit.m_damage.m_pierce = amount * 0.5f;
         }

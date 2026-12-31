@@ -111,7 +111,7 @@ internal static class LegendsMartialDamagePatch
         var caster = (Player)owner;
         hit.m_damage = LegendsEconomyPatch.Physical(caster,
             Skill(caster, ValheimLegends.ValheimLegends.DisciplineSkill),
-            LevelSystem.Instance.getParameter(Parameter.Agility), 1f, VL_GlobalConfigs.c_duelistHipShot);
+            LevelSystem.Instance.getParameter(Parameter.Special), 1f, VL_GlobalConfigs.c_duelistHipShot);
         hit.SetAttacker(owner);
         projectile.Setup(owner, velocity, noise, hit, item, ammo);
     }
@@ -119,8 +119,8 @@ internal static class LegendsMartialDamagePatch
     private static void SpiritBomb(Character target, HitData hit)
     {
         var caster = Player.m_localPlayer;
-        var amount = LegendsEconomyPatch.Magic(Skill(caster, ValheimLegends.ValheimLegends.EvocationSkill),
-            0.75f, VL_GlobalConfigs.c_shamanSpiritShock);
+        var amount = LegendsEconomyPatch.SharedMagic(Skill(caster, ValheimLegends.ValheimLegends.EvocationSkill),
+            Parameter.Special, 0.75f, VL_GlobalConfigs.c_shamanSpiritShock);
         hit.m_damage.m_spirit = amount * 0.5f;
         hit.m_damage.m_lightning = amount * 0.5f;
         hit.SetAttacker(caster);
@@ -131,9 +131,9 @@ internal static class LegendsMartialDamagePatch
     private static void Dash(Character target, HitData hit)
     {
         var caster = Player.m_localPlayer;
-        // Both skill arguments at 50 are neutral, so the coefficient alone is the multiplier: 1x to 1.5x.
-        var skill = Mathf.Clamp(Skill(caster, ValheimLegends.ValheimLegends.DisciplineSkill), 0f, 100f);
-        hit.m_damage = LegendsEconomyPatch.Physical(caster, 50f, 50f, 1f + 0.005f * skill,
+        // Both skill arguments at 50 are neutral, so the coefficient alone is the multiplier: 0.75x to 1.25x.
+        var share = LegendsAttributes.Share(Skill(caster, ValheimLegends.ValheimLegends.DisciplineSkill), Parameter.Special);
+        hit.m_damage = LegendsEconomyPatch.Physical(caster, 50f, 50f, 0.75f + 0.5f * share,
             VL_GlobalConfigs.c_berserkerDash);
         var berserk = LegendsBerserkStatusPatch.Bonus(caster);
         hit.ApplyModifier(berserk);

@@ -26,7 +26,31 @@ internal static class LegendsMonkValkyriePatch
             transpiler: new HarmonyMethod(typeof(LegendsMonkValkyriePatch), nameof(ValkyrieImpactCalls)));
         harmony.Patch(AccessTools.Method(typeof(Class_Valkyrie), "Execute_Attack"),
             transpiler: new HarmonyMethod(typeof(LegendsMonkValkyriePatch), nameof(ValkyrieAttackCalls)));
+        harmony.Patch(AccessTools.Method(typeof(Class_Valkyrie), "Process_Input"),
+            transpiler: new HarmonyMethod(typeof(LegendsMonkValkyriePatch), nameof(StaggerCalls)));
     }
+
+    private static IEnumerable<CodeInstruction> StaggerCalls(IEnumerable<CodeInstruction> source)
+    {
+        var count = 0;
+        foreach (var instruction in source)
+        {
+            if (instruction.opcode == OpCodes.Ldc_R4 && instruction.operand is 6f)
+            {
+                instruction.opcode = OpCodes.Call;
+                instruction.operand = AccessTools.Method(typeof(LegendsMonkValkyriePatch), nameof(StaggerRadius));
+                count++;
+            }
+            yield return instruction;
+        }
+        if (count != 1) throw new InvalidOperationException($"Unexpected Dekas Stagger radius sites: {count}");
+    }
+
+    // 3m to 6m. The Druid's Fenring form uses the same Stagger and keeps 6m.
+    private static float StaggerRadius() =>
+        ValheimLegends.ValheimLegends.vl_player?.vl_class != ValheimLegends.ValheimLegends.PlayerClass.Valkyrie ? 6f :
+        3f + 3f * LegendsAttributes.Share(
+            Skill(Player.m_localPlayer, ValheimLegends.ValheimLegends.DisciplineSkill), Parameter.Vigour);
 
     private static void MonkImpactStart(float altitude) => monkAltitude = altitude;
     private static void ValkyrieImpactStart(float altitude) => valkyrieAltitude = altitude;
@@ -108,7 +132,7 @@ internal static class LegendsMonkValkyriePatch
     {
         var caster = Player.m_localPlayer;
         if (hit.m_pushForce >= 40f)
-            hit.m_damage = LegendsMonkDamagePatch.AbilityDamage(caster, Attribute(Parameter.Special), 1.5f, VL_GlobalConfigs.c_monkChiPunch);
+            hit.m_damage = LegendsMonkDamagePatch.AbilityDamage(caster, Attribute(Parameter.Agility), 1.5f, VL_GlobalConfigs.c_monkChiPunch);
         else
             hit.m_damage = LegendsMonkDamagePatch.AbilityDamage(caster, Attribute(Parameter.Agility), hit.m_pushForce >= 9f ? 0.55f : 0.22f,
                 VL_GlobalConfigs.c_monkFlyingKick);
@@ -124,7 +148,7 @@ internal static class LegendsMonkValkyriePatch
         var caster = (Player)owner;
         var monk = caster.GetSEMan().GetStatusEffect("SE_VL_Monk".GetStableHashCode()) as SE_Monk;
         var count = monk?.hitCount ?? 0;
-        hit.m_damage = LegendsMonkDamagePatch.AbilityDamage(caster, Attribute(Parameter.Special), 0.30f * count, VL_GlobalConfigs.c_monkChiBlast);
+        hit.m_damage = LegendsMonkDamagePatch.AbilityDamage(caster, Attribute(Parameter.Vigour), 0.30f * count, VL_GlobalConfigs.c_monkChiBlast);
         hit.SetAttacker(owner);
         projectile.Setup(owner, velocity, noise, hit, item, ammo);
     }
@@ -142,7 +166,7 @@ internal static class LegendsMonkValkyriePatch
     {
         var caster = Player.m_localPlayer;
         var status = caster.GetSEMan().GetStatusEffect("SE_VL_Valkyrie".GetStableHashCode()) as SE_Valkyrie;
-        var amount = LegendsEconomyPatch.Magic(Skill(caster, ValheimLegends.ValheimLegends.AbjurationSkill),
+        var amount = LegendsEconomyPatch.StrengthMagic(Skill(caster, ValheimLegends.ValheimLegends.AbjurationSkill),
             Attribute(Parameter.Vigour), 0.5f * (status?.hitCount ?? 0), VL_GlobalConfigs.c_valkyrieBonusChillWave);
         hit.m_damage.m_frost = amount * 0.75f;
         hit.m_damage.m_spirit = amount * 0.25f;
@@ -153,7 +177,7 @@ internal static class LegendsMonkValkyriePatch
     private static void IceLance(Projectile projectile, Character owner, Vector3 velocity, float noise,
         HitData hit, ItemDrop.ItemData item, ItemDrop.ItemData ammo)
     {
-        hit.m_damage = Physical((Player)owner, Attribute(Parameter.Agility), 1.25f,
+        hit.m_damage = Physical((Player)owner, Attribute(Parameter.Body), 1.25f,
             VL_GlobalConfigs.c_valkyrieBonusIceLance);
         hit.SetAttacker(owner);
         projectile.Setup(owner, velocity, noise, hit, item, ammo);

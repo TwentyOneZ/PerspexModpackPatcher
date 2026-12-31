@@ -31,20 +31,25 @@ Alteration improves abilities such as Priest healing, Druid regeneration, and Ro
 Conjuration improves summoned allies and Druid roots.
 Evocation improves magical attacks such as Mage fireballs and Shaman spirit attacks.
 Illusion improves Metavoker's Replica and Light abilities. Rogues train it with Fade.
-For many damaging class abilities, the relevant Legends skill increases power as it levels; some abilities also use a second attribute such as Endurance or Dexterity.
+Every class except the Druid has two attributes that strengthen its abilities. The class skill and the attribute weigh the same: an ability is at its best with both at 100.
+Berserkers: Specializing strengthens Execute and Dash; Vigour strengthens Berserk and Rage. Duelists: Specializing for ability damage; Dexterity for parrying.
+Enchanters: Specializing strengthens Weaken, Charm, Zone Shock and weapon enchantments; Endurance strengthens biome buffs and armor enchantments. Mages: Specializing for frost spells and criticals; Intellect for fire and arcane ones.
+Metavokers: Dexterity strengthens Warp, Light and Force Wave; Endurance strengthens Replicas and adds charges to Reactive Armor. Monks: Dexterity for Chi, Chi Strike and Flying Kick; Vigour for Chi Slam, Chi Blast and the healing of Surge.
+Priests: Endurance strengthens Heal, Purge and Sanctify; Vigour strengthens Holy Weapon and Dying Light. Rangers: Dexterity for Power Shot, Shadow Stalk and criticals; Endurance for the wolf.
+Rogues: Specializing strengthens Poison Bomb, Backstab, Venom and Pickpocket; Dexterity strengthens Throwing Dagger, Light Feet and trick charges. Shamans: Specializing for Spirit Shock and Windfury; Endurance for healing, Shell and Enrage. Valkyries: Vigour for Leap, Stagger and Shield Release; Endurance for Bulwark and Harpoon Pull.
 Intellect reduces the cooldown of many class abilities by up to 50%.
 Dexterity reduces the cost of many class abilities by up to 50%; some abilities have a fixed cost.
-Rangers have an extra chance of critical damage when attacking with a Bow or a thrown Spear; critical chance improves this bonus.
+Rangers have an extra chance of critical damage when attacking with a Bow or a thrown Spear; Dexterity improves this bonus.
 Rangers can heal their wolf companion (use the Wolf skill while on cooldown), consuming wolf food from inventory.
 Duelists have an extra chance of critical damage when attacking with a Sword, Knife, Axe, or Spear while their other hand is empty.
-Shamans have a chance of an extra melee attack based on Evocation skill.
+Shamans have a chance of an extra melee attack based on Evocation skill and Specializing.
 Berserkers have stamina discount when attacking with Two-Handed weapons or Dual Wielding.
-Rogues cause extra poison damage (scaled by their level and Alteration skill) when using only daggers.
+Rogues cause extra poison damage (scaled by their level, Alteration skill and Specializing) when using only daggers.
 Rogues have stamina discount when attacking when using dual daggers.
-Priests cause extra spirit damage (scaled by their level and Discipline skill) when attacking with clubs.
+Priests cause extra spirit damage (scaled by their Discipline skill and Vigour) when attacking with clubs.
 Monks cause extra spirit damage (scaled by their level and Discipline skill) when attacking with their fists.
 Monks have increased unarmed damage based on their level and Strength with their bare fists.
-Enchanters can imbue weapons with elemental effects; their Evocation skill improves the added elemental damage.
+Enchanters can imbue weapons with elemental effects; their Evocation skill and Specializing improve the added elemental damage.
 Choose professions from Alchemist, Blacksmith, Builder, Cook, Farmer, Forager, Explorer, Jeweler, Lumberjack, Miner, Rancher, or Sailor.
 You start with one profession. Craftsman Trophies unlock more at the same time. If you drop a profession, you relearn it at 50% of its previous level.
 A skilled Sailor can craft blueprints for better ships, and at level 80 for a custom ship built piece by piece. Extract oil from fish in the workbench and craft Charcoal Paste and Coated-Wood crates to build a ship.
@@ -60,7 +65,7 @@ A Jeweler has up to 50% better chances to improve a gem, as well as socketing it
 A Lumberjack gets more from chopping trees, deals more damage, takes less damage from falling trees, and gets a bonus movement speed in forests. They can also build a ghost lumberyard that plants and chops trees for you at level 30.
 A Blacksmith can increase the effective level of their working stations, starting at level 10.
 An Explorer has increased discovery radius, movement speed and wishbone radius. At level 30 they can craft the cartography table, at level 40 they get the minimap, and at level 50 they have a chance to double the content of treasure chests. At level 80 they can craft the blueprint for a custom land vehicle.
-Enchanter's Charm lasts 30 seconds and breaks early if a player hits the charmed creature. After it runs out, that creature resists Charm for a while.
+Enchanter's Charm lasts 15 to 30 seconds, longer with Illusion and Specializing, and breaks early if a player hits the charmed creature. After it runs out, that creature resists Charm for a while.
 Trophies sold by the trader unlock quick slots, inventory rows, utility slots and more. Use them from your inventory.
 Regular shields require Strength to equip. Bucklers require Dexterity to equip. Tower shields require Endurance to equip.
 Light armor requires Dexterity to equip. Heavy armor requires Endurance to equip.

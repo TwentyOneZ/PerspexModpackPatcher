@@ -78,8 +78,7 @@ internal static class LegendsRangerPatch
             {
                 var attributes = LevelSystem.Instance;
                 var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.ConjurationSkill);
-                var level = skill * (1f + Mathf.Clamp(attributes.getAddStamina() / 200f +
-                    attributes.getAddMagicDamage() / 80f, 0f, 0.5f));
+                var level = LegendsAttributes.Power(skill, Parameter.Body);
                 var health = 80f + 9f * level;
                 wolf.SetMaxHealth(health);
                 wolf.SetHealth(health);
@@ -102,10 +101,8 @@ internal static class LegendsRangerPatch
         if (VL_Utility.Ability1_Input_Down && !__state.ShadowPresent &&
             player.GetSEMan().GetStatusEffect("SE_VL_ShadowStalk".GetStableHashCode()) is SE_ShadowStalk shadow)
         {
-            var attributes = LevelSystem.Instance;
-            var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill);
-            var level = skill * (1f + Mathf.Clamp(attributes.getAddPhysicDamage() / 40f +
-                attributes.getAddAttackSpeed() / 40f, 0f, 0.5f));
+            var level = LegendsClassStatusPatch.ShadowPower(
+                player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill));
             shadow.m_ttl = SE_ShadowStalk.m_baseTTL * (1f + 0.02f * level);
             shadow.speedAmount = 1.5f + 0.01f * level * VL_GlobalConfigs.c_rangerShadowStalk;
             shadow.speedDuration = 3f + 0.03f * level;
@@ -196,10 +193,8 @@ internal static class LegendsRangerPatch
         inventory.RemoveOneItem(food);
         player.StartEmote("cheer");
         wolf.Heal(Mathf.Max(wolf.GetMaxHealth() * power, power * 10f));
-        var attributes = LevelSystem.Instance;
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.ConjurationSkill);
-        var level = skill * (1f + Mathf.Clamp(attributes.getAddStamina() / 200f +
-            attributes.getAddMagicDamage() / 80f, 0f, 0.5f));
+        var level = LegendsAttributes.Power(skill, Parameter.Body);
         var heal = LegendsEconomyPatch.Healing(2f, skill) * VL_GlobalConfigs.c_druidRegen;
         wolf.GetSEMan().AddStatusEffect("SE_VL_Regeneration".GetStableHashCode(), true,
             Mathf.RoundToInt(SE_Regeneration.m_baseTTL * (1f + level / 300f) * 1000f), heal);

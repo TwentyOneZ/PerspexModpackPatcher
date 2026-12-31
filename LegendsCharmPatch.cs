@@ -32,6 +32,8 @@ internal static class LegendsCharmPatch
         var add = AccessTools.Method(typeof(SEMan), "AddStatusEffect",
             new[] { typeof(StatusEffect), typeof(bool), typeof(int), typeof(float), typeof(short) });
         if (add != null) harmony.Patch(add,
+            prefix: new HarmonyMethod(typeof(LegendsCharmPatch), nameof(CharmDuration)) { priority = Priority.First });
+        if (add != null) harmony.Patch(add,
             prefix: new HarmonyMethod(typeof(LegendsCharmPatch), nameof(PreventCharm)));
         harmony.Patch(AccessTools.Method(typeof(Character), nameof(Character.SetTamed)),
             prefix: new HarmonyMethod(typeof(LegendsCharmPatch), nameof(PreventTame)));
@@ -82,6 +84,14 @@ internal static class LegendsCharmPatch
     {
         if (__instance?.m_character == null || __instance.GetRemaningTime() > 1f) return;
         Release(__instance.m_character, __instance);
+    }
+
+    // 15s to 30s: half from Illusion and half from Specializing.
+    private static void CharmDuration(StatusEffect __0)
+    {
+        if (__0 is not SE_Charm charm || charm.summoner == null || charm.summoner != Player.m_localPlayer) return;
+        charm.m_ttl = (15f + 15f * LegendsAttributes.Share(charm.summoner.GetSkills().GetSkillLevel(
+            ValheimLegends.ValheimLegends.IllusionSkill), EpicMMOSystem.Parameter.Special)) * VL_GlobalConfigs.c_enchanterCharm;
     }
 
     private static bool PreventCharm(SEMan __instance, StatusEffect __0)

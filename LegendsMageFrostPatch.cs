@@ -127,7 +127,7 @@ internal static class LegendsMageFrostPatch
         projectile.m_gravity = falling ? 0.1f : 0f;
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.EvocationSkill);
         var damage = LegendsEconomyPatch.Magic(skill,
-            LevelSystem.Instance.getParameter(falling ? Parameter.Body : Parameter.Agility),
+            LevelSystem.Instance.getParameter(Parameter.Special),
             falling ? 0.2f : 0.4f, VL_GlobalConfigs.c_mageFrostDagger);
         var hit = new HitData();
         hit.m_damage.m_frost = damage * 0.5f;
@@ -174,7 +174,7 @@ internal static class LegendsMageFrostPatch
         MageVisuals.Spawn("fx_guardstone_activate", player.transform.position);
         player.GetSEMan().RemoveStatusEffect("Burning".GetStableHashCode(), false);
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.EvocationSkill);
-        var level = LegendsMageAffinityPatch.Evocation(player);
+        var level = LegendsMageAffinityPatch.Evocation(player, Parameter.Special);
         foreach (var target in Character.GetAllCharacters())
         {
             if (target == null || !BaseAI.IsEnemy(player, target) ||
@@ -183,7 +183,7 @@ internal static class LegendsMageFrostPatch
                 continue;
             var hit = new HitData();
             hit.m_damage.m_frost = LegendsEconomyPatch.Magic(skill,
-                LevelSystem.Instance.getParameter(Parameter.Vigour), 0.45f, VL_GlobalConfigs.c_mageFrostNova);
+                LevelSystem.Instance.getParameter(Parameter.Special), 0.45f, VL_GlobalConfigs.c_mageFrostNova);
             hit.m_pushForce = 20f;
             hit.m_dir = target.transform.position - player.transform.position;
             hit.m_skill = ValheimLegends.ValheimLegends.EvocationSkill;
@@ -251,7 +251,7 @@ internal static class LegendsMageFrostPatch
             return;
         var effects = __instance.GetSEMan();
         if (effects.HaveStatusEffect("SE_VL_FrostImmunity".GetStableHashCode())) return;
-        var level = LegendsMageAffinityPatch.Evocation(player);
+        var level = LegendsMageAffinityPatch.Evocation(player, Parameter.Special);
         var chance = (0.1f + level / 600f) * hit.m_damage.m_frost / Mathf.Max(1f, hit.GetTotalDamage());
         if (Random.value >= chance) return;
         var frozenId = "SE_VL_Frozen".GetStableHashCode();
@@ -297,7 +297,7 @@ internal static class LegendsMageFrostPatch
                 if (target == null || !BaseAI.IsEnemy(player, target) ||
                     target.GetSEMan().HaveStatusEffect("SE_VL_BlizzardImmunity".GetStableHashCode())) continue;
                 var hit = ShardHit(__instance, player, target.GetCenterPoint());
-                ApplyBlizzardFrost(target, LegendsMageAffinityPatch.Evocation(player));
+                ApplyBlizzardFrost(target, LegendsMageAffinityPatch.Evocation(player, Parameter.Special));
                 shardHit = true;
                 try { target.Damage(hit); }
                 finally { shardHit = false; }

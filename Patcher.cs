@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.46")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.47")]
 [BepInDependency(MarketplaceQuestPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
@@ -47,7 +47,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.46 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.47 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -93,6 +93,8 @@ public sealed class Patcher : BaseUnityPlugin
                 if (Install("Legends class storage", () => LegendsStatePatch.Install(harmony)))
                     syncLegends = () => { LegendsStatePatch.Sync(); LegendsDruidRootsPatch.Sync(); };
                 Install("Legends economy", () => LegendsEconomyPatch.Install(harmony));
+                if (loaded.Contains("Resurrection"))
+                    Install("Legends resurrection", () => LegendsResurrectionPatch.Install(harmony));
                 Install("Legends translocation", () => LegendsTranslocationPatch.Install(harmony));
                 Install("Legends Shaman", () => LegendsShamanPatch.Install(harmony));
                 Install("Legends Druid", () => LegendsDruidPatch.Install(harmony));

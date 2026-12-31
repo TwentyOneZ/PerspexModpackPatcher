@@ -124,8 +124,6 @@ Chi Power Up Cooldown
 = Recarga: Concentrar Chi
 Reactive Armor Cooldown
 = Recarga: Armadura Reativa
-Translocation Cooldown
-= Recarga: Translocação
 Windfury Cooldown
 = Recarga: Fúria dos Ventos
 {0} Cooldown
@@ -474,8 +472,22 @@ Need {0} stamina for Reactive Armor.
 = Você precisa de {0} de vigor para Armadura Reativa.
 Need {0} stamina for Chain Healing.
 = Você precisa de {0} de vigor para Cura em Cadeia.
-Need stamina to repair this item.
-= Você precisa de vigor para reparar este item.
+Resurrection spent {0}s of your Rested effect.
+= A ressurreição gastou {0}s do seu efeito Descansado.
+You need a Spirit Binding Vial or {0}s of the Rested effect.
+= Você precisa de um Frasco de Vínculo Espiritual ou de {0}s do efeito Descansado.
+Without a vial: {0}s of Rested
+= Sem frasco: {0}s de Descansado
+You must be Rested to repair.
+= Você precisa estar Descansado para reparar.
+You cannot repair during combat.
+= Você não pode reparar durante o combate.
+Your Rested effect is over.
+= Seu efeito Descansado acabou.
+Repair stopped.
+= Reparo interrompido.
+Repair complete.
+= Reparo concluído.
 Need {0} stamina.
 = Você precisa de {0} de vigor.
 Spirit Binding Vial ready in {0}.
@@ -682,8 +694,8 @@ You were in combat in the last 10 seconds.
 = Você esteve em combate nos últimos 10 segundos.
 Translocation needs {0} stamina; you have {1}.
 = A Translocação precisa de {0} de vigor; você tem {1}.
-Translocation is on cooldown for {0} s; one Thunderstone can bypass it.
-= Translocação em recarga por {0} s; uma Pedra relâmpago permite usá-la mesmo assim.
+Translocation needs {0}s of Rested or one Thunderstone; you have {1}s.
+= A Translocação precisa de {0}s de Descansado ou de uma Pedra relâmpago; você tem {1}s.
 You are not in the world yet.
 = Você ainda não está no mundo.
 You are dead.
@@ -997,6 +1009,10 @@ Using a Thunderstone clears the cooldowns and restores charges of every affinity
 = Usar uma Pedra relâmpago zera as recargas e restaura as cargas de todas as afinidades.
 <color=orange>ATTRIBUTES</color>
 = <color=orange>ATRIBUTOS</color>
+<color=#8CE07A>Specializing</color> strengthens frost spells and criticals; <color=#8CE07A>Intellect</color> widens fire spells and lowers the Eitr cost of arcane ones.
+= <color=#8CE07A>Especialização (Specializing)</color> fortalece os feitiços de gelo e os críticos; <color=#8CE07A>Inteligência (Intellect)</color> aumenta a área dos de fogo e reduz o custo em éter dos arcanos.
+An ability that names a class skill and an attribute is at its best with both at 100; each counts for half.
+= Uma habilidade que cita uma perícia de classe e um atributo chega ao máximo com os dois em 100; cada um vale metade.
 <color=#8CE07A>Dexterity</color> reduces ability stamina costs and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.
 = <color=#8CE07A>Destreza (Dexterity)</color> reduz o custo de vigor das habilidades e <color=#8CE07A>Inteligência (Intellect)</color> reduz as recargas, ambos em até 50% com 100 pontos.
 <color=orange>BERSERKER</color>
@@ -1005,28 +1021,28 @@ Offering: <color=yellow>Spinel Gemstone</color>
 = Oferenda: <color=yellow>Espinélio (Spinel Gemstone)</color>
 <color=orange>ABILITIES</color>
 = <color=orange>HABILIDADES</color>
-<color=#8CE07A>Execute</color> <color=#A8A8A8>- Discipline</color>
-= <color=#8CE07A>Executar (Execute)</color> <color=#A8A8A8>- Disciplina</color>
-The next weapon hits deal 1.6 x to 2.5 x damage, growing with Discipline, and stagger more; damage is doubled again against targets below 20% health.
-= Os próximos golpes com arma causam de 1,6 x a 2,5 x de dano, conforme a Disciplina, e desequilibram mais; o dano dobra outra vez contra alvos com menos de 20% de vida.
+<color=#8CE07A>Execute</color> <color=#A8A8A8>- Discipline, Specializing</color>
+= <color=#8CE07A>Executar (Execute)</color> <color=#A8A8A8>- Disciplina, Especialização</color>
+The next weapon hits deal 1.25 x to 2 x damage and stagger more; damage is doubled again against targets below 20% health.
+= Os próximos golpes com arma causam de 1,25 x a 2 x de dano e desequilibram mais; o dano dobra outra vez contra alvos com menos de 20% de vida.
 <color=#7FC8FF>10 stamina | 60s cooldown</color>
 = <color=#7FC8FF>10 de vigor | Recarga de 60s</color>
-<color=#8CE07A>Berserk</color> <color=#A8A8A8>- Alteration</color>
-= <color=#8CE07A>Frenesi (Berserk)</color> <color=#A8A8A8>- Alteração</color>
-Trades health for movement speed and 1.15 x to 1.5 x melee damage, growing with Alteration; restores stamina on hits; ends at low health.
-= Troca vida por velocidade de movimento e de 1,15 x a 1,5 x de dano corpo a corpo, conforme a Alteração; restaura vigor ao acertar; termina com a vida baixa.
+<color=#8CE07A>Berserk</color> <color=#A8A8A8>- Alteration, Vigour</color>
+= <color=#8CE07A>Frenesi (Berserk)</color> <color=#A8A8A8>- Alteração, Vitalidade</color>
+Trades health for movement speed and 1.15 x to 1.3 x melee damage; restores stamina on hits; ends at low health.
+= Troca vida por velocidade de movimento e de 1,15 x a 1,3 x de dano corpo a corpo; restaura vigor ao acertar; termina com a vida baixa.
 <color=#7FC8FF>0 stamina | 60s cooldown</color>
 = <color=#7FC8FF>0 de vigor | Recarga de 60s</color>
-<color=#8CE07A>Dash</color> <color=#A8A8A8>- Discipline</color>
-= <color=#8CE07A>Investida (Dash)</color> <color=#A8A8A8>- Disciplina</color>
-Strikes every enemy in the path for 1 x to 1.5 x weapon damage, growing with Discipline; uses one Execute charge per enemy if Execute is active.
-= Atinge todos os inimigos no caminho com 1 x a 1,5 x do dano da arma, conforme a Disciplina; usa uma carga de Executar por inimigo se Executar estiver ativo.
+<color=#8CE07A>Dash</color> <color=#A8A8A8>- Discipline, Specializing</color>
+= <color=#8CE07A>Investida (Dash)</color> <color=#A8A8A8>- Disciplina, Especialização</color>
+Strikes every enemy in the path for 0.75 x to 1.25 x weapon damage; uses one Execute charge per enemy if Execute is active.
+= Atinge todos os inimigos no caminho com 0,75 x a 1,25 x do dano da arma; usa uma carga de Executar por inimigo se Executar estiver ativo.
 <color=#7FC8FF>15 stamina | 10s cooldown</color>
 = <color=#7FC8FF>15 de vigor | Recarga de 10s</color>
-<color=#8CE07A>Rage</color>
-= <color=#8CE07A>Raiva (Rage)</color>
-The lower your health, the more damage you deal, up to twice as much.
-= Quanto menor a sua vida, mais dano você causa, até o dobro.
+<color=#8CE07A>Rage</color> <color=#A8A8A8>- Vigour</color>
+= <color=#8CE07A>Raiva (Rage)</color> <color=#A8A8A8>- Vitalidade</color>
+The lower your health, the more damage you deal: up to 25% more, or 50% with 100 Vigour.
+= Quanto menor a sua vida, mais dano você causa: até 25% a mais, ou 50% com 100 de Vitalidade.
 The bonuses of Execute, Berserk and Rage add up instead of multiplying each other.
 = Os bônus de Executar, Frenesi e Raiva se somam em vez de se multiplicarem.
 <color=#8CE07A>Heavy Hands</color>
@@ -1037,10 +1053,16 @@ Torch pairs do not count.
 = Pares com tocha não contam.
 <color=orange>REPAIR</color>
 = <color=orange>REPARO</color>
-<color=yellow>Sit and press Dash</color> to repair an equipped one- or two-handed weapon; Discipline improves repair efficiency.
-= <color=yellow>Sente-se e aperte Investida</color> para reparar a arma de uma ou duas mãos equipada; Disciplina melhora a eficiência do reparo.
-Repair consumes stamina and starts the Dash cooldown.
-= O reparo consome vigor e inicia a recarga de Investida.
+<color=yellow>Sit and press Dash</color> to repair an equipped one- or two-handed weapon.
+= <color=yellow>Sente-se e aperte Investida</color> para reparar a arma de uma ou duas mãos equipada.
+It goes on by itself until the item is whole; stand up or press it again to stop.
+= Continua sozinho até o item ficar inteiro; levante-se ou aperte de novo para parar.
+Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.
+= Exige o efeito Descansado e 15s sem causar nem sofrer dano, sem nenhum inimigo notando você.
+Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Discipline 100. Dexterity lowers this stamina cost by up to 30%.
+= Cada segundo de Descansado gasto, mais 3 de vigor, repara 0,5 de durabilidade, até 2,5 com Disciplina 100. Destreza reduz esse custo de vigor em até 30%.
+It has no cooldown. Rested is not renewed by a fire during the repair.
+= Não tem recarga. O fogo não renova o Descansado durante o reparo.
 <color=orange>DRUID</color>
 = <color=orange>DRUIDA (Druid)</color>
 Offering: <color=yellow>Emerald Gemstone</color>
@@ -1053,8 +1075,12 @@ Nearby healing over time.
 = <color=#7FC8FF>15 de vigor | Recarga de 60s</color>
 - <color=yellow>Block + Regeneration</color> crafts a Spirit Binding Vial from 1 Ancient Seed.
 = - <color=yellow>Bloqueio + Regeneração</color> cria um Frasco de Vínculo Espiritual (Spirit Binding Vial) com 1 Semente anciã.
-- The vial has its own cooldown, shown as Spirit Vial Cooldown, and does not block your abilities.
-= - O frasco tem recarga própria, mostrada como Recarga: Frasco Espiritual, e não bloqueia suas habilidades.
+- The vial has its own 600s cooldown, shown as Spirit Vial Cooldown, reduced by Intellect and Alteration to 150s. It does not block your abilities.
+= - O frasco tem recarga própria de 600s, mostrada como Recarga: Frasco Espiritual, reduzida por Inteligência e Alteração até 150s. Ela não bloqueia suas habilidades.
+- Resurrecting a fallen group member uses a vial. Without one, you spend 420s of your Rested effect instead, with no material and no cooldown.
+= - Ressuscitar um companheiro de grupo usa um frasco. Sem ele, você gasta 420s do seu efeito Descansado, sem material e sem recarga.
+- Intellect and Alteration lower this Rested cost by up to 30% each, to 168s with both at 100.
+= - Inteligência e Alteração reduzem esse custo de Descansado em até 30% cada, até 168s com ambas em 100.
 <color=#8CE07A>Vines/Roots</color> <color=#A8A8A8>- Conjuration, Endurance</color>
 = <color=#8CE07A>Vinhas (Vines/Roots)</color> <color=#A8A8A8>- Conjuração, Resistência/Endurance</color>
 Channeled piercing vines.
@@ -1089,28 +1115,28 @@ Eating Ancient Seeds, Birch Seeds, Pine Cones, Fir Cones and other seeds restore
 = <color=orange>METAVOKER</color>
 Offering: <color=yellow>Diamond Gemstone</color>
 = Oferenda: <color=yellow>Diamante (Diamond Gemstone)</color>
-<color=#8CE07A>Force Wave</color> <color=#A8A8A8>- Evocation</color>
-= <color=#8CE07A>Onda de Força (Force Wave)</color> <color=#A8A8A8>- Evocação</color>
+<color=#8CE07A>Force Wave</color> <color=#A8A8A8>- Evocation, Dexterity</color>
+= <color=#8CE07A>Onda de Força (Force Wave)</color> <color=#A8A8A8>- Evocação, Destreza</color>
 <color=yellow>Block + attack</color> knocks back enemies.
 = <color=yellow>Bloqueio + ataque</color> empurra os inimigos.
 <color=#7FC8FF>15 stamina | 20s cooldown shared with Replica</color>
 = <color=#7FC8FF>15 de vigor | Recarga de 20s, compartilhada com Réplica</color>
-<color=#8CE07A>Light / Release</color> <color=#A8A8A8>- Illusion</color>
-= <color=#8CE07A>Luz (Light / Release)</color> <color=#A8A8A8>- Ilusão</color>
+<color=#8CE07A>Light / Release</color> <color=#A8A8A8>- Illusion, Dexterity</color>
+= <color=#8CE07A>Luz (Light / Release)</color> <color=#A8A8A8>- Ilusão, Destreza</color>
 Summons or launches a light.
 = Invoca ou lança uma luz.
 <color=#7FC8FF>15 stamina | 20s cooldown</color>
 = <color=#7FC8FF>15 de vigor | Recarga de 20s</color>
-<color=#8CE07A>Warp</color> <color=#A8A8A8>- Evocation</color>
-= <color=#8CE07A>Distorção (Warp)</color> <color=#A8A8A8>- Evocação</color>
+<color=#8CE07A>Warp</color> <color=#A8A8A8>- Evocation, Dexterity</color>
+= <color=#8CE07A>Distorção (Warp)</color> <color=#A8A8A8>- Evocação, Destreza</color>
 Teleport farther while held.
 = Teleporta mais longe quanto mais tempo a tecla é segurada.
 <color=#7FC8FF>15 stamina to start plus 15 stamina per second | 6s cooldown</color>
 = <color=#7FC8FF>15 de vigor para começar, mais 15 de vigor por segundo | Recarga de 6s</color>
 Excess distance adds to the lightning damage around the arrival point, up to double; if no enemy is hit, it returns up to half of the stamina spent.
 = A distância que sobra aumenta o dano de relâmpago ao redor do ponto de chegada, até o dobro; se nenhum inimigo for atingido, devolve até metade do vigor gasto.
-<color=#8CE07A>Replica</color> <color=#A8A8A8>- Illusion</color>
-= <color=#8CE07A>Réplica (Replica)</color> <color=#A8A8A8>- Ilusão</color>
+<color=#8CE07A>Replica</color> <color=#A8A8A8>- Illusion, Endurance</color>
+= <color=#8CE07A>Réplica (Replica)</color> <color=#A8A8A8>- Ilusão, Resistência</color>
 Summons illusions of nearby enemies.
 = Invoca ilusões dos inimigos próximos.
 <color=#7FC8FF>25 stamina | 30s cooldown</color>
@@ -1119,26 +1145,26 @@ Summons illusions of nearby enemies.
 = <color=#8CE07A>Translocação (Translocation)</color> <color=#A8A8A8>- Evocação</color>
 <color=yellow>Block + Replica</color> selects an online player.
 = <color=yellow>Bloqueio + Réplica</color> escolhe um jogador online.
-<color=#7FC8FF>Costs 25 stamina, reduced by Dexterity, on success | Cooldown: 600s, reduced by Intellect to 300s</color>
-= <color=#7FC8FF>Custa 25 de vigor, reduzido por Destreza, quando dá certo | Recarga: 600s, reduzida por Inteligência até 300s</color>
+<color=#7FC8FF>Costs 25 stamina, reduced by Dexterity, and 600s of Rested, reduced by Intellect to 300s, on success | No cooldown</color>
+= <color=#7FC8FF>Custa 25 de vigor, reduzido por Destreza, e 600s de Descansado, reduzidos por Inteligência até 300s, quando dá certo | Sem recarga</color>
 - Go To moves you to them; Summon brings them to you.
 = - Ir até leva você ao jogador; Invocar traz o jogador até você.
 - The other player must accept.
 = - O outro jogador precisa aceitar.
-- During cooldown, one Thunderstone bypasses it and is consumed only on success.
-= - Durante a recarga, uma Pedra relâmpago permite usá-la e só é consumida se der certo.
+- Without enough Rested, one Thunderstone pays for it and is consumed only on success.
+= - Sem Descansado suficiente, uma Pedra relâmpago paga no lugar dele e só é consumida se der certo.
 - Cannot start in combat; portal item restrictions apply.
 = - Não pode começar em combate; valem as restrições de itens dos portais.
-<color=#8CE07A>Reactive Armor</color> <color=#A8A8A8>- Abjuration</color>
-= <color=#8CE07A>Armadura Reativa (Reactive Armor)</color> <color=#A8A8A8>- Abjuração</color>
+<color=#8CE07A>Reactive Armor</color> <color=#A8A8A8>- Abjuration, Endurance, Dexterity</color>
+= <color=#8CE07A>Armadura Reativa (Reactive Armor)</color> <color=#A8A8A8>- Abjuração, Resistência, Destreza</color>
 <color=yellow>Block + Light</color> raises a shield with 3 or more charges.
 = <color=yellow>Bloqueio + Luz</color> ergue um escudo com 3 ou mais cargas.
 <color=#7FC8FF>20 stamina | 120s cooldown</color>
 = <color=#7FC8FF>20 de vigor | Recarga de 120s</color>
 - Each hit spends a charge and stamina instead of health, and staggers melee attackers.
 = - Cada golpe gasta uma carga e vigor em vez de vida, e desequilibra quem ataca corpo a corpo.
-- Abjuration adds charges and lowers the stamina spent.
-= - Abjuração aumenta as cargas e reduz o vigor gasto.
+- Abjuration adds charges with Endurance and lowers the stamina spent with Dexterity.
+= - Abjuração aumenta as cargas com Resistência e reduz o vigor gasto com Destreza.
 - <color=yellow>Block + Warp</color> releases the remaining charges, staggering one enemy within 6m per charge and shortening the cooldown.
 = - <color=yellow>Bloqueio + Distorção</color> libera as cargas restantes, desequilibrando um inimigo a até 6m por carga e encurtando a recarga.
 <color=#8CE07A>Safe Fall</color>
@@ -1155,16 +1181,16 @@ Weapon-based area attack.
 = Ataque em área baseado na arma.
 <color=#7FC8FF>20 stamina | 30s cooldown</color>
 = <color=#7FC8FF>20 de vigor | Recarga de 30s</color>
-<color=#8CE07A>Riposte</color> <color=#A8A8A8>- Discipline</color>
-= <color=#8CE07A>Contragolpe (Riposte)</color> <color=#A8A8A8>- Disciplina</color>
+<color=#8CE07A>Riposte</color> <color=#A8A8A8>- Discipline, Specializing, Dexterity</color>
+= <color=#8CE07A>Contragolpe (Riposte)</color> <color=#A8A8A8>- Disciplina, Especialização, Destreza</color>
 Timed counter with a weapon and no shield.
 = Contra-ataque no tempo certo, com uma arma e sem escudo.
 <color=#7FC8FF>15 stamina | 6s cooldown</color>
 = <color=#7FC8FF>15 de vigor | Recarga de 6s</color>
 A ranged counter moves behind the attacker.
 = Contra um ataque à distância, leva você para trás do atacante.
-<color=#8CE07A>Coin Shot / Quick Shot</color> <color=#A8A8A8>- Discipline</color>
-= <color=#8CE07A>Tiro Rápido (Coin Shot / Quick Shot)</color> <color=#A8A8A8>- Disciplina</color>
+<color=#8CE07A>Coin Shot / Quick Shot</color> <color=#A8A8A8>- Discipline, Specializing</color>
+= <color=#8CE07A>Tiro Rápido (Coin Shot / Quick Shot)</color> <color=#A8A8A8>- Disciplina, Especialização</color>
 <color=#7FC8FF>15 stamina and 1 coin per use | 10s cooldown</color>
 = <color=#7FC8FF>15 de vigor e 1 moeda por uso | Recarga de 10s</color>
 <color=#8CE07A>Challenge</color>
@@ -1187,18 +1213,16 @@ With a one-handed sword, knife, axe or spear and an empty off-hand, melee hits h
 = Com espada, faca, machado ou lança de uma mão e a outra mão vazia, golpes corpo a corpo têm 5% mais a sua chance de crítico de causar metade do bônus de ataque pelas costas da arma como crítico.
 <color=#8CE07A>Parry</color>
 = <color=#8CE07A>Aparar (Parry)</color>
-Discipline raises your parry strength without a shield, and much more while Riposte is active.
-= Disciplina aumenta a sua força de aparar sem escudo, e muito mais enquanto Contragolpe está ativo.
-<color=yellow>Sit and press Seismic Slash</color> to repair an equipped one-handed blade; Discipline improves repair efficiency.
-= <color=yellow>Sente-se e aperte Golpe Sísmico</color> para reparar a lâmina de uma mão equipada; Disciplina melhora a eficiência do reparo.
-Repair consumes stamina and starts the Seismic Slash cooldown.
-= O reparo consome vigor e inicia a recarga de Golpe Sísmico.
+Discipline and Dexterity raise your parry strength without a shield, and much more while Riposte is active.
+= Disciplina e Destreza aumentam a sua força de aparar sem escudo, e muito mais enquanto Contragolpe está ativo.
+<color=yellow>Sit and press Seismic Slash</color> to repair an equipped one-handed blade.
+= <color=yellow>Sente-se e aperte Golpe Sísmico</color> para reparar a lâmina de uma mão equipada.
 <color=orange>ROGUE</color>
 = <color=orange>LADINO (Rogue)</color>
 Offering: <color=yellow>Onyx Gemstone</color>
 = Oferenda: <color=yellow>Ônix (Onyx Gemstone)</color>
-<color=#8CE07A>Poison Bomb</color> <color=#A8A8A8>- Alteration</color>
-= <color=#8CE07A>Bomba Venenosa (Poison Bomb)</color> <color=#A8A8A8>- Alteração</color>
+<color=#8CE07A>Poison Bomb</color> <color=#A8A8A8>- Alteration, Specializing</color>
+= <color=#8CE07A>Bomba Venenosa (Poison Bomb)</color> <color=#A8A8A8>- Alteração, Especialização</color>
 Area poison.
 = Veneno em área.
 <color=#7FC8FF>40 stamina | 30s cooldown</color>
@@ -1227,8 +1251,8 @@ The first return of each mark gives 1 trick charge.
 = <color=#8CE07A>Cargas de truque</color>
 You gain 1 every 20s.
 = Você ganha 1 a cada 20s.
-- The maximum is 1, plus 1 for every 10 levels of Discipline.
-= - O máximo é 1, mais 1 a cada 10 níveis de Disciplina.
+- The maximum is 1, up to 16 with Discipline and Dexterity.
+= - O máximo é 1, até 16 com Disciplina e Destreza.
 They pay for the three tricks below, which cost no stamina:
 = Elas pagam os três truques abaixo, que não custam vigor:
 <color=#8CE07A>Pickpocket</color>
@@ -1251,18 +1275,18 @@ Your first melee hit on a creature always steals coins if you have a charge.
 = <color=#8CE07A>Pulo duplo (Double jump)</color>
 Jump again in the air.
 = Pule de novo no ar.
-<color=#8CE07A>Venom</color>
-= <color=#8CE07A>Peçonha (Venom)</color>
-Hits with one or two knives add poison damage, which grows with your level and Alteration and adds up with each hit.
-= Golpes com uma ou duas facas adicionam dano de veneno, que cresce com o seu nível e a Alteração e se acumula a cada golpe.
+<color=#8CE07A>Venom</color> <color=#A8A8A8>- Alteration, Specializing</color>
+= <color=#8CE07A>Peçonha (Venom)</color> <color=#A8A8A8>- Alteração, Especialização</color>
+Hits with one or two knives add poison damage, which grows with your level, Alteration and Specializing and adds up with each hit.
+= Golpes com uma ou duas facas adicionam dano de veneno, que cresce com o seu nível, a Alteração e a Especialização e se acumula a cada golpe.
 - The poison of Poison Bomb adds up too.
 = - O veneno da Bomba Venenosa também se acumula.
 - Knives also gain up to 60% damage from level 30 to 100.
 = - Facas também ganham até 60% de dano do nível 30 ao 100.
-<color=#8CE07A>Light Feet</color>
-= <color=#8CE07A>Pés Leves (Light Feet)</color>
-You move 50% faster while sneaking, plus 1% per level of Discipline.
-= Você se move 50% mais rápido ao se esgueirar, mais 1% por nível de Disciplina.
+<color=#8CE07A>Light Feet</color> <color=#A8A8A8>- Discipline, Dexterity</color>
+= <color=#8CE07A>Pés Leves (Light Feet)</color> <color=#A8A8A8>- Disciplina, Destreza</color>
+You move 50% faster while sneaking, up to 200% faster with Discipline and Dexterity.
+= Você se move 50% mais rápido ao se esgueirar, até 200% com Disciplina e Destreza.
 <color=#8CE07A>Soft Landing</color>
 = <color=#8CE07A>Pouso Suave (Soft Landing)</color>
 You take 40% less fall damage, up to 80% less at 100 Dexterity.
@@ -1295,40 +1319,42 @@ Area fire, spirit and blunt strike.
 = Golpe em área de fogo, espiritual e esmagador.
 <color=#7FC8FF>20 stamina | 45s cooldown</color>
 = <color=#7FC8FF>20 de vigor | Recarga de 45s</color>
-<color=#8CE07A>Holy Weapon</color>
-= <color=#8CE07A>Arma Sagrada (Holy Weapon)</color>
-Hits with clubs and maces add 25% to 50% of their damage as spirit damage, growing with Discipline.
-= Golpes com porretes e maças adicionam de 25% a 50% do dano como dano espiritual, conforme a Disciplina.
+<color=#8CE07A>Holy Weapon</color> <color=#A8A8A8>- Discipline, Vigour</color>
+= <color=#8CE07A>Arma Sagrada (Holy Weapon)</color> <color=#A8A8A8>- Disciplina, Vitalidade</color>
+Hits with clubs and maces add 25% to 50% of their damage as spirit damage, growing with Discipline and Vigour.
+= Golpes com porretes e maças adicionam de 25% a 50% do dano como dano espiritual, conforme a Disciplina e a Vitalidade.
 It only hurts the undead and a few others.
 = Ele só fere mortos-vivos e alguns outros.
-<color=#8CE07A>Dying Light</color>
-= <color=#8CE07A>Luz Agonizante (Dying Light)</color>
+<color=#8CE07A>Dying Light</color> <color=#A8A8A8>- Vigour</color>
+= <color=#8CE07A>Luz Agonizante (Dying Light)</color> <color=#A8A8A8>- Vitalidade</color>
 A fatal hit leaves you at 1 Health instead.
 = Um golpe fatal deixa você com 1 de vida em vez de matar.
-<color=#7FC8FF>600s cooldown</color>
-= <color=#7FC8FF>Recarga de 600s</color>
+<color=#7FC8FF>900s cooldown, down to 600s with Vigour</color>
+= <color=#7FC8FF>Recarga de 900s, até 600s com Vitalidade</color>
 <color=orange>ENCHANTER</color>
 = <color=orange>ENCANTADOR (Enchanter)</color>
 Offering: <color=yellow>Garnet Gemstone</color>
 = Oferenda: <color=yellow>Granada (Garnet Gemstone)</color>
-<color=#8CE07A>Weaken</color> <color=#A8A8A8>- Alteration</color>
-= <color=#8CE07A>Enfraquecer (Weaken)</color> <color=#A8A8A8>- Alteração</color>
-Enemies in the area move slower and deal less damage, and hitting them returns stamina.
-= Inimigos na área ficam mais lentos e causam menos dano, e acertá-los devolve vigor.
-<color=#8CE07A>Charm</color> <color=#A8A8A8>- Illusion</color>
-= <color=#8CE07A>Enfeitiçar (Charm)</color> <color=#A8A8A8>- Ilusão</color>
-The target fights for you for up to 30s.
-= O alvo luta por você por até 30s.
+<color=#8CE07A>Weaken</color> <color=#A8A8A8>- Alteration, Specializing</color>
+= <color=#8CE07A>Enfraquecer (Weaken)</color> <color=#A8A8A8>- Alteração, Especialização</color>
+Enemies in the area move 20% to 30% slower and deal 15% to 30% less damage, and hitting them returns stamina.
+= Inimigos na área ficam de 20% a 30% mais lentos e causam de 15% a 30% menos dano, e acertá-los devolve vigor.
+<color=#8CE07A>Charm</color> <color=#A8A8A8>- Illusion, Specializing</color>
+= <color=#8CE07A>Enfeitiçar (Charm)</color> <color=#A8A8A8>- Ilusão, Especialização</color>
+The target fights for you for 15s to 30s.
+= O alvo luta por você por 15s a 30s.
 <color=#7FC8FF>20 stamina | 60s cooldown</color>
 = <color=#7FC8FF>20 de vigor | Recarga de 60s</color>
 - Hitting it ends the charm.
 = - Acertá-lo encerra o feitiço.
 - After the time runs out it is immune for a while.
 = - Quando o tempo acaba, ele fica imune por um tempo.
-<color=#8CE07A>Zone Charge</color> <color=#A8A8A8>- Abjuration</color>
-= <color=#8CE07A>Carga de Zona (Zone Charge)</color> <color=#A8A8A8>- Abjuração</color>
+<color=#8CE07A>Zone Charge</color> <color=#A8A8A8>- Abjuration, Endurance</color>
+= <color=#8CE07A>Carga de Zona (Zone Charge)</color> <color=#A8A8A8>- Abjuração, Resistência</color>
 Grants you and nearby allies the buff of the current biome for 600s or more.
 = Dá a você e aos aliados próximos o bônus do bioma atual por 600s ou mais.
+- Every ally gets it with your strength, which grows with your level, Abjuration and Endurance.
+= - Todos os aliados recebem o bônus com a sua força, que cresce com o seu nível, Abjuração e Resistência.
 <color=#7FC8FF>15 stamina to start plus 15 stamina per second while held | 600s cooldown</color>
 = <color=#7FC8FF>15 de vigor para começar, mais 15 de vigor por segundo enquanto a tecla é segurada | Recarga de 600s</color>
 <color=#8CE07A>Biome buffs</color>
@@ -1353,28 +1379,28 @@ The damage of a biome buff is at most 20% of the hit.
 = - <color=#8CE07A>Terras Cinzentas</color>: Dano e resistência a fogo, luz.
 - <color=#8CE07A>Deep North</color>: No slipping or deep snow slowdown; one fatal hit consumes it and leaves you at 1 Health.
 = - <color=#8CE07A>Norte profundo</color>: Sem escorregar e sem lentidão na neve funda; um golpe fatal consome o bônus e deixa você com 1 de vida.
-<color=#8CE07A>Zone Shock</color>
-= <color=#8CE07A>Choque de Zona (Zone Shock)</color>
+<color=#8CE07A>Zone Shock</color> <color=#A8A8A8>- Alteration, Specializing</color>
+= <color=#8CE07A>Choque de Zona (Zone Shock)</color> <color=#A8A8A8>- Alteração, Especialização</color>
 <color=yellow>Block + Zone Charge</color> consumes an active biome buff, even during cooldown, to release damage proportional to its remaining time.
 = <color=yellow>Bloqueio + Carga de Zona</color> consome um bônus de bioma ativo, mesmo durante a recarga, para liberar dano proporcional ao tempo restante.
 With no biome buff and the ability on cooldown, it consumes a Thunderstone to clear the ability cooldowns of players within 60m.
 = Sem bônus de bioma e com a habilidade em recarga, consome uma Pedra relâmpago para zerar as recargas dos jogadores a até 60m.
-<color=#8CE07A>Armor enchantment</color> <color=#A8A8A8>- Abjuration</color>
-= <color=#8CE07A>Encantamento de armadura (Armor enchantment)</color> <color=#A8A8A8>- Abjuração</color>
+<color=#8CE07A>Armor enchantment</color> <color=#A8A8A8>- Abjuration, Endurance</color>
+= <color=#8CE07A>Encantamento de armadura (Armor enchantment)</color> <color=#A8A8A8>- Abjuração, Resistência</color>
 <color=yellow>Block + Weaken</color> cycles Flame (heals, resists magic), Ice (resists physical damage, slows attackers), Thunder (counters hits) and none.
 = <color=yellow>Bloqueio + Enfraquecer</color> alterna entre Flamejante (cura, resiste a magia), Gélida (resiste a dano físico, deixa atacantes lentos), Trovejante (revida golpes) e nenhum.
-<color=#8CE07A>Weapon enchantment</color> <color=#A8A8A8>- Evocation</color>
-= <color=#8CE07A>Encantamento de arma (Weapon enchantment)</color> <color=#A8A8A8>- Evocação</color>
+<color=#8CE07A>Weapon enchantment</color> <color=#A8A8A8>- Evocation, Specializing</color>
+= <color=#8CE07A>Encantamento de arma (Weapon enchantment)</color> <color=#A8A8A8>- Evocação, Especialização</color>
 <color=yellow>Block + Charm</color> cycles Flame, Ice, Thunder and none.
 = <color=yellow>Bloqueio + Enfeitiçar</color> alterna entre Flamejante, Gélida, Trovejante e nenhum.
 - Hits add that element, up to 30% of the hit, and build a chance to burst, at most once every 6s.
 = - Os golpes adicionam esse elemento, até 30% do golpe, e acumulam chance de uma explosão, no máximo uma a cada 6s.
 - A burst damages enemies, restores health, Eitr or stamina to nearby allies and cuts the time left on their ability cooldowns by 10%.
 = - A explosão fere inimigos, restaura vida, éter ou vigor dos aliados próximos e corta em 10% o tempo que falta das recargas deles.
-<color=yellow>Sit and press Zone Charge</color> to repair an equipped staff; Alteration improves repair efficiency.
-= <color=yellow>Sente-se e aperte Carga de Zona</color> para reparar o cajado equipado; Alteração melhora a eficiência do reparo.
-Repair consumes stamina and starts the Zone Charge cooldown.
-= O reparo consome vigor e inicia a recarga de Carga de Zona.
+<color=yellow>Sit and press Zone Charge</color> to repair an equipped staff.
+= <color=yellow>Sente-se e aperte Carga de Zona</color> para reparar o cajado equipado.
+Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Alteration 100. Dexterity lowers this stamina cost by up to 30%.
+= Cada segundo de Descansado gasto, mais 3 de vigor, repara 0,5 de durabilidade, até 2,5 com Alteração 100. Destreza reduz esse custo de vigor em até 30%.
 <color=orange>MONK</color>
 = <color=orange>MONGE (Monk)</color>
 Offering: <color=yellow>Amethyst Gemstone</color>
@@ -1385,12 +1411,12 @@ Fight unarmed.
 = <color=#8CE07A>Chi</color>
 Unarmed hits and full blocks give 1 Chi.
 = Golpes desarmados e bloqueios completos dão 1 de Chi.
-- The maximum is 8, plus 1 for every 5 levels of Discipline.
-= - O máximo é 8, mais 1 a cada 5 níveis de Disciplina.
+- The maximum is 8, up to 38 with Discipline and Dexterity.
+= - O máximo é 8, até 38 com Disciplina e Destreza.
 - You lose 1 Chi for every 15s without gaining or spending any.
 = - Você perde 1 de Chi a cada 15s sem ganhar nem gastar.
-<color=#8CE07A>Chi Strike / Meteor Punch</color> <color=#A8A8A8>- Discipline, Specializing</color>
-= <color=#8CE07A>Golpe de Chi (Chi Strike / Meteor Punch)</color> <color=#A8A8A8>- Disciplina, Especialização/Specializing</color>
+<color=#8CE07A>Chi Strike / Meteor Punch</color> <color=#A8A8A8>- Discipline, Dexterity</color>
+= <color=#8CE07A>Golpe de Chi (Chi Strike / Meteor Punch)</color> <color=#A8A8A8>- Disciplina, Destreza</color>
 Weapon-based chi attack.
 = Ataque de chi baseado na arma.
 <color=#7FC8FF>3 Chi, no direct stamina, and it returns some stamina | 1s cooldown</color>
@@ -1399,22 +1425,22 @@ Weapon-based chi attack.
 = - No ar, vira Impacto de Chi (Chi Slam), um impacto em área mais forte quanto maior a altura.
 - A Chi ability gives back 1 Chi at most, no matter how many enemies it hits.
 = - Uma habilidade de Chi devolve no máximo 1 de Chi, não importa quantos inimigos acerte.
-<color=#8CE07A>Flying Kick</color> <color=#A8A8A8>- Discipline</color>
-= <color=#8CE07A>Chute Voador (Flying Kick)</color> <color=#A8A8A8>- Disciplina</color>
+<color=#8CE07A>Flying Kick</color> <color=#A8A8A8>- Discipline, Dexterity</color>
+= <color=#8CE07A>Chute Voador (Flying Kick)</color> <color=#A8A8A8>- Disciplina, Destreza</color>
 Repeated unarmed hits.
 = Golpes desarmados repetidos.
 <color=#7FC8FF>20 stamina | 6s cooldown</color>
 = <color=#7FC8FF>20 de vigor | Recarga de 6s</color>
-<color=#8CE07A>Chi Blast / Psi Bolt</color> <color=#A8A8A8>- Discipline, Specializing</color>
-= <color=#8CE07A>Rajada de Chi (Chi Blast / Psi Bolt)</color> <color=#A8A8A8>- Disciplina, Especialização/Specializing</color>
+<color=#8CE07A>Chi Blast / Psi Bolt</color> <color=#A8A8A8>- Discipline, Vigour</color>
+= <color=#8CE07A>Rajada de Chi (Chi Blast / Psi Bolt)</color> <color=#A8A8A8>- Disciplina, Vitalidade</color>
 A projectile that is stronger the more Chi you hold.
 = Um projétil mais forte quanto mais Chi você tiver.
 <color=#7FC8FF>At least 1 Chi, no direct stamina | 1s cooldown</color>
 = <color=#7FC8FF>Pelo menos 1 de Chi, sem custo direto de vigor | Recarga de 1s</color>
-<color=#8CE07A>Surge</color>
-= <color=#8CE07A>Surto (Surge)</color>
-<color=yellow>Block + Chi Blast</color> spends Chi over time to heal you and move faster.
-= <color=yellow>Bloqueio + Rajada de Chi</color> gasta Chi aos poucos para curar você e aumentar a sua velocidade.
+<color=#8CE07A>Surge</color> <color=#A8A8A8>- Discipline, Vigour, Dexterity</color>
+= <color=#8CE07A>Surto (Surge)</color> <color=#A8A8A8>- Disciplina, Vitalidade, Destreza</color>
+<color=yellow>Block + Chi Blast</color> spends Chi over time to heal you, more with Vigour, and move faster, more with Dexterity.
+= <color=yellow>Bloqueio + Rajada de Chi</color> gasta Chi aos poucos para curar você, mais com Vitalidade, e aumentar a sua velocidade, mais com Destreza.
 <color=#8CE07A>Chi Power Up</color>
 = <color=#8CE07A>Concentrar Chi (Chi Power Up)</color>
 <color=yellow>Block + Chi Strike</color> spends 80% of maximum stamina for 1 Chi.
@@ -1429,48 +1455,50 @@ Bare-handed damage is 80% blunt and 20% spirit and grows with your level, Unarme
 = O dano das mãos nuas é 80% esmagador e 20% espiritual e cresce com o seu nível, Desarmado e Disciplina.
 - Fist weapons hit harder than bare hands: they gain up to 40% damage from level 30 to 100, plus 30% of each hit as spirit damage, which only hurts the undead and a few others.
 = - Armas de punho batem mais forte que as mãos nuas: ganham até 40% de dano do nível 30 ao 100, mais 30% de cada golpe como dano espiritual, que só fere mortos-vivos e alguns outros.
-- Discipline also raises your unarmed block.
-= - Disciplina também aumenta o seu bloqueio desarmado.
+- Discipline and Dexterity also raise your unarmed block.
+= - Disciplina e Destreza também aumentam o seu bloqueio desarmado.
 <color=#8CE07A>Dexterity</color> reduces the Flying Kick stamina cost and <color=#8CE07A>Intellect</color> reduces ability cooldowns, both by up to 50% at 100 points.
 = <color=#8CE07A>Destreza (Dexterity)</color> reduz o custo de vigor do Chute Voador e <color=#8CE07A>Inteligência (Intellect)</color> reduz as recargas das habilidades, ambos em até 50% com 100 pontos.
 <color=orange>SHAMAN</color>
 = <color=orange>XAMÃ (Shaman)</color>
 Offering: <color=yellow>Humite Gemstone</color>
 = Oferenda: <color=yellow>Humita (Humite Gemstone)</color>
-<color=#8CE07A>Spirit Shock / Spirit Bomb</color> <color=#A8A8A8>- Evocation, Endurance</color>
-= <color=#8CE07A>Choque Espiritual (Spirit Shock / Spirit Bomb)</color> <color=#A8A8A8>- Evocação, Resistência/Endurance</color>
+<color=#8CE07A>Spirit Shock / Spirit Bomb</color> <color=#A8A8A8>- Evocation, Specializing, Endurance</color>
+= <color=#8CE07A>Choque Espiritual (Spirit Shock / Spirit Bomb)</color> <color=#A8A8A8>- Evocação, Especialização, Resistência</color>
 Nearby lightning/spirit damage and spirit drain.
 = Dano de relâmpago e espiritual por perto e dreno espiritual.
-<color=#8CE07A>Chain Healing</color> <color=#A8A8A8>- Alteration, Endurance</color>
-= <color=#8CE07A>Cura em Cadeia (Chain Healing)</color> <color=#A8A8A8>- Alteração, Resistência/Endurance</color>
+<color=#8CE07A>Chain Healing</color> <color=#A8A8A8>- Alteration, Endurance, Specializing</color>
+= <color=#8CE07A>Cura em Cadeia (Chain Healing)</color> <color=#A8A8A8>- Alteração, Resistência, Especialização</color>
 <color=yellow>Block + Spirit Shock</color> heals allies within 20m or more, players and the most wounded first, 30% less for each one after the first.
 = <color=yellow>Bloqueio + Choque Espiritual</color> cura aliados a até 20m ou mais, primeiro jogadores e os mais feridos, com 30% menos para cada um depois do primeiro.
 <color=#7FC8FF>20 stamina | 30s cooldown shared with Spirit Shock</color>
 = <color=#7FC8FF>20 de vigor | Recarga de 30s, compartilhada com Choque Espiritual</color>
-<color=#8CE07A>Shell</color> <color=#A8A8A8>- Abjuration</color>
-= <color=#8CE07A>Carapaça (Shell)</color> <color=#A8A8A8>- Abjuração</color>
-You and your allies take 40% to 80% less elemental damage, growing with your Abjuration, and add spirit damage to every hit, which only hurts the undead and a few others.
-= Você e seus aliados sofrem de 40% a 80% menos dano elemental, conforme a sua Abjuração, e adicionam dano espiritual a cada golpe, que só fere mortos-vivos e alguns outros.
+<color=#8CE07A>Shell</color> <color=#A8A8A8>- Abjuration, Endurance</color>
+= <color=#8CE07A>Carapaça (Shell)</color> <color=#A8A8A8>- Abjuração, Resistência</color>
+You and your allies take 40% to 80% less elemental damage and add 10 to 60 spirit damage to every hit, which only hurts the undead and a few others, for 25s to 55s.
+= Você e seus aliados sofrem de 40% a 80% menos dano elemental e adicionam de 10 a 60 de dano espiritual a cada golpe, que só fere mortos-vivos e alguns outros, por 25s a 55s.
 <color=#7FC8FF>25 stamina | 120s cooldown</color>
 = <color=#7FC8FF>25 de vigor | Recarga de 120s</color>
 - <color=yellow>Block + Shell</color> crafts a Spirit Binding Vial from 1 Thunderstone.
 = - <color=yellow>Bloqueio + Carapaça</color> cria um Frasco de Vínculo Espiritual (Spirit Binding Vial) com 1 Pedra relâmpago.
-<color=#8CE07A>Enrage</color> <color=#A8A8A8>- Alteration</color>
-= <color=#8CE07A>Enfurecer (Enrage)</color> <color=#A8A8A8>- Alteração</color>
-You and your allies move faster and regenerate 5 to 10 stamina per second.
-= Você e seus aliados se movem mais rápido e regeneram de 5 a 10 de vigor por segundo.
+<color=#8CE07A>Enrage</color> <color=#A8A8A8>- Alteration, Endurance</color>
+= <color=#8CE07A>Enfurecer (Enrage)</color> <color=#A8A8A8>- Alteração, Resistência</color>
+You and your allies move 20% to 45% faster and regenerate 5 to 10 stamina per second, for 16s to 36s.
+= Você e seus aliados se movem de 20% a 45% mais rápido e regeneram de 5 a 10 de vigor por segundo, por 16s a 36s.
 <color=#7FC8FF>25 stamina | 60s cooldown</color>
 = <color=#7FC8FF>25 de vigor | Recarga de 60s</color>
+- Shell and Enrage have your strength on every ally, not theirs.
+= - Carapaça e Enfurecer têm a sua força em todos os aliados, não a deles.
 <color=#8CE07A>Water Glide</color>
 = <color=#8CE07A>Deslizar na Água (Water Glide)</color>
 <color=yellow>Hold jump</color> on the water to glide over it.
 = <color=yellow>Segure o pulo</color> sobre a água para deslizar por ela.
 <color=#7FC8FF>18 stamina per second</color>
 = <color=#7FC8FF>18 de vigor por segundo</color>
-<color=#8CE07A>Windfury</color>
-= <color=#8CE07A>Fúria dos Ventos (Windfury)</color>
-Melee weapon hits have a 5% chance, higher with Evocation, to strike two more times for 40% to 120% of the damage each.
-= Golpes corpo a corpo com arma têm 5% de chance, maior com Evocação, de acertar mais duas vezes com 40% a 120% do dano cada.
+<color=#8CE07A>Windfury</color> <color=#A8A8A8>- Evocation, Specializing</color>
+= <color=#8CE07A>Fúria dos Ventos (Windfury)</color> <color=#A8A8A8>- Evocação, Especialização</color>
+Melee weapon hits have a 5% chance, up to 24% with Evocation and Specializing, to strike two more times for 40% to 120% of the damage each.
+= Golpes corpo a corpo com arma têm 5% de chance, até 24% com Evocação e Especialização, de acertar mais duas vezes com 40% a 120% do dano cada.
 - It recharges in 6s, or at once when a creature dies within 10m or you cast Spirit Shock.
 = - Recarrega em 6s, ou na hora quando uma criatura morre a até 10m ou você usa Choque Espiritual.
 - Each Windfury has a 25% chance to make Spirit Shock and Chain Healing ready again.
@@ -1485,38 +1513,36 @@ A creature dying within 10m returns 25 stamina and cuts the time left on your ab
 = <color=orange>VALQUÍRIA (Valkyrie)</color>
 Offering: <color=yellow>Sapphire Gemstone</color>
 = Oferenda: <color=yellow>Safira (Sapphire Gemstone)</color>
-<color=#8CE07A>Bulwark</color> <color=#A8A8A8>- Abjuration</color>
-= <color=#8CE07A>Baluarte (Bulwark)</color> <color=#A8A8A8>- Abjuração</color>
-Reduces the damage you take by 25%, up to 75% with Abjuration.
-= Reduz o dano que você sofre em 25%, até 75% com Abjuração.
+<color=#8CE07A>Bulwark</color> <color=#A8A8A8>- Abjuration, Endurance</color>
+= <color=#8CE07A>Baluarte (Bulwark)</color> <color=#A8A8A8>- Abjuração, Resistência</color>
+Reduces the damage you take by 25%, up to 75% with Abjuration and Endurance.
+= Reduz o dano que você sofre em 25%, até 75% com Abjuração e Resistência.
 <color=#8CE07A>Leap / Impact</color> <color=#A8A8A8>- Discipline, Vigour</color>
 = <color=#8CE07A>Salto (Leap / Impact)</color> <color=#A8A8A8>- Disciplina, Vitalidade/Vigour</color>
 Aerial area impact, stronger from higher up.
 = Impacto aéreo em área, mais forte quanto maior a altura.
 <color=#7FC8FF>25 stamina | 15s cooldown</color>
 = <color=#7FC8FF>25 de vigor | Recarga de 15s</color>
-<color=#8CE07A>Stagger</color> <color=#A8A8A8>- Discipline</color>
-= <color=#8CE07A>Atordoar (Stagger)</color> <color=#A8A8A8>- Disciplina</color>
-Nearby stagger wave.
-= Onda que desequilibra inimigos próximos.
+<color=#8CE07A>Stagger</color> <color=#A8A8A8>- Discipline, Vigour</color>
+= <color=#8CE07A>Atordoar (Stagger)</color> <color=#A8A8A8>- Disciplina, Vitalidade</color>
+Stagger wave with a radius of 3m to 6m.
+= Onda que desequilibra inimigos num raio de 3m a 6m.
 <color=#8CE07A>Shield charges</color>
 = <color=#8CE07A>Cargas de escudo</color>
-Fully blocking a hit with a shield stores 1 charge.
-= Bloquear um golpe por completo com um escudo guarda 1 carga.
+Fully blocking a hit with a shield stores 1 charge. The maximum is 8, up to 20 with Discipline and Vigour.
+= Bloquear um golpe por completo com um escudo guarda 1 carga. O máximo é 8, até 20 com Disciplina e Vitalidade.
 They pay for the two abilities below, which cost no stamina:
 = Elas pagam as duas habilidades abaixo, que não custam vigor:
-<color=#8CE07A>Harpoon Pull</color> <color=#A8A8A8>- Discipline</color>
-= <color=#8CE07A>Puxão de Arpão (Harpoon Pull)</color> <color=#A8A8A8>- Disciplina</color>
+<color=#8CE07A>Harpoon Pull</color> <color=#A8A8A8>- Discipline, Endurance</color>
+= <color=#8CE07A>Puxão de Arpão (Harpoon Pull)</color> <color=#A8A8A8>- Disciplina, Resistência</color>
 <color=yellow>Block + attack</color> spends 1 charge.
 = <color=yellow>Bloqueio + ataque</color> gasta 1 carga.
-<color=#8CE07A>Shield Release</color> <color=#A8A8A8>- Abjuration</color>
-= <color=#8CE07A>Liberação do Escudo (Shield Release)</color> <color=#A8A8A8>- Abjuração</color>
+<color=#8CE07A>Shield Release</color> <color=#A8A8A8>- Abjuration, Strength, Vigour</color>
+= <color=#8CE07A>Liberação do Escudo (Shield Release)</color> <color=#A8A8A8>- Abjuração, Força, Vitalidade</color>
 <color=yellow>Block + Leap</color> with a shield spends every charge in a wave of frost and spirit damage, stronger with more charges.
 = <color=yellow>Bloqueio + habilidade Salto</color> com um escudo gasta todas as cargas em uma onda de dano de gelo e espiritual, mais forte com mais cargas.
-<color=yellow>Sit and press Leap</color> to repair an equipped shield; Discipline improves repair efficiency.
-= <color=yellow>Sente-se e use a habilidade Salto</color> para reparar o escudo equipado; Disciplina melhora a eficiência do reparo.
-Repair consumes stamina and starts the Leap cooldown.
-= O reparo consome vigor e inicia a recarga de Salto.
+<color=yellow>Sit and press Leap</color> to repair an equipped shield.
+= <color=yellow>Sente-se e use a habilidade Salto</color> para reparar o escudo equipado.
 <color=orange>RANGER</color>
 = <color=orange>PATRULHEIRO (Ranger)</color>
 Offering: <color=yellow>Sulfur Gemstone</color>
@@ -1529,14 +1555,14 @@ The next projectiles fly twice as fast and deal 1.15 x to 1.8 x damage.
 = <color=#7FC8FF>10 de vigor pelo bônus, e os tiros normais ainda gastam o vigor da arma | Recarga de 60s</color>
 <color=yellow>Block + Power Shot</color> crafts 20 Wood Arrows from 8 Wood.
 = <color=yellow>Bloqueio + Tiro Potente</color> cria 20 flechas de madeira com 8 de madeira.
-<color=#8CE07A>Shadow Stalk</color> <color=#A8A8A8>- Discipline</color>
-= <color=#8CE07A>Espreita Sombria (Shadow Stalk)</color> <color=#A8A8A8>- Disciplina</color>
+<color=#8CE07A>Shadow Stalk</color> <color=#A8A8A8>- Discipline, Dexterity</color>
+= <color=#8CE07A>Espreita Sombria (Shadow Stalk)</color> <color=#A8A8A8>- Disciplina, Destreza</color>
 A burst of speed, then faster sneaking while enemies cannot sense you crouched; attacking ends it.
 = Um impulso de velocidade e, depois, passos furtivos mais rápidos enquanto os inimigos não percebem você agachado; atacar encerra o efeito.
 <color=#7FC8FF>15 stamina | 45s cooldown</color>
 = <color=#7FC8FF>15 de vigor | Recarga de 45s</color>
-<color=#8CE07A>Shadow Wolf</color> <color=#A8A8A8>- Conjuration</color>
-= <color=#8CE07A>Lobo das Sombras (Shadow Wolf)</color> <color=#A8A8A8>- Conjuração</color>
+<color=#8CE07A>Shadow Wolf</color> <color=#A8A8A8>- Conjuration, Endurance</color>
+= <color=#8CE07A>Lobo das Sombras (Shadow Wolf)</color> <color=#A8A8A8>- Conjuração, Resistência</color>
 Summons a companion.
 = Invoca um companheiro.
 <color=#7FC8FF>30 stamina | 600s cooldown</color>
@@ -1547,10 +1573,10 @@ Summons a companion.
 = - Durante a recarga, aperte de novo para curar um lobo ferido com rabo de lagarto, carne de javali, cervo ou lox, peixe cru ou linguiças, por um custo de vigor que depende da comida.
 - <color=yellow>Block + Shadow Wolf</color> dismisses it and shortens the cooldown, more for a healthy wolf.
 = - <color=yellow>Bloqueio + Lobo das Sombras</color> o dispensa e encurta a recarga, mais para um lobo saudável.
-<color=#8CE07A>Marksman</color>
-= <color=#8CE07A>Atirador (Marksman)</color>
-Bow shots and thrown spears have 5% plus your critical chance to deal the weapon's full backstab bonus as a critical.
-= Flechadas e lanças arremessadas têm 5% mais a sua chance de crítico de causar todo o bônus de ataque pelas costas da arma como crítico.
+<color=#8CE07A>Marksman</color> <color=#A8A8A8>- Dexterity</color>
+= <color=#8CE07A>Atirador (Marksman)</color> <color=#A8A8A8>- Destreza</color>
+Bow shots and thrown spears have a 5% chance, up to 25% with Dexterity, to deal the weapon's full backstab bonus as a critical.
+= Flechadas e lanças arremessadas têm 5% de chance, até 25% com Destreza, de causar todo o bônus de ataque pelas costas da arma como crítico.
 <color=#8CE07A>Quick Draw</color>
 = <color=#8CE07A>Saque Rápido (Quick Draw)</color>
 For 3s after a dodge, your shots leave as if the bow was almost fully drawn.
@@ -1559,10 +1585,8 @@ For 3s after a dodge, your shots leave as if the bow was almost fully drawn.
 = <color=#8CE07A>Sobrevivente (Survivalist)</color>
 Running costs 25% less stamina and you take 25% less poison damage.
 = Correr custa 25% menos vigor e você sofre 25% menos dano de veneno.
-<color=yellow>Sit and press Power Shot</color> to repair an equipped bow or crossbow; Discipline improves repair efficiency.
-= <color=yellow>Sente-se e aperte Tiro Potente</color> para reparar o arco ou a besta equipada; Disciplina melhora a eficiência do reparo.
-Repair consumes stamina and starts the Power Shot cooldown.
-= O reparo consome vigor e inicia a recarga de Tiro Potente.
+<color=yellow>Sit and press Power Shot</color> to repair an equipped bow or crossbow.
+= <color=yellow>Sente-se e aperte Tiro Potente</color> para reparar o arco ou a besta equipada.
 
 # --- Quests and dialogues (Marketplace) ---
 Mysterious Wanderer
@@ -4563,34 +4587,44 @@ Evocation improves magical attacks such as Mage fireballs and Shaman spirit atta
 = Evocação melhora ataques mágicos, como as bolas de fogo do Mago e os ataques espirituais do Xamã.
 Illusion improves Metavoker's Replica and Light abilities. Rogues train it with Fade.
 = Ilusão melhora as habilidades Réplica e Luz do Metavoker. O Ladino a treina com Esvanecer.
-For many damaging class abilities, the relevant Legends skill increases power as it levels; some abilities also use a second attribute such as Endurance or Dexterity.
-= Em muitas habilidades de dano das classes, o poder cresce com o nível da perícia correspondente do Legends; algumas também usam um segundo atributo, como Resistência ou Destreza.
+Every class except the Druid has two attributes that strengthen its abilities. The class skill and the attribute weigh the same: an ability is at its best with both at 100.
+= Toda classe, exceto o Druida, tem dois atributos que fortalecem as suas habilidades. A perícia de classe e o atributo pesam igual: a habilidade chega ao máximo com os dois em 100.
+Berserkers: Specializing strengthens Execute and Dash; Vigour strengthens Berserk and Rage. Duelists: Specializing for ability damage; Dexterity for parrying.
+= Berserker: Especialização fortalece Executar e Investida; Vitalidade fortalece Frenesi e Raiva. Duelista: Especialização para o dano das habilidades; Destreza para aparar.
+Enchanters: Specializing strengthens Weaken, Charm, Zone Shock and weapon enchantments; Endurance strengthens biome buffs and armor enchantments. Mages: Specializing for frost spells and criticals; Intellect for fire and arcane ones.
+= Encantador: Especialização fortalece Enfraquecer, Enfeitiçar, Choque de Zona e os encantamentos de arma; Resistência fortalece os bônus de bioma e os encantamentos de armadura. Mago: Especialização para gelo e críticos; Inteligência para fogo e arcano.
+Metavokers: Dexterity strengthens Warp, Light and Force Wave; Endurance strengthens Replicas and adds charges to Reactive Armor. Monks: Dexterity for Chi, Chi Strike and Flying Kick; Vigour for Chi Slam, Chi Blast and the healing of Surge.
+= Metavoker: Destreza fortalece Distorção, Luz e Onda de Força; Resistência fortalece as Réplicas e aumenta as cargas da Armadura Reativa. Monge: Destreza para o Chi, Golpe de Chi e Chute Voador; Vitalidade para Impacto de Chi, Rajada de Chi e a cura do Surto.
+Priests: Endurance strengthens Heal, Purge and Sanctify; Vigour strengthens Holy Weapon and Dying Light. Rangers: Dexterity for Power Shot, Shadow Stalk and criticals; Endurance for the wolf.
+= Sacerdote: Resistência fortalece Curar, Purgar e Santificar; Vitalidade fortalece Arma Sagrada e Luz Agonizante. Patrulheiro: Destreza para Tiro Potente, Espreita Sombria e críticos; Resistência para o lobo.
+Rogues: Specializing strengthens Poison Bomb, Backstab, Venom and Pickpocket; Dexterity strengthens Throwing Dagger, Light Feet and trick charges. Shamans: Specializing for Spirit Shock and Windfury; Endurance for healing, Shell and Enrage. Valkyries: Vigour for Leap, Stagger and Shield Release; Endurance for Bulwark and Harpoon Pull.
+= Ladino: Especialização fortalece Bomba Venenosa, Apunhalar, Peçonha e Bater Carteira; Destreza fortalece Adaga Arremessada, Pés Leves e as cargas de truque. Xamã: Especialização para Choque Espiritual e Fúria dos Ventos; Resistência para as curas, Carapaça e Enfurecer. Valquíria: Vitalidade para Salto, Atordoar e Liberação do Escudo; Resistência para Baluarte e Puxão de Arpão.
 Intellect reduces the cooldown of many class abilities by up to 50%.
 = Inteligência reduz em até 50% a recarga de muitas habilidades de classe.
 Dexterity reduces the cost of many class abilities by up to 50%; some abilities have a fixed cost.
 = Destreza reduz em até 50% o custo de muitas habilidades de classe; algumas têm custo fixo.
-Rangers have an extra chance of critical damage when attacking with a Bow or a thrown Spear; critical chance improves this bonus.
-= O Patrulheiro tem chance extra de dano crítico ao atacar com arco ou lança arremessada; a chance de crítico melhora esse bônus.
+Rangers have an extra chance of critical damage when attacking with a Bow or a thrown Spear; Dexterity improves this bonus.
+= O Patrulheiro tem chance extra de dano crítico ao atacar com arco ou lança arremessada; a Destreza melhora esse bônus.
 Rangers can heal their wolf companion (use the Wolf skill while on cooldown), consuming wolf food from inventory.
 = O Patrulheiro pode curar o lobo companheiro (use a habilidade do lobo durante a recarga), gastando comida de lobo do inventário.
 Duelists have an extra chance of critical damage when attacking with a Sword, Knife, Axe, or Spear while their other hand is empty.
 = O Duelista tem chance extra de dano crítico ao atacar com espada, faca, machado ou lança com a outra mão vazia.
-Shamans have a chance of an extra melee attack based on Evocation skill.
-= O Xamã tem chance de desferir um ataque corpo a corpo extra, conforme a Evocação.
+Shamans have a chance of an extra melee attack based on Evocation skill and Specializing.
+= O Xamã tem chance de desferir um ataque corpo a corpo extra, conforme a Evocação e a Especialização.
 Berserkers have stamina discount when attacking with Two-Handed weapons or Dual Wielding.
 = O Berserker gasta menos vigor ao atacar com armas de duas mãos ou com duas armas.
-Rogues cause extra poison damage (scaled by their level and Alteration skill) when using only daggers.
-= O Ladino causa dano de veneno extra (conforme o nível e a Alteração) quando usa só adagas.
+Rogues cause extra poison damage (scaled by their level, Alteration skill and Specializing) when using only daggers.
+= O Ladino causa dano de veneno extra (conforme o nível, a Alteração e a Especialização) quando usa só adagas.
 Rogues have stamina discount when attacking when using dual daggers.
 = O Ladino gasta menos vigor ao atacar com duas adagas.
-Priests cause extra spirit damage (scaled by their level and Discipline skill) when attacking with clubs.
-= O Sacerdote causa dano espiritual extra (conforme o nível e a Disciplina) ao atacar com porretes.
+Priests cause extra spirit damage (scaled by their Discipline skill and Vigour) when attacking with clubs.
+= O Sacerdote causa dano espiritual extra (conforme a Disciplina e a Vitalidade) ao atacar com porretes.
 Monks cause extra spirit damage (scaled by their level and Discipline skill) when attacking with their fists.
 = O Monge causa dano espiritual extra (conforme o nível e a Disciplina) ao atacar com os punhos.
 Monks have increased unarmed damage based on their level and Strength with their bare fists.
 = O Monge causa mais dano com as mãos nuas, conforme o nível e a Força.
-Enchanters can imbue weapons with elemental effects; their Evocation skill improves the added elemental damage.
-= O Encantador pode imbuir armas com efeitos elementais; a Evocação melhora o dano elemental adicionado.
+Enchanters can imbue weapons with elemental effects; their Evocation skill and Specializing improve the added elemental damage.
+= O Encantador pode imbuir armas com efeitos elementais; a Evocação e a Especialização melhoram o dano elemental adicionado.
 Choose professions from Alchemist, Blacksmith, Builder, Cook, Farmer, Forager, Explorer, Jeweler, Lumberjack, Miner, Rancher, or Sailor.
 = Escolha entre as profissões de Alquimista, Ferreiro, Construtor, Cozinheiro, Fazendeiro, Coletor, Explorador, Joalheiro, Lenhador, Minerador, Criador e Navegador.
 You start with one profession. Craftsman Trophies unlock more at the same time. If you drop a profession, you relearn it at 50% of its previous level.
@@ -4621,8 +4655,8 @@ A Blacksmith can increase the effective level of their working stations, startin
 = O Ferreiro pode aumentar o nível efetivo das bancadas dele, a partir do nível 10.
 An Explorer has increased discovery radius, movement speed and wishbone radius. At level 30 they can craft the cartography table, at level 40 they get the minimap, and at level 50 they have a chance to double the content of treasure chests. At level 80 they can craft the blueprint for a custom land vehicle.
 = O Explorador tem mais raio de descoberta, velocidade de movimento e alcance do Ossinho da sorte. No nível 30, pode criar a mesa de cartografia; no 40, ganha o minimapa; no 50, tem chance de dobrar o conteúdo dos baús de tesouro. No nível 80, pode criar o projeto de um veículo terrestre personalizado.
-Enchanter's Charm lasts 30 seconds and breaks early if a player hits the charmed creature. After it runs out, that creature resists Charm for a while.
-= O feitiço do Encantador (Enfeitiçar) dura 30 segundos e acaba antes se um jogador atingir a criatura enfeitiçada. Quando termina, essa criatura resiste a ele por um tempo.
+Enchanter's Charm lasts 15 to 30 seconds, longer with Illusion and Specializing, and breaks early if a player hits the charmed creature. After it runs out, that creature resists Charm for a while.
+= O feitiço do Encantador (Enfeitiçar) dura de 15 a 30 segundos, mais com Ilusão e Especialização, e acaba antes se um jogador atingir a criatura enfeitiçada. Quando termina, essa criatura resiste a ele por um tempo.
 Trophies sold by the trader unlock quick slots, inventory rows, utility slots and more. Use them from your inventory.
 = Os troféus vendidos pelo comerciante liberam espaços rápidos, linhas de inventário, espaços de utilitários e mais. Use-os no inventário.
 Regular shields require Strength to equip. Bucklers require Dexterity to equip. Tower shields require Endurance to equip.

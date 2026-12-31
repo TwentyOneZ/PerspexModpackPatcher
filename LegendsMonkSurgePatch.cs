@@ -70,7 +70,7 @@ internal static class LegendsMonkSurgePatch
     private static void Heal(Character target, float original, bool showText)
     {
         var skill = target.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill);
-        target.Heal(LegendsEconomyPatch.Healing(1f, skill) * VL_GlobalConfigs.c_monkSurge, showText);
+        target.Heal(LegendsEconomyPatch.Healing(1f, skill, Parameter.Vigour) * VL_GlobalConfigs.c_monkSurge, showText);
     }
 
     private static void NoStamina(Character target, float original) { }
@@ -88,11 +88,8 @@ internal static class LegendsMonkSurgePatch
 
     internal static int ChargeCap(Player player, SE_Monk status)
     {
-        var level = LevelSystem.Instance;
         var school = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill);
-        var scale = 1f + Mathf.Clamp(level.getAddPhysicDamage() / 40f + level.getAddAttackSpeed() / 40f,
-            0f, 0.5f);
-        var cap = 8 + Mathf.RoundToInt(school * 0.2f * scale);
+        var cap = 8 + Mathf.RoundToInt(0.2f * LegendsAttributes.Power(school, Parameter.Agility));
         Max.SetValue(status, cap);
         return cap;
     }
@@ -125,12 +122,7 @@ internal static class LegendsMonkSurgePatch
             __instance.m_ttl = __instance.hitCount;
             return;
         }
-        var level = LevelSystem.Instance;
-        var school = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.DisciplineSkill);
-        var scale = 1f + Mathf.Clamp(level.getAddPhysicDamage() / 40f + level.getAddAttackSpeed() / 40f,
-            0f, 0.5f);
-        var cap = 8 + Mathf.RoundToInt(school * 0.2f * scale);
-        Max.SetValue(__instance, cap);
+        var cap = ChargeCap(player, __instance);
         __instance.hitCount = Mathf.Clamp(__instance.hitCount - 1, 0, cap);
         __instance.m_ttl = __instance.hitCount;
         timer.Remaining = interval;

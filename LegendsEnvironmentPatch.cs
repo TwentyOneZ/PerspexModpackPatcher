@@ -15,6 +15,10 @@ internal static class LegendsEnvironmentPatch
     private static bool reflecting;
     private sealed class BiomeTimer { internal float Seconds; internal Light Light; }
     private sealed class BiomeCaster { internal Player Player; }
+    private sealed class BiomePower { internal float Level; internal float Power; }
+    // Level and strength of the Enchanter who cast each buff, on every ally who received it.
+    private static readonly ConditionalWeakTable<StatusEffect, BiomePower> Powers = new();
+    private static Player casting;
     private static readonly ConditionalWeakTable<StatusEffect, BiomeTimer> Timers = new();
     private static readonly ConditionalWeakTable<StatusEffect, BiomeCaster> Casters = new();
     private static readonly string[] OtherBiomes = { "Swamp", "Mountain", "Plains", "Ocean", "Mist", "Ash" };
@@ -49,6 +53,16 @@ internal static class LegendsEnvironmentPatch
                 new[] { typeof(StatusEffect), typeof(bool), typeof(int), typeof(float), typeof(short) }),
             prefix: new HarmonyMethod(typeof(LegendsEnvironmentPatch), nameof(InitializeBiome)),
             postfix: new HarmonyMethod(typeof(LegendsEnvironmentPatch), nameof(TrackBiomeCaster)));
+        harmony.Patch(AccessTools.Method(typeof(ValheimLegends.Class_Enchanter), "Process_Input"),
+            prefix: new HarmonyMethod(typeof(LegendsEnvironmentPatch), nameof(BeforeInput)) { priority = Priority.First },
+            finalizer: new HarmonyMethod(typeof(LegendsEnvironmentPatch), nameof(AfterInput)));
+        foreach (var first in new[] { typeof(int), typeof(StatusEffect) })
+            harmony.Patch(AccessTools.Method(typeof(SEMan), "AddStatusEffect",
+                    new[] { first, typeof(bool), typeof(int), typeof(float), typeof(short) }),
+                prefix: new HarmonyMethod(typeof(LegendsEnvironmentPatch),
+                    first == typeof(int) ? nameof(SendHash) : nameof(SendEffect)));
+        harmony.Patch(AccessTools.Method(typeof(StatusEffect), nameof(StatusEffect.SetLevel)),
+            postfix: new HarmonyMethod(typeof(LegendsEnvironmentPatch), nameof(CasterLevel)));
         harmony.Patch(AccessTools.Method(typeof(Character), nameof(Character.Damage), new[] { typeof(HitData) }),
             prefix: new HarmonyMethod(typeof(LegendsEnvironmentPatch), nameof(BiomeHit)) { priority = Priority.Last });
         harmony.Patch(AccessTools.Method(typeof(Player), "UpdateDodge"),
@@ -63,6 +77,48 @@ internal static class LegendsEnvironmentPatch
         harmony.Patch(AccessTools.Method(typeof(EnvMan), nameof(EnvMan.IsWet)),
             prefix: new HarmonyMethod(typeof(LegendsEnvironmentPatch), nameof(Wet)) { priority = Priority.First });
     }
+
+    private static readonly HashSet<int> BiomeHashes = new(OtherBiomes.Concat(new[] { "Meadows", "BlackForest" })
+        .Select(biome => ("SE_VL_Biome" + biome).GetStableHashCode()));
+
+    private static void BeforeInput(Player player) => casting = player == Player.m_localPlayer ? player : null;
+
+    private static void AfterInput() => casting = null;
+
+    // The level and strength of the Enchanter go with the buff to every ally.
+    private static void SendHash(int nameHash, ref int itemLevel, ref float skillLevel)
+    {
+        if (casting == null || !BiomeHashes.Contains(nameHash)) return;
+        itemLevel = Mathf.Max(1, LevelSystem.Instance.getLevel());
+        skillLevel = OwnPower(casting);
+    }
+
+    private static void SendEffect(StatusEffect statusEffect, ref int itemLevel, ref float skillLevel)
+    {
+        if (statusEffect != null) SendHash(statusEffect.NameHash(), ref itemLevel, ref skillLevel);
+    }
+
+    private static void CasterLevel(StatusEffect __instance, int itemLevel, float skillLevel)
+    {
+        if (itemLevel <= 0 || !BiomeHashes.Contains(__instance.NameHash())) return;
+        var power = Powers.GetOrCreateValue(__instance);
+        power.Level = itemLevel;
+        power.Power = Mathf.Clamp(skillLevel, 0f, 150f);
+        InitializeBiome(__instance);
+    }
+
+    private static float OwnPower(Player player) => LegendsAttributes.Power(
+        player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AbjurationSkill), Parameter.Body);
+
+    // Without the caster's data: the player's own, or fixed values for creatures.
+    private static (float level, float power) Strength(Character character, string biome, float level, float power)
+    {
+        if (character.GetSEMan()?.GetStatusEffect(("SE_VL_Biome" + biome).GetStableHashCode()) is { } effect &&
+            Powers.TryGetValue(effect, out var caster)) return (caster.Level, caster.Power);
+        return character is Player player ? (LevelSystem.Instance.getLevel(), OwnPower(player)) : (level, power);
+    }
+
+    private static float Scale(float level, float power) => level * 10f / 6f * (1f + power / 300f);
 
     private static void InitializeBiome(StatusEffect __0)
     {
@@ -92,23 +148,13 @@ internal static class LegendsEnvironmentPatch
 
     private static (float level, float power, float scale) BiomeScale(Character character, string biome)
     {
-        if (character is Player player)
-        {
-            var level = LevelSystem.Instance;
-            var power = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AbjurationSkill) *
-                        (1f + Mathf.Clamp(level.getAddHp() / 400f + level.getAddStamina() / 200f, 0f, 0.5f));
-            var scale = biome == "Mountain" ? level.getLevel() * 10f / 6f *
-                (1f + Mathf.Clamp(level.getAddHp() / 400f + level.getAddMagicDamage() / 80f, 0f, 0.5f)) :
-                level.getLevel() * 10f / 6f * (1f + power / 300f);
-            return (level.getLevel(), power, scale);
-        }
         var fallback = biome switch
         {
             "Mountain" => (40f, 60f), "Plains" => (50f, 80f), "Mist" => (50f, 100f),
             "Ash" => (60f, 120f), _ => (30f, 40f)
         };
-        return (fallback.Item1, fallback.Item2,
-            fallback.Item1 * 10f / 6f * (1f + fallback.Item2 / 300f));
+        var (level, power) = Strength(character, biome, fallback.Item1, fallback.Item2);
+        return (level, power, Scale(level, power));
     }
 
     private static void OtherBiomeInit(StatusEffect __instance)
@@ -212,17 +258,14 @@ internal static class LegendsEnvironmentPatch
 
     private static float MeadowsScale(Character character)
     {
-        if (character is not Player player) return 5f * 10f / 6f * (1f + 10f / 300f);
-        var level = LevelSystem.Instance;
-        var abjuration = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AbjurationSkill) *
-                         (1f + Mathf.Clamp(level.getAddHp() / 400f + level.getAddStamina() / 200f, 0f, 0.5f));
-        return level.getLevel() * 10f / 6f * (1f + abjuration / 300f);
+        var (level, power) = Strength(character, "Meadows", 5f, 10f);
+        return Scale(level, power);
     }
 
     private static float ForestScale(Character character)
     {
-        if (character is not Player player) return 15f * 10f / 6f * (1f + 20f / 300f);
-        return MeadowsScale(player);
+        var (level, power) = Strength(character, "BlackForest", 15f, 20f);
+        return Scale(level, power);
     }
 
     private static void BlackForestInit(ValheimLegends.SE_BiomeBlackForest __instance)
