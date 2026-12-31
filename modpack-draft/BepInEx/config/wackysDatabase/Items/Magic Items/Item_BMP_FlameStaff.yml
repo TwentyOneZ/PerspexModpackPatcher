@@ -5,7 +5,7 @@ m_description: >-
   $bmp_flamestaff_description
 
 
-  <color=YELLOW>Requires Intellect 21</color>
+  <color=YELLOW>Requires Intellect 51</color>
 clonePrefabName: 
 mockName: 
 customIcon: 
@@ -198,7 +198,7 @@ Damage:
   Blunt: 0
   Chop: 0
   Damage: 0
-  Fire: 20
+  Fire: 26
   Frost: 0
   Lightning: 0
   Pickaxe: 0
@@ -210,7 +210,7 @@ Damage_Per_Level:
   Blunt: 0
   Chop: 0
   Damage: 0
-  Fire: 4
+  Fire: 3
   Frost: 0
   Lightning: 0
   Pickaxe: 0

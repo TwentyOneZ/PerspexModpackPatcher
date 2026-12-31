@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.43")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.44")]
 [BepInDependency(MarketplaceQuestPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
@@ -47,7 +47,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.43 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.44 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -74,6 +74,12 @@ public sealed class Patcher : BaseUnityPlugin
             Install("EpicMMO levels", () => EpicMmoPatch.Install(harmony));
         if (loaded.Contains("ItemRequiresSkillLevel") && loaded.Contains("BowsBeforeHoes"))
             Install("Quiver ammo requirements", () => QuiverAmmoRequirementsPatch.Install(harmony));
+        if (loaded.Contains("Cooking"))
+            Install("Cooking station release", () => CookingPopPatch.Install(harmony));
+        if (loaded.Contains("CycleChests") && loaded.Contains("AdventureBackpacks"))
+            Install("Backpack and mouse wheel", () => BackpackScrollPatch.Install(harmony));
+        if (loaded.Contains("MagicPlugin") && loaded.Contains("PotionsPlus") && loaded.Contains("EpicMMOSystem"))
+            Install("Alchemist magic", () => AlchemistMagicPatch.Install(harmony));
         if (loaded.Contains("Resurrection"))
             Install("Resurrection dialog", () => ResurrectionDialogPatch.Install(harmony));
         if (loaded.Contains("ValheimLegends"))
@@ -159,6 +165,8 @@ public sealed class Patcher : BaseUnityPlugin
                 Install("Building without a local player", () => SignpostPatch.InstallBuilding(harmony));
             Install("Signpost leftovers", () => SignpostPatch.InstallCleanup(harmony));
         }
+        if (loaded.Contains("ValheimVehicles"))
+            Install("Vehicle pieces in the build menu", () => VehicleBuildMenuPatch.Install(harmony));
         if (loaded.Contains("Groups"))
             Install("Party coin sharing", () => GroupCoinSharePatch.Install(harmony));
         if (loaded.Contains("NoAFKEvents"))

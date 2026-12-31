@@ -77,22 +77,6 @@ internal static class ExplorationPatch
         (ZInput.GetButtonDown("JoyMap") && (!ZInput.GetButton("JoyLTrigger") || !ZInput.GetButton("JoyLBumper")) &&
          !ZInput.GetButton("JoyAltKeys"));
 
-    [HarmonyPatch(typeof(MapTable), "OnWrite")]
-    private static class WriteMap
-    {
-        [HarmonyPriority(Priority.First)]
-        private static bool Prefix() => Player.m_localPlayer != null && HasExploration(Player.m_localPlayer) &&
-            Skill(Player.m_localPlayer, "Exploration") >= 20;
-    }
-
-    [HarmonyPatch(typeof(MapTable), "OnRead", new[] { typeof(Switch), typeof(Humanoid), typeof(ItemDrop.ItemData), typeof(bool) })]
-    private static class ReadMap
-    {
-        [HarmonyPriority(Priority.First)]
-        private static bool Prefix() => Player.m_localPlayer != null && HasExploration(Player.m_localPlayer) &&
-            Skill(Player.m_localPlayer, "Exploration") >= 40;
-    }
-
     [HarmonyPatch(typeof(Minimap), "SetMapMode")]
     private static class MapMode
     {

@@ -97,11 +97,9 @@ internal static class LegendsMartialDamagePatch
     private static void SeismicSlash(Character target, HitData hit)
     {
         var caster = Player.m_localPlayer;
-        var school = Skill(caster, ValheimLegends.ValheimLegends.DisciplineSkill);
-        var factor = (0.75f + 0.005f * Mathf.Clamp(school, 0f, 100f)) * 1.5f *
-                     VL_GlobalConfigs.g_DamageModifer * VL_GlobalConfigs.c_duelistSeismicSlash;
-        hit.m_damage = LegendsEconomyPatch.WeaponDamage(caster);
-        hit.m_damage.Modify(factor);
+        hit.m_damage = LegendsEconomyPatch.Physical(caster,
+            Skill(caster, ValheimLegends.ValheimLegends.DisciplineSkill),
+            LevelSystem.Instance.getParameter(Parameter.Special), 1.5f, VL_GlobalConfigs.c_duelistSeismicSlash);
         hit.m_dir = caster.transform.forward;
         hit.SetAttacker(caster);
         target.Damage(hit);

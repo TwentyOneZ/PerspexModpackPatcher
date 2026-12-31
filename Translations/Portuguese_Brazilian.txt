@@ -1973,16 +1973,14 @@ Lox Saddle
 = Sela de lox
 Collect 20 Lox Trophies and 5000 Coins so I can craft you a Lox Saddle
 = Junte 20 troféus de lox e 5000 moedas para eu fazer uma sela de lox para você
-Custom Ship Blueprint
-= Projeto de navio personalizado
-Fish one Grouper 5 stars and 8000 Coins so I can craft you a custom ship blueprint
-= Pesque uma garoupa de 5 estrelas e traga 8000 moedas para eu fazer um projeto de navio personalizado para você
-Collect 20 Greydwarf Trophies and 5000 Coins so I can craft you a totem that saves and restores your buildings
-= Junte 20 troféus de anão cinzento e 5000 moedas para eu fazer um totem que salva e restaura suas construções
-Collect 20 Greydwarf Brute Trophies and 5000 Coins so I can craft you a runic blueprint for a totem that takes care of crops for you
-= Junte 20 troféus de anão cinzento bruto e 5000 moedas para eu fazer o projeto rúnico de um totem que cuida das suas plantações
-Collect 20 Skeleton Trophies and 5000 Coins so I can craft you a Runic blueprint for a totem that levels terrain
-= Junte 20 troféus de esqueleto e 5000 moedas para eu fazer o projeto rúnico de um totem que nivela o terreno
+Collect 30 Greydwarf Trophies and 5000 Coins so I can craft you a totem that saves and restores your buildings
+= Junte 30 troféus de anão cinzento e 5000 moedas para eu fazer um totem que salva e restaura suas construções
+Collect 15 Greydwarf Shaman Trophies and 5000 Coins so I can craft you a runic blueprint for a totem that takes care of crops for you
+= Junte 15 troféus de xamã anão cinzento e 5000 moedas para eu fazer o projeto rúnico de um totem que cuida das suas plantações
+Collect 15 Greydwarf Brute Trophies and 5000 Coins so I can craft you a Runic blueprint for a totem that levels terrain
+= Junte 15 troféus de anão cinzento bruto e 5000 moedas para eu fazer o projeto rúnico de um totem que nivela o terreno
+Collect 15 Skeleton Trophies and 5000 Coins so I can craft you a blueprint for a table where everyone can share their maps
+= Junte 15 troféus de esqueleto e 5000 moedas para eu fazer o projeto de uma mesa onde todos podem compartilhar seus mapas
 Runic blueprint: Lumberyard
 = Projeto rúnico: Serraria
 Collect 20 The Elder Trophies and 5000 Coins so I can craft you a Runic blueprint for a ghost lumberyard that plants and chop trees for you
@@ -2089,6 +2087,16 @@ Yeah, you like that? You salty ham!
 = <color=GREEN>Combina com o estilo de luta dos Monges.</color>
 <color=YELLOW>Sacrifice this to earn experience.</color>
 = <color=YELLOW>Sacrifique isto para ganhar experiência.</color>
+<color=YELLOW>Each level requires more Alchemy and Intellect.</color>
+= <color=YELLOW>Cada nível exige mais Alquimia e Inteligência.</color>
+<color=orange>+20% damage with the Flame, Ice, Lightning and Poison Wands.</color>
+= <color=orange>+20% de dano com as Varinhas de Chamas, Gelo, Raio e Veneno.</color>
+<color=orange>+25% healing with the Staff of Healing.</color>
+= <color=orange>+25% de cura com o Cajado de Cura.</color>
+<color={0}>Wand level {1} requires Alchemy {2}, Intellect {3}</color>
+= <color={0}>Varinha nível {1} requer Alquimia {2}, Inteligência {3}</color>
+Wand level {0} requires Alchemy {1} and Intellect {2}
+= A varinha de nível {0} requer Alquimia {1} e Inteligência {2}
 <color=YELLOW>Requires <color=GREEN>Alchemy Proficiency</color>, Intellect {0}</color>
 = <color=YELLOW>Requer <color=GREEN>proficiência em Alquimia</color>, Inteligência {0}</color>
 Blueprint: Fishnet Trap
@@ -2144,7 +2152,7 @@ Fish oil
 Concentrated fish extract, great for wood insulation.
 = Extrato concentrado de peixe, ótimo para impermeabilizar madeira.
 Runic blueprint: Plan Totem
-= Projeto rúnico: Totem de Plantas
+= Projeto rúnico: Totem de Construção
 A runic blueprint used to build a totem that saves and restore buildings. Craft it in the Magic Crystal Table with a Runic Wooden Puppet, a Fir cone, some Topaz Gemstones and Wood.
 = Um projeto rúnico usado para construir um totem que salva e restaura construções. Crie-o na Mesa de Cristal Mágico com um Boneco Rúnico de Madeira, um cone de abeto, alguns Topázios brutos e madeira.
 Runic blueprint: Plateautem
@@ -4594,7 +4602,7 @@ A Rancher can craft saddles for Boars at skill 20, Wolves at 50, Lox at 65, Asks
 As a Rancher with 10 skill you can see the timer to hunger in creatures. At 20 skill, animals don't get afraid of you when taming and your presence increases taming speed and at 40 skill you see pregnancy information. From skill 50, offspring have a 5% chance to be born one level higher, 10% at skill 100.
 = Com Pecuária 10, você vê o tempo até a criatura sentir fome. Com 20, os animais não têm medo de você durante a doma e a sua presença a acelera. Com 40, você vê informações da gestação. A partir do 50, os filhotes têm 5% de chance de nascer um nível acima, 10% no nível 100.
 A Builder can build taller structures and, at level 30, craft the blueprint for a Plan Totem, which builds the planned pieces around it.
-= O Construtor pode erguer estruturas mais altas e, no nível 30, criar o projeto do Totem de Plantas, que constrói as peças planejadas ao redor dele.
+= O Construtor pode erguer estruturas mais altas e, no nível 30, criar o projeto do Totem de Construção, que constrói as peças planejadas ao redor dele.
 A Farmer can get extra crops and collect in the area at level 20, check crop timers at level 30, build a totem that takes care of their crops at level 30, and ignore biome restriction on crops at level 50. At level 50 they can also craft the blueprint for the Advanced Seed Totem, which covers a 12 x 12 m square.
 = O Fazendeiro pode ter colheitas extras e colher em área no nível 20, ver o tempo das plantas no 30, construir um totem que cuida da plantação no 30 e plantar em qualquer bioma no 50. No nível 50, também pode criar o projeto do Totem de Sementes Avançado, que cobre um quadrado de 12 x 12 m.
 A Miner can build a totem that levels the terrain at skill 30.
@@ -4603,8 +4611,8 @@ A Forager gets extra loot from collected berries, stones, wood, and flint on the
 = O Coletor recebe mais ao coletar frutas silvestres, pedras, madeira e sílex do chão. Depois do nível 25, também pode plantar arbustos, cogumelos e outras plantas silvestres. Extraia as sementes na mesa de preparação de alimentos.
 An Alchemist can use alchemist wands and other apparatus, as well as have a chance to duplicate the outcome of any potion recipe.
 = O Alquimista pode usar varinhas alquímicas e outros aparatos, além de ter chance de duplicar o resultado de qualquer receita de poção.
-A Chef gets better stats from their cooked food. At level 50, cooked food can be perfect, giving 10% extra speed for 3 minutes after eating.
-= O Cozinheiro faz comidas com atributos melhores. No nível 50, a comida pode sair perfeita e dar 10% de velocidade por 3 minutos a quem comer.
+A Chef gets better stats from their cooked food. At level 30, the food they put on a cooking station comes off by itself when it is ready. At level 50, cooked food can be perfect, giving 10% extra speed for 3 minutes after eating.
+= O Cozinheiro faz comidas com atributos melhores. No nível 30, a comida que ele põe para assar se solta sozinha quando fica pronta. No nível 50, a comida pode sair perfeita e dar 10% de velocidade por 3 minutos a quem comer.
 A Jeweler has up to 15% better chances to improve a gem, as well as socketing items.
 = O Joalheiro tem até 15% mais chance de melhorar uma gema e de abrir engastes em itens.
 A Lumberjack gets more from chopping trees, deals more damage, takes less damage from falling trees, and gets a bonus movement speed in forests. They can also build a ghost lumberyard that plants and chops trees for you at level 30.

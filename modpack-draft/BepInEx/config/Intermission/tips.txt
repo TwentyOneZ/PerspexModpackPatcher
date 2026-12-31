@@ -55,7 +55,7 @@ A Farmer can get extra crops and collect in the area at level 20, check crop tim
 A Miner can build a totem that levels the terrain at skill 30.
 A Forager gets extra loot from collected berries, stones, wood, and flint on the floor. They can also plant berries bushes, mushrooms and other pickables after level 25. Extract their seeds at food preparation table.
 An Alchemist can use alchemist wands and other apparatus, as well as have a chance to duplicate the outcome of any potion recipe.
-A Chef gets better stats from their cooked food. At level 50, cooked food can be perfect, giving 10% extra speed for 3 minutes after eating.
+A Chef gets better stats from their cooked food. At level 30, the food they put on a cooking station comes off by itself when it is ready. At level 50, cooked food can be perfect, giving 10% extra speed for 3 minutes after eating.
 A Jeweler has up to 15% better chances to improve a gem, as well as socketing items.
 A Lumberjack gets more from chopping trees, deals more damage, takes less damage from falling trees, and gets a bonus movement speed in forests. They can also build a ghost lumberyard that plants and chops trees for you at level 30.
 A Blacksmith can increase the effective level of their working stations, starting at level 10.

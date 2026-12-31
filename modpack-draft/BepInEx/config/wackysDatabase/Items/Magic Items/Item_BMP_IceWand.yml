@@ -5,7 +5,10 @@ m_description: >-
   $bmp_icewand_description
 
 
-  <color=YELLOW>Requires Intellect 8</color>
+  <color=YELLOW>Requires <color=GREEN>Alchemy Proficiency</color>, Intellect 8</color>
+
+
+  <color=YELLOW>Each level requires more Alchemy and Intellect.</color>
 clonePrefabName: 
 mockName: 
 customIcon: 
@@ -250,7 +253,7 @@ m_skillType: ElementalMagic
 m_animationState: OneHanded
 m_itemType: OneHandedWeapon
 m_toolTier: 1
-m_maxQuality: 5
+m_maxQuality: 8
 m_value: 0
 ConsumableStatusEffect: 
 AppendToolTip: 

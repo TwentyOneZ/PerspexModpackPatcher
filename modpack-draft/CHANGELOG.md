@@ -1,3 +1,21 @@
+<h3>Changelog 1.4.29</h3>
+<ul>
+<li><b>Duelist:</b> Seismic Slash damage now grows with Specializing, as its text already said and as Riposte does. It deals 75% of the previous damage with 0 points, the same with 50 and 125% with 100.</li>
+<li><b>Cooking:</b> from level 30 on, the food you put on a cooking station or oven comes off by itself when it is ready, so it no longer burns while you stay nearby. You still get the experience and the bonuses of your skill. Food from players below level 30 stays there until someone takes it.</li>
+<li><b>Crafting stations:</b> with your backpack open, the mouse wheel now scrolls the list of recipes instead of switching to nearby chests. With a chest open, the wheel still switches chests. The left and right arrow keys work as before.</li>
+<li><b>Magic:</b> three items now ask for the Intellect of the biome their materials come from (Mistlands): Flame Scepter 55 (was 8), Flame Staff 51 (was 21) and Thunder Staff 54 (was 26). The two staves deal more damage to match: Flame Staff 26 fire, +3 per level (was 20, +4), and Thunder Staff 28 lightning, +3 per level (was 20, +4).</li>
+<li><b>Jewelcrafting:</b> the skill now raises the success chance of cutting gems and adding sockets by up to 50% of the base chance at level 100 (was 15%). At level 100, a simple gem goes from 38% to 50% and the fifth socket from 46% to 60%; the first two sockets no longer fail.</li>
+<li><b>Lightning Staff:</b> it is now a Plains staff: 90 lightning damage, +4 per level (was 17, +2), Intellect 45 (was 21), made at the forge with 5 Thunderstones, 16 Black Metal, 20 Ancient Bark and 480 coins. For the early game there is the Eikthyrs Staff, which also breaks rocks.</li>
+<li><b>Alchemy:</b> the Flame, Ice, Lightning and Poison Wands are now only for alchemists. They go up to level 8 (was 5), one level for each biome from the Meadows to the Deep North, with materials of that biome, coins and, from level 3 on, brews of the same element. Each level also requires more Alchemy (1, 5, 10, 20, 30, 40, 50, 60) and Intellect (8, 21, 29, 39, 47, 54, 70, 90), to upgrade and to equip. This also counts for the wands you already have.</li>
+<li><b>Poison Wand:</b> 14 poison damage per level (was 20).</li>
+<li><b>Odins Wizard Hat:</b> 20% more damage with those four wands.</li>
+<li><b>Odins Warlock Hat:</b> 25% more healing with the Staff of Healing, for everyone it heals.</li>
+<li><b>Build menu:</b> the pieces for custom ships and custom land vehicles (hulls, masts, rudders, cannons, rams, power) no longer fill the Hammer of players who cannot use them. They appear once you have crafted or held a Custom Ship or Custom Land Vehicle blueprint. To let a friend help you build, hand them the blueprint once. Piers, rope ladder, portholes and dirt floors are still there for everyone, and nothing already built changes.</li>
+<li><b>Cartography table:</b> everyone can now read the map from it (it needed Exploration 40) and record their own (it needed Exploration 20). Recording adds to what is already there. The blueprint still needs Exploration 30.</li>
+<li><b>Mysterious Wanderer:</b> no longer trades the Custom Ship blueprint. Only a Sailor with level 80 can make it, just as only an Explorer with level 80 can make the land vehicle one. They can still give or sell it to anyone. The Small, Medium and Big Ship blueprints are still available from the Wanderer.</li>
+<li><b>Mysterious Wanderer:</b> new mission for the Cartography Table blueprint: 15 Skeleton Trophies and 5000 coins. Three totem missions ask for other trophies, still with 5000 coins: Plan Totem 30 Greydwarf (was 20), Seed Totem 15 Greydwarf Shaman (was 20 Greydwarf Brute) and Plateautem 15 Greydwarf Brute (was 20 Skeleton). The Lumberyard is unchanged.</li>
+<li><b>Brazilian Portuguese:</b> the Plan Totem is now called "Totem de Construção", so nobody takes it for a farming totem.</li>
+</ul>
 <h3>Changelog 1.4.28</h3>
 <ul>
 <li><b>Faster loading:</b> the game takes less time to reach the main menu and to enter a world. Seven mods no longer read their texts again 13 times whenever the game loads a language; in our tests this saved about 45 seconds or more in total. The texts are the same.</li>

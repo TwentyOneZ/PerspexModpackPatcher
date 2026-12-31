@@ -8118,6 +8118,8 @@ $custompiece_zombiedeerhead
 = Cabeça de Cervo Zumbi
 
 # --- PlanBuild ---
+$piece_plan_totem
+= Totem de Construção
 $piece_plan_totem_container
 = Recipiente
 $piece_plan_totem_missing

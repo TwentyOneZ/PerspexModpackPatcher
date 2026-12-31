@@ -1435,7 +1435,7 @@
 - PrefabName: BMP_FlameScepter
   Requirements:
   - Skill: Intellect
-    Level: 8
+    Level: 55
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -1443,7 +1443,7 @@
 - PrefabName: BMP_FlameStaff
   Requirements:
   - Skill: Intellect
-    Level: 21
+    Level: 51
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -1455,6 +1455,12 @@
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
+    ExhibitionName: 
+  - Skill: Alchemy
+    Level: 1
+    BlockCraft: true
+    BlockEquip: true
+    EpicMMO: false
     ExhibitionName: 
 - PrefabName: BMP_FrostArm
   Requirements:
@@ -1504,6 +1510,12 @@
     BlockEquip: true
     EpicMMO: true
     ExhibitionName: 
+  - Skill: Alchemy
+    Level: 1
+    BlockCraft: true
+    BlockEquip: true
+    EpicMMO: false
+    ExhibitionName: 
 - PrefabName: BMP_LightBelt
   Requirements:
   - Skill: Level
@@ -1523,7 +1535,7 @@
 - PrefabName: BMP_LightningStaff
   Requirements:
   - Skill: Intellect
-    Level: 21
+    Level: 45
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -1535,6 +1547,12 @@
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
+    ExhibitionName: 
+  - Skill: Alchemy
+    Level: 1
+    BlockCraft: true
+    BlockEquip: true
+    EpicMMO: false
     ExhibitionName: 
 - PrefabName: BMP_ModersInheritence
   Requirements:
@@ -1584,6 +1602,12 @@
     BlockEquip: true
     EpicMMO: true
     ExhibitionName: 
+  - Skill: Alchemy
+    Level: 1
+    BlockCraft: true
+    BlockEquip: true
+    EpicMMO: false
+    ExhibitionName: 
 - PrefabName: BMP_SeekerBruteTotem
   Requirements:
   - Skill: Intellect
@@ -1611,7 +1635,7 @@
 - PrefabName: BMP_ThunderStaff
   Requirements:
   - Skill: Intellect
-    Level: 26
+    Level: 54
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true

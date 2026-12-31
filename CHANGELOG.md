@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.44 — 2026-12-31
+
+- Duelist: Seismic Slash damage now scales with Specializing, as its text already said and as Riposte does: from 75% with 0 points to 125% with 100. With 50 points it is the same as before. It used the weapon and Discipline only.
+- Cooking 30: food leaves the cooking station by itself when it is ready. It counts for the player who put it there, who must be nearby, and keeps their quality and experience. Food of other players stays until taken, and burnt food too. AutomaticFuel's AutoPopCookedFood stays off: it releases everybody's food and names no cook.
+- Mouse wheel at crafting stations: CycleChests no longer takes the open backpack for a chest, so the wheel scrolls the station's recipes instead of opening nearby chests. The arrow keys still go from the backpack to the chests, and the wheel still cycles when a chest is open.
+- Alchemist magic (`AlchemistMagicPatch.cs`): the four MagicPlugin wands ask for more Alchemy and Intellect at each of their 8 levels, to upgrade and to equip; ItemRequiresSkillLevel only holds the requirement of level 1. Odins Wizard Hat gives them 20% more damage. Odins Warlock Hat makes the Staff of Healing heal 25% more: the caster marks the hit, and the healed player's game applies it.
+- Build menu (`VehicleBuildMenuPatch.cs`): the ValheimRAFT pieces for custom ships and land vehicles are listed in the Hammer and in PlanBuild's plan hammer only for players who have ever held the Custom Ship or Custom Land Vehicle blueprint. Piers, rope ladder, portholes and dirt floors stay visible to everyone. Building without cost still shows everything, and the Vehicle Hammer is unchanged.
+- Cartography table: everyone can read it (it needed Exploration 40) and record on it (it needed Exploration 20). The two locks were in `ExplorationPatch.cs`; the Exploration mod's own levels are already 0.
+- Brazilian Portuguese: the Plan Totem is "Totem de Construção" everywhere. It had two names, and one of them read as a totem for plants.
+
 ## 0.2.43 — 2026-12-31
 
 - Faster start: seven mods (Jewelcrafting, Marketplace, Sailing, AutomaticFuel, MountUpRestored, VikingBanners and VikingSails) searched the whole BepInEx folder and read their texts again after each of the 13 language files. They now do it for the first and the last file only. The texts are the same.

@@ -5,7 +5,7 @@ m_description: >-
   $bmp_thunderstaff_description
 
 
-  <color=YELLOW>Requires Intellect 26</color>
+  <color=YELLOW>Requires Intellect 54</color>
 clonePrefabName: 
 mockName: 
 customIcon: 
@@ -200,7 +200,7 @@ Damage:
   Damage: 0
   Fire: 0
   Frost: 0
-  Lightning: 20
+  Lightning: 28
   Pickaxe: 0
   Pierce: 0
   Poison: 0
@@ -212,7 +212,7 @@ Damage_Per_Level:
   Damage: 0
   Fire: 0
   Frost: 0
-  Lightning: 4
+  Lightning: 3
   Pickaxe: 0
   Pierce: 0
   Poison: 0

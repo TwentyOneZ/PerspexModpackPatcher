@@ -5,6 +5,9 @@ m_description: >-
   $pp_odins_wizard_hat_description
 
 
+  <color=orange>+20% damage with the Flame, Ice, Lightning and Poison Wands.</color>
+
+
   <color=YELLOW>Requires <color=GREEN>Alchemy Proficiency</color>, Intellect 46</color>
 clonePrefabName: 
 mockName: 

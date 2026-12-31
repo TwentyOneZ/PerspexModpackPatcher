@@ -5,6 +5,9 @@ m_description: >-
   $pp_odins_warlock_hat_description
 
 
+  <color=orange>+25% healing with the Staff of Healing.</color>
+
+
   <color=YELLOW>Requires <color=GREEN>Alchemy Proficiency</color>, Intellect 40</color>
 clonePrefabName: 
 mockName: 
