@@ -2,7 +2,7 @@ name: forge_cart
 piecehammer: Hammer
 m_name: $piece_forge $tool_cart
 sizeMultiplier: 1
-m_description: $piece_forge_cart_description
+m_description: A forge on wheels. Pull it to wherever you need to work metal.
 customIcon: 
 clonePrefabName: 
 material: 

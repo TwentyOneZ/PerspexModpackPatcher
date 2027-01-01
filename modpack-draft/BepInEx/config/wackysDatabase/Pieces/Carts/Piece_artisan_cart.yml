@@ -2,7 +2,7 @@ name: artisan_cart
 piecehammer: Hammer
 m_name: $piece_artisanstation $tool_cart
 sizeMultiplier: 1
-m_description: ''
+m_description: An artisan table on wheels. Pull it to wherever you need it.
 customIcon: 
 clonePrefabName: 
 material: 

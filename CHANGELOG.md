@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.2.51 — 2026-12-31
+
+- Bosses (`BossArmorPatch.cs`): a boss with two or more armor pieces in its drops always gives one random piece, plus one for each star. The chances in the Drop That config are no longer used for them. Each piece used to be rolled on its own.
+
+## 0.2.50 — 2026-12-31
+
+- LootBox (`LootBoxArmorPatch.cs`): the armor pieces of a box are now a single roll, so a box gives one piece at most. The sum of their chances is the chance of getting one. Each piece used to be rolled on its own. Made for LootBox 1.2.1.
+
+## 0.2.49 — 2026-12-31
+
+- The profession panel is now fully in Brazilian Portuguese: title, summary, buttons, descriptions and tooltips.
+- Brazilian Portuguese for Computer Traps: kits, traps, tooltips, messages, the Trap Workbench and its BenchUp tab.
+- Brazilian Portuguese for Balrond's Shipyard (items, pieces, crosshair texts and messages) and for the mods' categories in the build menu.
+- Build menu (`HammerCategoryPatch.cs`): categories of different mods with the same name are shown as one, and the mods' categories are sorted by name.
+- Queen's portal (`QueenPortalPatch.cs`): allows what the Black Marble Portal allows plus black metal, instead of everything. Stone Portal only has an all-or-none setting, so the portal gets the Advanced Portals component.
+- Brazilian Portuguese for the Queen's portal and the Lesser and Supreme Translocator Crystals.
+- Brazilian Portuguese for the Fisherman Joe mission Joe's Homemade Bait.
+- AutomaticFuel (`AutomaticFuelPatch.cs`): torches, fires and shield generators are refueled only by the game that runs them. Requests from far away reached nobody, and Fire's Ghetto Networking kept giving the fuel back at the player's position.
+- Sleep (`NightVetoPatch.cs`, `NightCountdown.cs`): once enough players are in bed, everyone sees a 10 second countdown before the night is skipped. Holding Backspace for half a second (`Sleep/StopNightKey`), or typing `/noite` in the chat, stops it for 30 seconds, up to 3 times per player each night. No window opens. The night is skipped at once when everyone who is not AFK is in bed.
+- Group invitations and Translocation requests (`KeyPrompts.cs`, `GroupInvitePatch.cs`): shown as a text instead of a window, for 30 seconds. Hold Home to accept or Backspace to decline (`Requests/AcceptKey`, `Requests/DeclineKey`). Translocation used to wait 15 seconds. During the night countdown, Backspace only answers the countdown.
+- The night countdown and these requests are drawn in the upper middle of the screen by `ScreenText.cs`, because WiresNotificationOverhaul moves the game's center messages to the corner.
+
 ## 0.2.48 — 2026-12-31
 
 - Valkyrie: Shield Release hit twice every enemy standing where its two areas overlap, about 3m to 4.5m ahead. Each enemy is now hit once. Its coefficient goes from 0.5 to 0.35 per charge.

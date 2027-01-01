@@ -17,6 +17,8 @@ internal static class LegendsTranslocationPatch
     private const string RpcCommit = "Perspex.Translocation.Commit";
     private const string RpcResult = "Perspex.Translocation.Result";
     private const string RpcCancel = "Perspex.Translocation.Cancel";
+    // The other player has KeyPrompts.Seconds to answer; the rest is for the messages to arrive.
+    private const float RequestSeconds = KeyPrompts.Seconds + 5f;
     private const string Disconnected = "The other player disconnected.";
     private const string Unconfirmed = "could not confirm the destination";
     private static readonly int Mask = LayerMask.GetMask("Default", "static_solid", "Default_small", "piece", "piece_nonsolid", "vehicle", "character", "character_net");
@@ -91,6 +93,7 @@ internal static class LegendsTranslocationPatch
             current = __instance;
             pending = null;
             arriving = false;
+            foreach (var id in Incoming.Keys) KeyPrompts.Remove(id);
             Incoming.Clear();
             Seen.Clear();
             CloseMenu();
@@ -109,9 +112,15 @@ internal static class LegendsTranslocationPatch
         if (pending != null && (Time.realtimeSinceStartup >= pending.Deadline || !Online(pending.Peer)))
             Cancel(Online(pending.Peer) ? $"{Name(pending.Peer)} did not answer in time." : Disconnected);
         foreach (var key in Incoming.Where(pair => Time.realtimeSinceStartup >= pair.Value.Deadline || !Online(pair.Value.Peer))
-                     .Select(pair => pair.Key).ToArray()) Incoming.Remove(key);
+                     .Select(pair => pair.Key).ToArray()) Forget(key);
         foreach (var key in Seen.Where(pair => Time.realtimeSinceStartup - pair.Value > 60f)
                      .Select(pair => pair.Key).ToArray()) Seen.Remove(key);
+    }
+
+    private static void Forget(string id)
+    {
+        Incoming.Remove(id);
+        KeyPrompts.Remove(id);
     }
 
     private static void BlockInput(ref bool __result)
@@ -191,7 +200,7 @@ internal static class LegendsTranslocationPatch
         if (!Valid(player, true, out var reason) || !CanPay(player, out reason)) { Message(reason); return; }
         if (!summon && Restricted(player) is { } restricted) { Message($"You {restricted}."); return; }
         pending = new Request { Id = Guid.NewGuid().ToString("N"), Peer = peer,
-            Deadline = Time.realtimeSinceStartup + 15f, Summon = summon, Start = player.transform.position };
+            Deadline = Time.realtimeSinceStartup + RequestSeconds, Summon = summon, Start = player.transform.position };
         var package = new ZPackage();
         package.Write(pending.Id);
         package.Write(summon);
@@ -212,20 +221,25 @@ internal static class LegendsTranslocationPatch
             Seen.ContainsKey(id)) return;
         Seen[id] = Time.realtimeSinceStartup;
         var problem = Unavailable(player, false) ??
-            (Incoming.Values.Any(r => r.Peer == sender) ? "has not answered your previous request yet" :
-             !UnifiedPopup.IsAvailable() ? "cannot answer right now" : null);
+            (Incoming.Values.Any(r => r.Peer == sender) ? "has not answered your previous request yet" : null);
         if (problem != null)
         {
             Reply(sender, id, false, Vector3.zero, Vector3.zero, Quaternion.identity, problem);
             return;
         }
-        Incoming[id] = new Request { Id = id, Peer = sender, Deadline = Time.realtimeSinceStartup + 15f,
+        Incoming[id] = new Request { Id = id, Peer = sender, Deadline = Time.realtimeSinceStartup + RequestSeconds,
             Summon = summon, Start = start };
         var prompt = summon ? $"{Name(sender)} wants to teleport you to them. Accept?" :
             $"{Name(sender)} wants to teleport to you. Accept?";
-        UnifiedPopup.Push(new YesNoPopup(TranslationPatch.Text("Translocation"), TranslationPatch.Text(prompt),
-            () => { UnifiedPopup.Pop(); Answer(id, true); },
-            () => { UnifiedPopup.Pop(); Answer(id, false); }, localizeText: false, coverBackground: true));
+        KeyPrompts.Ask(id, TranslationPatch.Text(prompt), () => Answer(id, true), () => Answer(id, false), () => Expire(id));
+    }
+
+    private static void Expire(string id)
+    {
+        if (!Incoming.TryGetValue(id, out var request)) return;
+        Incoming.Remove(id);
+        Reply(request.Peer, id, false, Vector3.zero, Vector3.zero, Quaternion.identity, "did not answer in time");
+        Message("That Translocation request expired or was cancelled.");
     }
 
     private static void Answer(string id, bool accept)
@@ -364,7 +378,7 @@ internal static class LegendsTranslocationPatch
     private static void ReceiveCancel(long sender, ZPackage package)
     {
         var id = package.ReadString();
-        if (Incoming.TryGetValue(id, out var request) && request.Peer == sender) Incoming.Remove(id);
+        if (Incoming.TryGetValue(id, out var request) && request.Peer == sender) Forget(id);
     }
 
     private static void Cast(Player player)

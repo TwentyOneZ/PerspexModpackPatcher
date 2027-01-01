@@ -8466,3 +8466,49 @@ $gui_selection_clear
 = Limpar
 $gui_selection_cancel
 = Cancelar
+
+# --- CraftyCarts: descriptions the mod never defined ---
+$piece_workbench_cart_description
+= Uma bancada sobre rodas. Puxe-a até onde você estiver construindo.
+$piece_forge_cart_description
+= Uma forja sobre rodas. Puxe-a até onde você precisar trabalhar o metal.
+$piece_stone_cart_description
+= Um talhador de pedras sobre rodas. Puxe-o até onde você for construir com pedra.
+
+# --- Build menu categories (HammerCategoryPatch.cs) ---
+$HammerCategory.CrystalLights
+= Luzes de Cristal
+$HammerCategory.Amenities
+= Comodidades
+$HammerCategory.Decor
+= Decoração
+$HammerCategory.Kitchen
+= Cozinha
+$HammerCategory.Sculptures
+= Esculturas
+$HammerCategory.Structure
+= Estruturas
+$HammerCategory.CraftyCarts
+= Carrinhos
+$HammerCategory.VALKEACrafting
+= VALKEA
+$HammerCategory.OOD
+= Som e Vídeo
+$HammerCategory.InventoryPatchDetectorVehicles
+= Veículos
+$HammerCategory.Vehicles
+= Veículos
+$HammerCategory.SimpleElevators
+= Elevadores
+$HammerCategory.Hull
+= Casco
+$HammerCategory.Propulsion
+= Propulsão
+$HammerCategory.Power
+= Energia
+$HammerCategory.Tools
+= Ferramentas
+$HammerCategory.OdinShip
+= Navios
+$HammerCategory.Deprecated
+= Obsoletos

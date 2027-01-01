@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.48")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.51")]
 [BepInDependency(MarketplaceQuestPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
@@ -20,6 +20,7 @@ public sealed class Patcher : BaseUnityPlugin
 {
     private Harmony harmony;
     private Action syncLegends;
+    private bool nightVeto;
     internal static ConfigEntry<bool> RequireResting;
     internal static ConfigEntry<bool> AllowTargeted;
     internal static ConfigEntry<bool> AllowRestricted;
@@ -41,13 +42,15 @@ public sealed class Patcher : BaseUnityPlugin
         ExplorationPatch.Configure(Config);
         LegendsMageFrostPatch.Configure(Config);
         GroupCoinSharePatch.Configure(Config);
+        NightVetoPatch.Configure(Config);
+        KeyPrompts.Configure(Config);
         HotbarDiagnostics.Configure(Config, Logger);
         harmony = new Harmony("twentyonez.perspex.patcher");
         foreach (var type in AccessTools.GetTypesFromAssembly(typeof(Patcher).Assembly))
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.48 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.51 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -58,6 +61,8 @@ public sealed class Patcher : BaseUnityPlugin
         Install("Language loading", () => Logger.LogInfo($"Repeated text loading skipped for {LocalizationSpeedPatch.Install(harmony)} mods."));
         Install("Translations", () => TranslationPatch.Install(harmony));
         Install("Rail panel translations", () => RailTranslationPatch.Install(harmony));
+        Install("Build menu categories", () => HammerCategoryPatch.Install(harmony));
+        Install("Trap translations", () => TrapTranslationPatch.Install(harmony));
         ExplorationPatch.RemoveConflictingPatches(harmony);
         var loaded = AppDomain.CurrentDomain.GetAssemblies().Select(assembly => assembly.GetName().Name).ToArray();
         if (AccessTools.TypeByName("MyriadJewels.HerbPlantableFix") != null &&
@@ -169,10 +174,21 @@ public sealed class Patcher : BaseUnityPlugin
         }
         if (loaded.Contains("ValheimVehicles"))
             Install("Vehicle pieces in the build menu", () => VehicleBuildMenuPatch.Install(harmony));
+        if (loaded.Contains("AdvancedPortals") && loaded.Contains("StonePortal"))
+            Install("Queen's portal", () => QueenPortalPatch.Install(harmony));
+        if (loaded.Contains("AutomaticFuel"))
+            Install("Automatic fuel", () => AutomaticFuelPatch.Install(harmony));
+        Install("Boss armor", () => BossArmorPatch.Install(harmony));
+        if (loaded.Contains("LootBox"))
+            Install("Loot box armor", () => LootBoxArmorPatch.Install(harmony));
         if (loaded.Contains("Groups"))
+        {
             Install("Party coin sharing", () => GroupCoinSharePatch.Install(harmony));
+            Install("Group invitations", () => GroupInvitePatch.Install(harmony));
+        }
         if (loaded.Contains("NoAFKEvents"))
             Install("AFK players and sleep", () => SleepPatch.Install(harmony));
+        nightVeto = Install("Night countdown", () => NightVetoPatch.Install(harmony));
         if (loaded.Contains("SeedTotem"))
             Install("Advanced Seed Totem", () => SeedTotemPatch.Install(harmony));
         if (loaded.Contains("Ranching"))
@@ -239,6 +255,9 @@ public sealed class Patcher : BaseUnityPlugin
     private void Update()
     {
         syncLegends?.Invoke();
+        if (nightVeto) NightVetoPatch.Update();
+        KeyPrompts.Update();
+        ScreenText.Draw(NightVetoPatch.Text, KeyPrompts.Text);
         if (!Input.GetKeyDown(KeyCode.P)) return;
         var player = Player.m_localPlayer;
         var bed = player?.GetHoverObject()?.GetComponentInParent<Bed>();

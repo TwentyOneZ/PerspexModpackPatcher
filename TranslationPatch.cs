@@ -121,6 +121,13 @@ internal static class TranslationPatch
 
     private static void AfterTip(ref string __0) => __0 = Text(__0);
 
+    // Texts with a name of their own in the translation file, for words too common to translate everywhere.
+    internal static bool TryKey(string key, out string text)
+    {
+        text = null;
+        return active && table.TryKey(key, out text);
+    }
+
     // For texts the patcher writes to the screen without the game's Localize.
     internal static string Text(string text) => active ? table.Text(text) : text;
 

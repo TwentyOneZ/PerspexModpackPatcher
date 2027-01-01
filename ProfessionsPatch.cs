@@ -20,6 +20,7 @@ internal static class ProfessionsPatch
     private static readonly FieldInfo Elements = AccessTools.Field(Mod, "professionPanelElements");
     private static readonly FieldInfo Panel = AccessTools.Field(Mod, "professionPanelInstance");
     private static readonly FieldInfo Stations = AccessTools.Field(typeof(Player), "m_knownStations");
+    private static readonly FieldInfo Descriptions = AccessTools.Field(Mod, "professionDescriptions");
     private static readonly MethodInfo Refresh = AccessTools.Method(Mod, "UpdateSelectPanelSelections");
     private static readonly MethodInfo SkillType = AccessTools.Method(Mod, "fromProfession");
     private static readonly MethodInfo GetSkill = AccessTools.Method(typeof(Skills), "GetSkill");
@@ -38,11 +39,13 @@ internal static class ProfessionsPatch
             foreach (var type in callback)
                 if (type.Name.Contains("DisplayClass0_2"))
                     click = AccessTools.Method(type, "<Postfix>b__0");
-        if (click == null || Maximum == null || Reset == null || Elements == null || Panel == null || Stations == null || Refresh == null || SkillType == null || GetSkill == null || SkillLevel == null)
+        if (click == null || Maximum == null || Reset == null || Elements == null || Panel == null || Descriptions == null || Stations == null || Refresh == null || SkillType == null || GetSkill == null || SkillLevel == null)
             throw new MissingMemberException("Professions 1.4.7 selection target changed; trophy patch not installed.");
         harmony.Patch(click, prefix: new HarmonyMethod(typeof(ProfessionsPatch), nameof(BeforeClick)),
             postfix: new HarmonyMethod(typeof(ProfessionsPatch), nameof(AfterClick)));
         harmony.Patch(Refresh, postfix: new HarmonyMethod(typeof(ProfessionsPatch), nameof(AfterRefresh)));
+        harmony.Patch(AccessTools.Method(typeof(ProfessionPanel), nameof(ProfessionPanel.Awake)),
+            postfix: new HarmonyMethod(typeof(ProfessionsPatch), nameof(AfterPanelAwake)));
         foreach (Professions.Professions.Profession profession in Enum.GetValues(typeof(Professions.Professions.Profession)))
             ProfessionSkills[(Skills.SkillType)SkillType.Invoke(null, new object[] { profession })] = profession;
         harmony.Patch(AccessTools.Method(typeof(Skills), "RaiseSkill"),
@@ -151,6 +154,10 @@ internal static class ProfessionsPatch
         }
     }
 
+    // The panel writes its texts without the game's Localize, so they are translated here and in AfterRefresh.
+    private static void AfterPanelAwake(ProfessionPanel __instance) =>
+        __instance.header.text = TranslationPatch.Text("Select Profession");
+
     private static void AfterRefresh()
     {
         var player = Player.m_localPlayer;
@@ -160,6 +167,7 @@ internal static class ProfessionsPatch
         var active = Helper.getActiveProfessions();
         var inactive = Helper.getInactiveProfessions();
         var elements = (Dictionary<Professions.Professions.Profession, GameObject>)Elements.GetValue(null);
+        var descriptions = (Dictionary<Professions.Professions.Profession, string>)Descriptions.GetValue(null);
         foreach (var pair in elements)
         {
             var element = pair.Value.GetComponent<Skill_Element>();
@@ -169,8 +177,10 @@ internal static class ProfessionsPatch
             if (!selected && active.Count >= allowed)
             {
                 element.Select.interactable = true;
-                element.buttontxt.text = TranslationPatch.Text("Unlock");
+                element.buttontxt.text = "Unlock";
             }
+            element.buttontxt.text = TranslationPatch.Text(element.buttontxt.text);
+            if (descriptions.TryGetValue(pair.Key, out var description)) element.m_desc.text = TranslationPatch.Text(description);
             element.m_Title.text = LevelSuffix.Replace(element.m_Title.text, "");
             var skill = (Skills.SkillType)SkillType.Invoke(null, new object[] { pair.Key });
             var level = selected ? player.GetSkills().GetSkillLevel(skill) : inactive.TryGetValue(pair.Key, out var saved) ? saved : 0f;
@@ -184,7 +194,7 @@ internal static class ProfessionsPatch
         if (suffixStart >= 0) text = text.Substring(0, suffixStart);
         text = SelectionCount.Replace(text, $" / {allowed} professions selected.");
         var label = ((ConfigEntry<Professions.Professions.Toggle>)Reset.GetValue(null)).Value == Professions.Professions.Toggle.On ? "50%" : "100%";
-        panel.description.text = text + trophy + Cost(allowed) + " " + TranslationPatch.Text("unlocks another profession.") + "\n" +
+        panel.description.text = TranslationPatch.Text(text) + trophy + Cost(allowed) + " " + TranslationPatch.Text("unlocks another profession.") + "\n" +
             TranslationPatch.Text($"Relearn at {label} of your previous level.");
     }
 

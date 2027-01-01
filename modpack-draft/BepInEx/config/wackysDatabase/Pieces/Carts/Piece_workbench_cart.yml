@@ -2,7 +2,7 @@ name: workbench_cart
 piecehammer: Hammer
 m_name: $piece_workbench $tool_cart
 sizeMultiplier: 1
-m_description: $piece_workbench_cart_description
+m_description: A workbench on wheels. Pull it to wherever you are building.
 customIcon: 
 clonePrefabName: 
 material: 

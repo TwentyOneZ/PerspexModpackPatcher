@@ -1,0 +1,8 @@
+name: TranslocatorCrystalSupreme
+original: wind_essence
+overwrite: false
+changes:
+  colors:
+    _Color: [2.0, 1.35, 0.35, 1]
+  floats: {}
+  textures: {}

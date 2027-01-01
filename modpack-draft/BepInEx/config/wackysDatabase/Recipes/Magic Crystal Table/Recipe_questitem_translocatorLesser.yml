@@ -1,0 +1,13 @@
+name: questitem_translocatorLesser
+clonePrefabName: questitem_translocatorLesser
+craftingStation: $custom_sky_forge
+minStationLevel: 2
+maxStationLevelCap: 
+repairStation: 
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- Uncut_Green_Stone:1:1:True
+- Thunderstone:1:1:True
+- YmirRemains:1:1:True

@@ -1,3 +1,35 @@
+<h3>Changelog 1.4.36</h3>
+<ul>
+<li><b>Bosses:</b> Eikthyr, The Elder, Bonemass, Moder, Yagluth and The Queen now always drop one random piece of their armor set, plus one more random piece for each star. Before, each piece had a 20% chance, so a boss could drop none.</li>
+</ul>
+<h3>Changelog 1.4.35</h3>
+<ul>
+<li><b>Treasure boxes of the Mysterious Wanderer:</b> a box no longer gives several armor pieces at once.
+<ul>
+<li>Boss Treasure (Meadows to Mistlands): always gives exactly one random piece of the set.</li>
+<li>High and Lower Treasure (Meadows to Mistlands): give one piece at most. The chance of each piece is the same as before.</li>
+</ul>
+</li>
+</ul>
+<h3>Changelog 1.4.34</h3>
+<ul>
+<li><b>Brazilian Portuguese:</b> the profession menu is now fully translated, and so are the traps of Computer Traps: kits, tooltips, messages and the Trap Workbench. The items of Balrond's Shipyard and the hammer categories added by mods are translated too.</li>
+<li><b>Hammer:</b> categories that appeared twice are now one, and the ones added by mods are in alphabetical order.</li>
+<li><b>Crafty Carts:</b> the crafting carts now have a description. Three of them showed an internal name instead.</li>
+<li><b>Portals:</b> each boss now unlocks the metals of the previous biome, all the way to the end.
+<ul>
+<li>The Black Marble Portal (Yagluth) also carries dragon eggs.</li>
+<li>The Queen's portal, now shown with its own name in the hammer, carries metals up to black metal. It used to carry everything. Portals already built follow the new rule.</li>
+<li>The Ashlands stone portal still carries everything, but it is now the last one: it needs the gem of Kall Fimbulbringer, 30 Grausten, 14 Shattered Onyx, 2 Flametal and a Supreme Translocator Crystal. The ones already built keep working.</li>
+</ul>
+</li>
+<li><b>Translocator crystals:</b> two new ones, made in the Magic Crystal Table, so that each improved portal has its own: Lesser (green, for the Obsidian Portal, which used the Weak one) and Supreme (golden, for the stone portal).</li>
+<li><b>Boss gems:</b> the gem of Kall Fimbulbringer can now be made in the Magic Crystal Table with 3 Sacrificial Blood and 1 Uncut Onyx.</li>
+<li><b>Torches and fires:</b> Resin no longer keeps appearing at your feet when a torch that needs fuel is far away. Torches are still refueled automatically when someone is near.</li>
+<li><b>Sleep:</b> when half of the players are in bed, everyone now sees a 10 second countdown before the night passes. Hold Backspace (or type /noite in the chat) to stop it for 30 seconds, up to 3 times per night each. No window opens, so it is safe to do in combat. If everyone is in bed, the night passes right away. The key can be changed in the patcher's config.</li>
+<li><b>Group invitations and Translocation requests:</b> they no longer open a window in the middle of a fight. A text appears for 30 seconds: hold Home to accept or Backspace to decline. Without an answer, the request expires. Both keys can be changed in the patcher's config.</li>
+<li><b>Fisherman Joe:</b> new repeatable mission, Joe's Homemade Bait: bring 5 Neck Tails and 5 Raspberries and get 20 Fishing Bait. Now you can fish before finding Haldor.</li>
+</ul>
 <h3>Changelog 1.4.33</h3>
 <ul>
 <li><b>Metavoker:</b> Translocation now spends 7 minutes of your Rested effect (was 10). Intellect and Evocation lower it by up to 30% each, to 2 minutes and 48 seconds with both at 100.</li>

@@ -1,0 +1,8 @@
+name: TranslocatorCrystalLesser
+original: wind_essence
+overwrite: false
+changes:
+  colors:
+    _Color: [0.55, 1.8, 0.6, 1]
+  floats: {}
+  textures: {}

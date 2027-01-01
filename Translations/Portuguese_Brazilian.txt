@@ -718,8 +718,6 @@ You could not teleport: the Metavoker moved more than 40 m.
 = {0} já está se teleportando.
 {0} has not answered your previous request yet.
 = {0} ainda não respondeu ao seu pedido anterior.
-{0} cannot answer right now.
-= {0} não pode responder agora.
 {0} answered too late.
 = {0} respondeu tarde demais.
 {0} cannot receive anyone here: no safe space nearby.
@@ -2029,6 +2027,10 @@ Joe's Spare Rod
 = A vara reserva do Joe
 Those Necks broke my spare fishing rod. Bring me the head of one of them and the materials for the repair, and I'll pass the rod on to you.
 = Esses lagartos quebraram minha vara de pescar reserva. Me traga a cabeça de um deles e o material do conserto que passo ela pra você.
+Joe's Homemade Bait
+= A isca caseira do Joe
+No merchant around? Then we make our own bait! Bring me neck tails and raspberries, and I'll mix a fresh batch of fishing bait for you. <color=orange>[Can be repeated]</color>
+= Nenhum mercador por perto? Então a gente faz a própria isca! Me traga rabos de lagarto e framboesas que eu preparo uma leva fresquinha de iscas de pesca para você. <color=orange>[Pode ser repetida]</color>
 Perch Fishies
 = Peixinhos: Perca
 Now that you have a fishing rod its time to start with something easy, Perch! <color=orange>[Only level 1 fish are accepted]</color>
@@ -2159,6 +2161,14 @@ Translocator Crystal
 = Cristal Translocador
 A translocator crystal that could be used to build an improved portal.
 = Um cristal translocador que pode ser usado para construir um portal melhorado.
+Lesser Translocator Crystal
+= Cristal Translocador Menor
+A lesser translocator crystal that could be used to build an improved portal.
+= Um cristal translocador menor que pode ser usado para construir um portal melhorado.
+Supreme Translocator Crystal
+= Cristal Translocador Supremo
+A supreme translocator crystal that could be used to build an improved portal.
+= Um cristal translocador supremo que pode ser usado para construir um portal melhorado.
 Powerful Translocator Crystal
 = Cristal Translocador Poderoso
 A powerful translocator crystal that could be used to build an improved portal.
@@ -2275,8 +2285,12 @@ Ancient Portal
 = Portal Antigo
 {0} Can Teleport: (Copper, CopperOre, CopperScrap, Tin, TinOre, Bronze)
 = {0} Pode teleportar: (cobre, estanho, seus minérios e sucata, e bronze)
-{0} Can Teleport: (Silver, SilverOre, Iron, IronScrap, Copper, CopperOre, CopperScrap, Tin, TinOre, Bronze)
-= {0} Pode teleportar: (prata, ferro, cobre, estanho, seus minérios e sucata, e bronze)
+{0} Can Teleport: (Silver, SilverOre, DragonEgg, Iron, IronScrap, Copper, CopperOre, CopperScrap, Tin, TinOre, Bronze)
+= {0} Pode teleportar: (prata, ferro, cobre, estanho, seus minérios e sucata, bronze e ovo de dragão)
+Queen's Portal
+= Portal da Rainha
+{0} Can Teleport: (BlackMetal, BlackMetalScrap, Silver, SilverOre, DragonEgg, Iron, IronScrap, Copper, CopperOre, CopperScrap, Tin, TinOre, Bronze)
+= {0} Pode teleportar: (metal negro, prata, ferro, cobre, estanho, seus minérios e sucata, bronze e ovo de dragão)
 {0} Can Teleport: (Iron, IronScrap, Copper, CopperOre, CopperScrap, Tin, TinOre, Bronze)
 = {0} Pode teleportar: (ferro, cobre, estanho, seus minérios e sucata, e bronze)
 Shipyard
@@ -4228,6 +4242,56 @@ You cannot perform this action, because you are not a jeweler.
 You cannot perform this action, because you are not a forager.
 = Você não pode fazer isso porque não tem a profissão de Coleta.
 
+# The profession panel
+Select Profession
+= Escolha sua profissão
+You have {0} / {1} professions selected.
+= Você tem {0} / {1} profissões escolhidas.
+You are allowed to change your professions.
+= Você pode trocar de profissão.
+You are not allowed to change your professions.
+= Você não pode trocar de profissão.
+Select
+= Escolher
+Unlearn
+= Desaprender
+A blacksmith uses the smelter and forge to smelt ore and craft armor and weapons.
+= O ferreiro usa a fundição e a forja para fundir minérios e fabricar armas e armaduras.
+A builder uses the hammer to construct floors, walls and roofs for shelter.
+= O construtor usa o martelo para erguer pisos, paredes e telhados.
+A cook creates lavish meals.
+= O cozinheiro prepara refeições fartas.
+A farmer uses the cultivator to cultivate land to plant crops and harvest them.
+= O agricultor usa o cultivador para preparar a terra, plantar e colher.
+A lumberjack uses an axe to cut trees to collect all kind of woods.
+= O lenhador usa o machado para derrubar árvores e coletar todo tipo de madeira.
+A miner uses a pickaxe to mine stone and ore.
+= O minerador usa a picareta para extrair pedra e minérios.
+A rancher can tame certain animals and breed them for their meat.
+= O pecuarista doma certos animais e os cria pela carne.
+A sailor uses ships to explore the vast ocean and discover new islands.
+= O marinheiro usa navios para explorar o vasto oceano e descobrir novas ilhas.
+An alchemist creates powerful potions, flasks and elixirs.
+= O alquimista cria poções, frascos e elixires poderosos.
+A jeweler cuts powerful magic gems and adds sockets to equipment.
+= O joalheiro lapida gemas mágicas poderosas e adiciona engastes aos equipamentos.
+A forager collects berries and mushrooms.
+= O coletor colhe frutas silvestres e cogumelos.
+An explorer explores the world and searches treasure chests.
+= O explorador percorre o mundo em busca de baús de tesouro.
+Usage blocked
+= Uso bloqueado
+If you do not pick this profession, you will not be able to perform these actions.
+= Sem esta profissão, você não pode realizar estas ações.
+Experience blocked
+= Experiência bloqueada
+If you do not pick this profession, you will still be able to perform these actions, but will not gain any experience for the relevant skill.
+= Sem esta profissão, você ainda pode realizar estas ações, mas não ganha experiência na perícia correspondente.
+Level limited
+= Nível limitado
+If you do not pick this profession, you will still be able to perform these actions, but your maximum level will be limited.
+= Sem esta profissão, você ainda pode realizar estas ações, mas seu nível máximo é limitado.
+
 # --- BalrondRuneRails ---
 Train is on bridge
 = Há um trem na ponte
@@ -4915,3 +4979,775 @@ Requires: more Topaz than any other type.
 = Precisa de: mais Topázios que qualquer outro tipo.
 Gives: Power of Friendship no longer weakens you when you are alone.
 = Efeito: Poder da Amizade não enfraquece mais você quando está sozinho.
+
+# --- Computer Traps: items, pieces, tooltips, messages and the BenchUp tab ---
+T1 Wood Spike Trap Kit
+= T1 Kit de Armadilha de Madeira
+T1 Wood Spike Trap
+= T1 Armadilha de Madeira
+T1 Stone Spike Trap Kit
+= T1 Kit de Armadilha de Pedra
+T1 Stone Spike Trap
+= T1 Armadilha de Pedra
+T1 Flint Spike Trap Kit
+= T1 Kit de Armadilha de Sílex
+T1 Flint Spike Trap
+= T1 Armadilha de Sílex
+T2 Copper Spike Trap Kit
+= T2 Kit de Armadilha de Cobre
+T2 Copper Spike Trap
+= T2 Armadilha de Cobre
+T2 Ember Spike Trap Kit
+= T2 Kit de Armadilha de Brasa
+T2 Ember Spike Trap
+= T2 Armadilha de Brasa
+T3 Iron Spike Trap Kit
+= T3 Kit de Armadilha de Ferro
+T3 Iron Spike Trap
+= T3 Armadilha de Ferro
+T3 Venom Spike Trap Kit
+= T3 Kit de Armadilha de Veneno
+T3 Venom Spike Trap
+= T3 Armadilha de Veneno
+T4 Silver Spike Trap Kit
+= T4 Kit de Armadilha de Prata
+T4 Silver Spike Trap
+= T4 Armadilha de Prata
+T4 Frost Spike Trap Kit
+= T4 Kit de Armadilha de Gelo
+T4 Frost Spike Trap
+= T4 Armadilha de Gelo
+T5 Blackmetal Spike Trap Kit
+= T5 Kit de Armadilha de Metal Negro
+T5 Blackmetal Spike Trap
+= T5 Armadilha de Metal Negro
+T5 Tarbrand Spike Trap Kit
+= T5 Kit de Armadilha de Piche Ardente
+T5 Tarbrand Spike Trap
+= T5 Armadilha de Piche Ardente
+T6 Carapace Spike Trap Kit
+= T6 Kit de Armadilha de Carapaça
+T6 Carapace Spike Trap
+= T6 Armadilha de Carapaça
+T6 Mistvenom Spike Trap Kit
+= T6 Kit de Armadilha de Veneno da Névoa
+T6 Mistvenom Spike Trap
+= T6 Armadilha de Veneno da Névoa
+T7 Flametal Spike Trap Kit
+= T7 Kit de Armadilha de Lumetal
+T7 Flametal Spike Trap
+= T7 Armadilha de Lumetal
+T7 Cinder Spike Trap Kit
+= T7 Kit de Armadilha de Cinzas
+T7 Cinder Spike Trap
+= T7 Armadilha de Cinzas
+T8 Morgen Spike Trap Kit
+= T8 Kit de Armadilha de Morgen
+T8 Morgen Spike Trap
+= T8 Armadilha de Morgen
+T8 Hellfire Spike Trap Kit
+= T8 Kit de Armadilha de Fogo Infernal
+T8 Hellfire Spike Trap
+= T8 Armadilha de Fogo Infernal
+T9 Auric Spike Trap Kit
+= T9 Kit de Armadilha de Ouro
+T9 Auric Spike Trap
+= T9 Armadilha de Ouro
+T9 Rimecore Spike Trap Kit
+= T9 Kit de Armadilha de Gelo Profundo
+T9 Rimecore Spike Trap
+= T9 Armadilha de Gelo Profundo
+Spikes enemies that step on it.
+= Perfura os inimigos que pisam nela.
+Chills enemies that step on it.
+= Congela os inimigos que pisam nela.
+Poisons enemies that step on it.
+= Envenena os inimigos que pisam nela.
+Burns enemies that step on it.
+= Queima os inimigos que pisam nela.
+<color=#aaa293>Damage:</color> {0}<color=#e6bd66>{1}</color> pierce
+= <color=#aaa293>Dano:</color> {0}<color=#e6bd66>{1}</color> perfurante
+<color=#aaa293>Damage:</color> {0}<color=#e6bd66>{1}</color> pierce + <color=#e6bd66>{2}</color> fire
+= <color=#aaa293>Dano:</color> {0}<color=#e6bd66>{1}</color> perfurante + <color=#e6bd66>{2}</color> de fogo
+<color=#aaa293>Damage:</color> {0}<color=#e6bd66>{1}</color> pierce + <color=#e6bd66>{2}</color> poison
+= <color=#aaa293>Dano:</color> {0}<color=#e6bd66>{1}</color> perfurante + <color=#e6bd66>{2}</color> de veneno
+<color=#aaa293>Damage:</color> {0}<color=#e6bd66>{1}</color> pierce + <color=#e6bd66>{2}</color> frost
+= <color=#aaa293>Dano:</color> {0}<color=#e6bd66>{1}</color> perfurante + <color=#e6bd66>{2}</color> de gelo
+<color=#aaa293>Strikes:</color> {0}, every {1} s
+= <color=#aaa293>Golpes:</color> {0}, a cada {1} s
+<color=#aaa293>Re-apply:</color> {0}1 Leather Scrap or Deer Hide
+= <color=#aaa293>Rearmar:</color> {0}1 Fragmento de couro ou Pele de cervo
+Trap Workbench
+= Bancada de Armadilhas
+Craft trap kits here.
+= Fabrique kits de armadilha aqui.
+<color=#aaa293>Levels:</color> T1 to T9
+= <color=#aaa293>Níveis:</color> T1 a T9
+<color=#aaa293>Upgrade:</color> boss trophies, in the BenchUp tab
+= <color=#aaa293>Melhoria:</color> troféus de chefes, na aba Bancada
+Strikes: {0} / {1}
+= Golpes: {0} / {1}
+Health: {0}%
+= Vida: {0}%
+[<color=yellow><b>{0}</b></color>] Re-apply: 1 Leather Scrap or Deer Hide
+= [<color=yellow><b>{0}</b></color>] Rearmar: 1 Fragmento de couro ou Pele de cervo
+[<color=yellow><b>{0}</b></color>] Re-apply nearby: {1} m
+= [<color=yellow><b>{0}</b></color>] Rearmar as próximas: {1} m
+<color=#f2a44b>Spent</color>
+= <color=#f2a44b>Gasta</color>
+<color=#f2a44b>Damaged: repair with the Hammer</color>
+= <color=#f2a44b>Danificada: repare com o Martelo</color>
+<color=#83c77e>Armed</color>
+= <color=#83c77e>Armada</color>
+The spikes are retracting.
+= Os espinhos estão se recolhendo.
+This trap is already armed.
+= Esta armadilha já está armada.
+Re-applying traps...
+= Rearmando armadilhas...
+Re-applying traps
+= Rearmando armadilhas
+Re-applying: {0} / {1} traps
+= Rearmando: {0} / {1} armadilhas
+Time left: about {0} s
+= Tempo restante: cerca de {0} s
+<color=#aaa293>about {0} s</color>   {1}
+= <color=#aaa293>cerca de {0} s</color>   {1}
+No access to this trap.
+= Você não tem acesso a esta armadilha.
+Nothing re-applied
+= Nenhuma armadilha rearmada
+Needs: 1 Leather Scrap or Deer Hide per trap
+= Precisa de: 1 Fragmento de couro ou Pele de cervo por armadilha
+No spent traps nearby.
+= Não há armadilhas gastas por perto.
+Re-applied: 1 trap
+= Rearmada: 1 armadilha
+Re-applied: {0} traps
+= Rearmadas: {0} armadilhas
+From you: {0}    From chests: {1}
+= De você: {0}    Dos baús: {1}
+Skipped: {0} (no material, no access or busy)
+= Ignoradas: {0} (sem material, sem acesso ou em uso)
+Already at full health
+= Já está com a vida cheia
+Wait a moment, then repair again
+= Espere um momento e repare de novo
+Trap is not loaded yet
+= A armadilha ainda não foi carregada
+A trap is already on this tile
+= Já há uma armadilha neste piso
+Needs a floor or ground under it
+= Precisa de piso ou chão embaixo
+Needs ground or a floor under every corner
+= Precisa de chão ou piso sob todos os cantos
+Ground too steep for the Trap Workbench
+= Terreno inclinado demais para a Bancada de Armadilhas
+BenchUp
+= Bancada
+Old gear
+= Anteriores
+Upgrade this workbench with boss trophies.
+= Melhore esta bancada com troféus de chefes.
+Craft trap kits from earlier levels of this workbench.
+= Fabrique kits de armadilha dos níveis anteriores desta bancada.
+Choose Old gear for earlier recipes.
+= Escolha Anteriores para ver as receitas antigas.
+Consume {0} trophies of the next boss to permanently upgrade this table by one level.
+= Gasta {0} troféus do próximo chefe para melhorar esta bancada em um nível, para sempre.
+Earlier traps remain in Old gear.
+= As armadilhas anteriores ficam em Anteriores.
+T9, highest level
+= T9, nível máximo
+No further upgrade yet
+= Ainda não há outra melhoria
+T9 unlocked for this workbench.
+= T9 desbloqueado nesta bancada.
+No further bench upgrade available.
+= Não há mais melhorias para a bancada.
+T9 Unlocked
+= T9 desbloqueado
+Paying...
+= Pagando...
+Stand at this workbench to upgrade it.
+= Fique junto desta bancada para melhorá-la.
+This workbench is already T9, the highest available.
+= Esta bancada já é T9, o nível máximo.
+Waiting for the workbench...
+= Aguardando a bancada...
+Upgrade cancelled. No trophies spent.
+= Melhoria cancelada. Nenhum troféu foi gasto.
+Workbench is already upgraded or busy. No trophies spent.
+= A bancada já foi melhorada ou está em uso. Nenhum troféu foi gasto.
+Not enough trophies in your inventory or nearby storage. No trophies spent.
+= Faltam troféus no seu inventário e nos baús próximos. Nenhum troféu foi gasto.
+Collecting from nearby storage...
+= Pegando dos baús próximos...
+A nearby chest is open or locked. No trophies spent.
+= Um baú próximo está aberto ou trancado. Nenhum troféu foi gasto.
+Upgrade inventory changed. No trophies spent.
+= O inventário mudou. Nenhum troféu foi gasto.
+Upgrade stopped; it will not retry automatically.
+= Melhoria interrompida; ela não será tentada de novo sozinha.
+Upgrade changed. No trophies spent.
+= A melhoria mudou. Nenhum troféu foi gasto.
+Storage requirements changed. No upgrade.
+= Os requisitos dos baús mudaram. Nada foi melhorado.
+Requirements changed. No trophies spent.
+= Os requisitos mudaram. Nenhum troféu foi gasto.
+Payment failed. Trophies returned; no upgrade.
+= O pagamento falhou. Os troféus foram devolvidos e nada foi melhorado.
+Workbench upgraded to T{0}.
+= Bancada melhorada para T{0}.
+T1 to T2
+= T1 para T2
+Upgrade to T2
+= Melhorar para T2
+T2 traps will appear here.
+= As armadilhas T2 aparecerão aqui.
+Unlocks T2: Copper, Ember.
+= Desbloqueia T2: Cobre, Brasa.
+T2 to T3
+= T2 para T3
+Upgrade to T3
+= Melhorar para T3
+T3 traps will appear here.
+= As armadilhas T3 aparecerão aqui.
+Unlocks T3: Iron, Venom.
+= Desbloqueia T3: Ferro, Veneno.
+T3 to T4
+= T3 para T4
+Upgrade to T4
+= Melhorar para T4
+T4 traps will appear here.
+= As armadilhas T4 aparecerão aqui.
+Unlocks T4: Silver, Frost.
+= Desbloqueia T4: Prata, Gelo.
+T4 to T5
+= T4 para T5
+Upgrade to T5
+= Melhorar para T5
+T5 traps will appear here.
+= As armadilhas T5 aparecerão aqui.
+Unlocks T5: Blackmetal, Tarbrand.
+= Desbloqueia T5: Metal Negro, Piche Ardente.
+T5 to T6
+= T5 para T6
+Upgrade to T6
+= Melhorar para T6
+T6 traps will appear here.
+= As armadilhas T6 aparecerão aqui.
+Unlocks T6: Carapace, Mistvenom.
+= Desbloqueia T6: Carapaça, Veneno da Névoa.
+T6 to T7
+= T6 para T7
+Upgrade to T7
+= Melhorar para T7
+T7 traps will appear here.
+= As armadilhas T7 aparecerão aqui.
+Unlocks T7: Flametal, Cinder.
+= Desbloqueia T7: Lumetal, Cinzas.
+T7 to T8
+= T7 para T8
+Upgrade to T8
+= Melhorar para T8
+T8 traps will appear here.
+= As armadilhas T8 aparecerão aqui.
+Unlocks T8: Morgen, Hellfire.
+= Desbloqueia T8: Morgen, Fogo Infernal.
+T8 to T9
+= T8 para T9
+Upgrade to T9
+= Melhorar para T9
+T9 traps will appear here.
+= As armadilhas T9 aparecerão aqui.
+Unlocks T9: Auric, Rimecore.
+= Desbloqueia T9: Ouro, Gelo Profundo.
+{0} x Eikthyr Trophy
+= {0} x Troféu de Eikthyr
+Requires {0} Eikthyr trophies in your inventory or nearby storage.
+= Requer {0} troféus de Eikthyr no seu inventário ou nos baús próximos.
+Requires {0} Eikthyr trophies in your inventory.
+= Requer {0} troféus de Eikthyr no seu inventário.
+{0} x The Elder Trophy
+= {0} x Troféu do Ancião
+Requires {0} The Elder trophies in your inventory or nearby storage.
+= Requer {0} troféus do Ancião no seu inventário ou nos baús próximos.
+Requires {0} The Elder trophies in your inventory.
+= Requer {0} troféus do Ancião no seu inventário.
+{0} x Bonemass Trophy
+= {0} x Troféu de Massa Óssea
+Requires {0} Bonemass trophies in your inventory or nearby storage.
+= Requer {0} troféus de Massa Óssea no seu inventário ou nos baús próximos.
+Requires {0} Bonemass trophies in your inventory.
+= Requer {0} troféus de Massa Óssea no seu inventário.
+{0} x Moder Trophy
+= {0} x Troféu de Moder
+Requires {0} Moder trophies in your inventory or nearby storage.
+= Requer {0} troféus de Moder no seu inventário ou nos baús próximos.
+Requires {0} Moder trophies in your inventory.
+= Requer {0} troféus de Moder no seu inventário.
+{0} x Yagluth Trophy
+= {0} x Troféu de Yagluth
+Requires {0} Yagluth trophies in your inventory or nearby storage.
+= Requer {0} troféus de Yagluth no seu inventário ou nos baús próximos.
+Requires {0} Yagluth trophies in your inventory.
+= Requer {0} troféus de Yagluth no seu inventário.
+{0} x The Queen Trophy
+= {0} x Troféu da Rainha
+Requires {0} The Queen trophies in your inventory or nearby storage.
+= Requer {0} troféus da Rainha no seu inventário ou nos baús próximos.
+Requires {0} The Queen trophies in your inventory.
+= Requer {0} troféus da Rainha no seu inventário.
+{0} x Fader Trophy
+= {0} x Troféu de Fader
+Requires {0} Fader trophies in your inventory or nearby storage.
+= Requer {0} troféus de Fader no seu inventário ou nos baús próximos.
+Requires {0} Fader trophies in your inventory.
+= Requer {0} troféus de Fader no seu inventário.
+{0} x Writhan Trophy
+= {0} x Troféu de Writhan
+Requires {0} Writhan trophies in your inventory or nearby storage.
+= Requer {0} troféus de Writhan no seu inventário ou nos baús próximos.
+Requires {0} Writhan trophies in your inventory.
+= Requer {0} troféus de Writhan no seu inventário.
+
+# --- BalrondShipyard: items, pieces, crosshair and messages ---
+Head Longship: Cernyx
+= Proa Drácar: Cernyx
+Head Longship: Dragon
+= Proa Drácar: Dragão
+Head Longship: Osberg
+= Proa Drácar: Osberg
+Head Longship: Skull
+= Proa Drácar: Caveira
+Plan Drakkar: Anchor
+= Projeto Drakkar: Âncora
+Plan Drakkar: Crates
+= Projeto Drakkar: Caixotes
+Plan Drakkar: Lamps
+= Projeto Drakkar: Lanternas
+Plan Drakkar: Name Plate
+= Projeto Drakkar: Placa de nome
+Plan Drakkar: Oars
+= Projeto Drakkar: Remos
+Plan Drakkar: Ropes
+= Projeto Drakkar: Cordas
+Plan Drakkar: Shields
+= Projeto Drakkar: Escudos
+Plan Drakkar: Tent
+= Projeto Drakkar: Tenda
+Plan Holk: Anchor
+= Projeto Holk: Âncora
+Plan Holk: Armor
+= Projeto Holk: Blindagem
+Plan Holk: Cage
+= Projeto Holk: Gaiola
+Plan Holk: Name Plate
+= Projeto Holk: Placa de nome
+Plan Holk: Oars
+= Projeto Holk: Remos
+Plan Holk: Roof
+= Projeto Holk: Telhado
+Plan Holk: Ropes
+= Projeto Holk: Cordas
+Plan Holk: Shields
+= Projeto Holk: Escudos
+Plan Holk: Supply Crates
+= Projeto Holk: Caixotes de suprimentos
+Plan Holk:Wisp Lamps
+= Projeto Holk: Lanternas de fogo-fátuo
+Plan Karve: Anchor
+= Projeto Karve: Âncora
+Plan Karve: Armor
+= Projeto Karve: Blindagem
+Plan Karve: Lamps
+= Projeto Karve: Lanternas
+Plan Karve: Name Plate
+= Projeto Karve: Placa de nome
+Plan Karve: Oars
+= Projeto Karve: Remos
+Plan Karve: Shields
+= Projeto Karve: Escudos
+Plan Karve: Supply Bag
+= Projeto Karve: Bolsa de suprimentos
+Plan Knarr: Anchor
+= Projeto Knarr: Âncora
+Plan Knarr: Armor
+= Projeto Knarr: Blindagem
+Plan Knarr: Lamps
+= Projeto Knarr: Lanternas
+Plan Knarr: Name Plate
+= Projeto Knarr: Placa de nome
+Plan Knarr: Oars
+= Projeto Knarr: Remos
+Plan Knarr: Shields
+= Projeto Knarr: Escudos
+Plan Knarr: Supply Bag
+= Projeto Knarr: Bolsa de suprimentos
+Plan Knarr: Tent
+= Projeto Knarr: Tenda
+Plan Longship: Anchor
+= Projeto Drácar: Âncora
+Plan Longship: Armor
+= Projeto Drácar: Blindagem
+Plan Longship: Barrels
+= Projeto Drácar: Barris
+Plan Longship: Crates
+= Projeto Drácar: Caixotes
+Plan Longship: Fishnet
+= Projeto Drácar: Rede de pesca
+Plan Longship: Lamps
+= Projeto Drácar: Lanternas
+Plan Longship: Name Plate
+= Projeto Drácar: Placa de nome
+Plan Longship: Oars
+= Projeto Drácar: Remos
+Plan Longship: Ram
+= Projeto Drácar: Aríete
+Plan Longship: Shields
+= Projeto Drácar: Escudos
+Plan Longship: Tent
+= Projeto Drácar: Tenda
+Plan Snekke: Anchor
+= Projeto Snekke: Âncora
+Plan Snekke: Armor
+= Projeto Snekke: Blindagem
+Plan Snekke: Lamps
+= Projeto Snekke: Lanternas
+Plan Snekke: Name Plate
+= Projeto Snekke: Placa de nome
+Plan Snekke: Oars
+= Projeto Snekke: Remos
+Plan Snekke: Shields
+= Projeto Snekke: Escudos
+Plan Snekke: Supply Bag
+= Projeto Snekke: Bolsa de suprimentos
+Plan Snekke: Tent
+= Projeto Snekke: Tenda
+Sail Drakkar: Blue
+= Vela Drakkar: Azul
+Sail Drakkar: Dark Gray
+= Vela Drakkar: Cinza-escura
+Sail Drakkar: Default
+= Vela Drakkar: Padrão
+Sail Drakkar: Green
+= Vela Drakkar: Verde
+Sail Drakkar: Transparent
+= Vela Drakkar: Transparente
+Sail Drakkar: Triangle-Green
+= Vela Drakkar: Triângulos verdes
+Sail Drakkar: Triangle-Red
+= Vela Drakkar: Triângulos vermelhos
+Sail Drakkar: Vegvisir
+= Vela Drakkar: Vegvisir
+Sail Drakkar: White
+= Vela Drakkar: Branca
+Sail Drakkar: Yellow
+= Vela Drakkar: Amarela
+Sail Holk: Blue
+= Vela Holk: Azul
+Sail Holk: Dark Grey
+= Vela Holk: Cinza-escura
+Sail Holk: Default
+= Vela Holk: Padrão
+Sail Holk: Green
+= Vela Holk: Verde
+Sail Holk: Transparent
+= Vela Holk: Transparente
+Sail Holk: Triangle-Green
+= Vela Holk: Triângulos verdes
+Sail Holk: Triangle-Red
+= Vela Holk: Triângulos vermelhos
+Sail Holk: Vegvisir
+= Vela Holk: Vegvisir
+Sail Holk: White
+= Vela Holk: Branca
+Sail Holk: Yellow
+= Vela Holk: Amarela
+Sail Karve: Blue
+= Vela Karve: Azul
+Sail Karve: Dark Grey
+= Vela Karve: Cinza-escura
+Sail Karve: Default
+= Vela Karve: Padrão
+Sail Karve: Green
+= Vela Karve: Verde
+Sail Karve: Transparent
+= Vela Karve: Transparente
+Sail Karve: Triangle-Green
+= Vela Karve: Triângulos verdes
+Sail Karve: Triangle-Red
+= Vela Karve: Triângulos vermelhos
+Sail Karve: Vegvisir
+= Vela Karve: Vegvisir
+Sail Karve: White
+= Vela Karve: Branca
+Sail Karve: Yellow
+= Vela Karve: Amarela
+Sail Knarr:  Blue
+= Vela Knarr: Azul
+Sail Knarr: Dark Grey
+= Vela Knarr: Cinza-escura
+Sail Knarr: Default
+= Vela Knarr: Padrão
+Sail Knarr: Green
+= Vela Knarr: Verde
+Sail Knarr: Transparent
+= Vela Knarr: Transparente
+Sail Knarr: Triangle-Green
+= Vela Knarr: Triângulos verdes
+Sail Knarr: Triangle-Red
+= Vela Knarr: Triângulos vermelhos
+Sail Knarr: Vegvisir
+= Vela Knarr: Vegvisir
+Sail Knarr: White
+= Vela Knarr: Branca
+Sail Knarr: Yellow
+= Vela Knarr: Amarela
+Sail Longship: Blue
+= Vela Drácar: Azul
+Sail Longship: Dark Gray
+= Vela Drácar: Cinza-escura
+Sail Longship: Default
+= Vela Drácar: Padrão
+Sail Longship: Green
+= Vela Drácar: Verde
+Sail Longship: Transparent
+= Vela Drácar: Transparente
+Sail Longship: Triangle-Green
+= Vela Drácar: Triângulos verdes
+Sail Longship: Triangle-Red
+= Vela Drácar: Triângulos vermelhos
+Sail Longship: Vegvisir
+= Vela Drácar: Vegvisir
+Sail Longship: White
+= Vela Drácar: Branca
+Sail Longship: Yellow
+= Vela Drácar: Amarela
+Sail Snekke:  Blue
+= Vela Snekke: Azul
+Sail Snekke: Dark Grey
+= Vela Snekke: Cinza-escura
+Sail Snekke: Default
+= Vela Snekke: Padrão
+Sail Snekke: Green
+= Vela Snekke: Verde
+Sail Snekke: Transparent
+= Vela Snekke: Transparente
+Sail Snekke: Triangle-Green
+= Vela Snekke: Triângulos verdes
+Sail Snekke: Triangle-Red
+= Vela Snekke: Triângulos vermelhos
+Sail Snekke: Vegvisir
+= Vela Snekke: Vegvisir
+Sail Snekke: White
+= Vela Snekke: Branca
+Sail Snekke: Yellow
+= Vela Snekke: Amarela
+Sail Ink
+= Tinta para Velas
+A set of easy to use dyes to color your sails.
+= Um conjunto de tintas fáceis de usar para colorir suas velas.
+Lookout this is heavy....
+= Cuidado, isto é pesado...
+Ocean Crusher
+= Esmagador do Oceano
+Bandana
+= Bandana de marinheiro
+ Require: 
+=  Requer: 
+Schematic x 1
+= Projeto x 1
+{0} x Sail Ink
+= {0} x Tinta para Velas
+{0} x Charcoal paste
+= {0} x Pasta de carvão
+It's waterproof
+= É à prova d'água
+This maasive ship is proof of Dvergr's craftmanship
+= Este navio enorme é prova da habilidade dos dvergr
+{0} . For All ship work related stuff.
+= {0}. Para tudo o que envolve navios.
+{0} . For creating all ship schematics
+= {0}. Para criar todos os projetos de navios.
+A massive 40 slot chest made of tarred wood
+= Um baú enorme de madeira alcatroada, com 40 espaços
+A small 4 slot chest made of tarred wood
+= Um baú pequeno de madeira alcatroada, com 4 espaços
+Fueled with Tar keeps fire 3 times longer
+= Com alcatrão, o fogo dura 3 vezes mais
+Slim fast vessel
+= Navio esguio e rápido
+Slower cargo vessel
+= Navio de carga, mais lento
+a floor tile you can build on water
+= um piso que pode ser construído sobre a água
+Cargo
+= Carga
+Dock Cargo
+= Carga do Cais
+Dragon Decor Head
+= Cabeça de Dragão Decorativa
+Fishnet Wall
+= Parede de Rede de Pesca
+Iron wall Torch
+= Tocha de Parede de Ferro
+Rope Bridge Supported
+= Ponte de Corda com Apoio
+Rope Bridge one side support
+= Ponte de Corda com Apoio de um lado
+Rope Bridge
+= Ponte de Corda
+Rope wall 2m
+= Parede de Corda 2m
+Rope wall 4m
+= Parede de Corda 4m
+Rope
+= Corda
+Sail banner wide
+= Estandarte de Vela Largo
+Sail banner
+= Estandarte de Vela
+Shipyard material storage
+= Depósito de Materiais do Estaleiro
+Storage
+= Armazenamento
+Tarred Wood Floor 2x2
+= Piso de Madeira Alcatroada 2x2
+Tarred Wood Ladder 2m
+= Escada de Madeira Alcatroada 2m
+Tarred Wood Ramp 26
+= Rampa de Madeira Alcatroada 26
+Tarred Wood Beam 27
+= Viga de Madeira Alcatroada 27
+Tarred Wood Beam 2m
+= Viga de Madeira Alcatroada 2m
+Tarred Wood Beam 45
+= Viga de Madeira Alcatroada 45
+Tarred Wood Beam 4m
+= Viga de Madeira Alcatroada 4m
+Tarred Wood Pole 1m
+= Poste de Madeira Alcatroada 1m
+Tarred Wood Pole 2m
+= Poste de Madeira Alcatroada 2m
+Tarred Wood Pole 4m
+= Poste de Madeira Alcatroada 4m
+Tent Roof Flat
+= Teto de Tenda Plano
+Tent Roof Sloope
+= Teto de Tenda Inclinado
+Tent Roof
+= Teto de Tenda
+Tent wall side
+= Parede Lateral de Tenda
+Upgrade Ship
+= Melhorar navio
+Wisp lamp
+= Lanterna de fogo-fátuo
+shipwright Station
+= Bancada do Construtor Naval
+Shipyard Station
+= Estaleiro
+Ship Light
+= Luz do navio
+My Ship
+= Meu Navio
+(no name)
+= (sem nome)
+Raincoat
+= Capa de chuva
+Protects against Wet Effect
+= Protege contra o efeito Molhado
+Fishing Net
+= Rede de Pesca
+Scribe's table
+= Mesa do escriba
+Scribe's Table
+= Mesa do Escriba
+This is Scribe's table for creating Schematics. Those items provide information about ship upgrades
+= Esta é a mesa do escriba, para criar projetos. Esses itens informam sobre as melhorias dos navios
+This Shipyard will help you improve your ships. Put schematic in to the cargo and activate the table. If there is a ship in range that can be upgraded item put in to the cargo will be used.
+= Este estaleiro ajuda a melhorar seus navios. Coloque o projeto na carga e ative a mesa. Se houver por perto um navio que possa ser melhorado, o item colocado na carga será usado.
+This Trap will le tyou catch fish native to the biome you build it . 
+= Esta armadilha pega peixes do bioma onde você a construir.
+Put proper Fishing Bait for the biome to increase chance of catching valuabe fishes. Note: You cant catch Angler with it.
+= Coloque a isca certa para o bioma e aumente a chance de pegar peixes valiosos. Obs.: ela não pega tamboril.
+[<color=yellow><b>{0}</b></color>] Pull Anchor
+= [<color=yellow><b>{0}</b></color>] Recolher âncora
+Pull Anchor
+= Recolher âncora
+[<color=yellow><b>{0}</b></color>] Drop Anchor
+= [<color=yellow><b>{0}</b></color>] Lançar âncora
+Drop Anchor
+= Lançar âncora
+[<color=yellow><b>{0}</b></color>] Change Name
+= [<color=yellow><b>{0}</b></color>] Mudar nome
+Change Name
+= Mudar nome
+[<color=yellow><b>{0}</b></color>] Paint Shields
+= [<color=yellow><b>{0}</b></color>] Pintar escudos
+Paint Shields
+= Pintar escudos
+[<color=yellow><b>{0}</b></color>] Add Fishbait
+= [<color=yellow><b>{0}</b></color>] Adicionar isca
+Add Fishbait
+= Adicionar isca
+[<color=yellow><b>{0}</b></color>] Empty the basket
+= [<color=yellow><b>{0}</b></color>] Esvaziar o cesto
+Empty the basket
+= Esvaziar o cesto
+Upgrade Added
+= Melhoria instalada
+Wrong resource amount - failed to upgrade
+= Quantidade errada de materiais: a melhoria falhou
+Cargo is empty
+= A carga está vazia
+Shipyard is in use
+= O estaleiro está em uso
+No Ship in range
+= Nenhum navio por perto
+There is no ship available for that upgrade
+= Não há navio disponível para essa melhoria
+Upgrade failed
+= A melhoria falhou
+Upgrade was applied but resource consumption failed - check server log
+= A melhoria foi instalada, mas os materiais não foram gastos: veja o log do servidor
+Something went wrong
+= Algo deu errado
+
+# --- CraftyCarts descriptions (WackysDatabase) ---
+A workbench on wheels. Pull it to wherever you are building.
+= Uma bancada sobre rodas. Puxe-a até onde você estiver construindo.
+A forge on wheels. Pull it to wherever you need to work metal.
+= Uma forja sobre rodas. Puxe-a até onde você precisar trabalhar o metal.
+A stonecutter on wheels. Pull it to wherever you build with stone.
+= Um talhador de pedras sobre rodas. Puxe-o até onde você for construir com pedra.
+An artisan table on wheels. Pull it to wherever you need it.
+= Uma mesa de artesão sobre rodas. Puxe-a até onde você precisar.
+A black forge on wheels. Pull it to wherever you need it.
+= Uma forja preta sobre rodas. Puxe-a até onde você precisar.
+A cauldron on wheels. Pull it to wherever you want to cook.
+= Um caldeirão sobre rodas. Puxe-o até onde você quiser cozinhar.
+
+# --- Requests answered with a key ---
+Hold {0} to accept or {1} to decline ({2}s).
+= Segure {0} para aceitar ou {1} para recusar ({2}s).
+Hold {0} to accept ({1}s).
+= Segure {0} para aceitar ({1}s).
+Group invitation declined.
+= Convite de grupo recusado.
+The group invitation expired.
+= O convite de grupo expirou.
+
+# --- Night countdown ---
+The night will pass in {0}s ({1}/{2} in bed).
+= A noite vai passar em {0}s ({1}/{2} na cama).
+Hold {0} to stop it.
+= Segure {0} para impedir.
+{0} stopped the night from passing ({1}/{2}).
+= {0} impediu a passagem da noite ({1}/{2}).
+The night will not pass: not enough players in bed.
+= A noite não vai passar: há poucos jogadores na cama.
+You cannot stop the night right now.
+= Você não pode impedir a passagem da noite agora.
