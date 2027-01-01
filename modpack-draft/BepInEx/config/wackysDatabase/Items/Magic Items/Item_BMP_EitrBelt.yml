@@ -25,8 +25,8 @@ Armor:
   armorPerLevel: 1
 FoodStats: 
 Moddifiers:
-  m_movementModifier: 0
-  m_EitrRegen: 0
+  m_movementModifier: -0.1
+  m_EitrRegen: -0.3
   m_homeItemsStaminaModifier: 0
   m_heatResistanceModifier: 0
   m_jumpStaminaModifier: 0

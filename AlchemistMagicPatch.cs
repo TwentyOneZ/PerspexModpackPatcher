@@ -9,11 +9,16 @@ namespace PerspexModpackPatcher;
 // Only alchemists make and upgrade the Flame, Ice, Lightning and Poison Wands, but anyone can use them. They have one
 // level per biome: each asks for more Alchemy to make and more Intellect to use. ItemRequiresSkillLevel has one
 // requirement per item, so it keeps the one of level 1.
+// Making a wand, a transmuted book or an item of Odin also trains Alchemy, like a batch of potions: a large one the
+// first time the character makes each item or upgrades it to each level.
 // Odin's hats, also made by alchemists, strengthen the wands (Wizard) and the Staff of Healing (Warlock).
 internal static class AlchemistMagicPatch
 {
     internal const float WandDamage = 1.2f;
     internal const float StaffHealing = 1.25f;
+    private const int FirstPotions = 50;
+    private const int RepeatPotions = 10;
+    private const string FirstTimesKey = "Perspex_AlchemyFirstTimes"; // saved with the character: "item:level,..."
     private const short WarlockHeal = 7301; // travels with the hit to the player who is healed
 
     // Level 1 to 8: Meadows, Black Forest, Swamp, Mountain, Plains, Mistlands, Ashlands, Deep North.
@@ -21,12 +26,18 @@ internal static class AlchemistMagicPatch
     private static readonly int[] Intellect = { 8, 21, 29, 39, 47, 54, 70, 90 };
     private static readonly HashSet<string> Wands = new()
         { "BMP_FlameWand", "BMP_IceWand", "BMP_LightningWand", "BMP_PoisonWand" };
+    private static readonly HashSet<string> OtherTraining = new()
+    {
+        "BMP_BeginnersMagicBook_Transmuted", "BMP_AdvanceMagicBook_Transmuted", "BMP_DruidsTome_Transmuted",
+        "Odins_Alchemy_Wand", "Odins_Dragon_Staff", "Odins_Wizard_Hat", "Odins_Warlock_Hat"
+    };
     private static readonly Skills.SkillType AlchemySkill =
         (Skills.SkillType)Math.Abs("Alchemy".GetStableHashCode());
 
     private static AccessTools.FieldRef<Humanoid, ItemDrop.ItemData> helmet;
     private static FieldInfo selectedRecipe, tickHealing;
     private static MethodInfo recipeOf, itemOf;
+    private static bool training;
 
     internal static void Install(Harmony harmony)
     {
@@ -47,7 +58,12 @@ internal static class AlchemistMagicPatch
             postfix: Late(nameof(AfterTooltip)));
         harmony.Patch(AccessTools.Method(typeof(InventoryGui), "UpdateRecipe"), postfix: Late(nameof(AfterUpdateRecipe)));
         harmony.Patch(AccessTools.Method(typeof(InventoryGui), "DoCrafting"),
-            prefix: new HarmonyMethod(typeof(AlchemistMagicPatch), nameof(BeforeCrafting)) { priority = Priority.First });
+            prefix: new HarmonyMethod(typeof(AlchemistMagicPatch), nameof(BeforeCrafting)) { priority = Priority.First },
+            postfix: Late(nameof(AfterCrafting)));
+        harmony.Patch(AccessTools.Method(typeof(Player), nameof(Player.OnSkillLevelup)),
+            prefix: new HarmonyMethod(typeof(AlchemistMagicPatch), nameof(NotTraining)));
+        harmony.Patch(AccessTools.Method(typeof(Player), nameof(Player.Message)),
+            prefix: new HarmonyMethod(typeof(AlchemistMagicPatch), nameof(NotTraining)));
         harmony.Patch(AccessTools.Method(typeof(ItemDrop.ItemData), nameof(ItemDrop.ItemData.GetDamage), new[] { typeof(int), typeof(float) }),
             postfix: Late(nameof(AfterDamage)));
         harmony.Patch(AccessTools.Method(typeof(Aoe), nameof(Aoe.Setup)), postfix: Late(nameof(AfterAoeSetup)));
@@ -57,6 +73,8 @@ internal static class AlchemistMagicPatch
     private static string PrefabName(ItemDrop.ItemData item) => item?.m_dropPrefab ? item.m_dropPrefab.name : null;
 
     private static bool IsWand(ItemDrop.ItemData item) => PrefabName(item) is { } name && Wands.Contains(name);
+
+    private static bool IsTraining(string item) => Wands.Contains(item) || OtherTraining.Contains(item);
 
     private static bool Wears(Humanoid character, string hat) => character && PrefabName(helmet(character)) == hat;
 
@@ -107,8 +125,11 @@ internal static class AlchemistMagicPatch
         if (!CanMake(player, next)) __instance.m_craftButton.interactable = false;
     }
 
-    private static bool BeforeCrafting(Player player, Recipe ___m_craftRecipe, ItemDrop.ItemData ___m_craftUpgradeItem)
+    private static bool BeforeCrafting(Player player, Recipe ___m_craftRecipe, ItemDrop.ItemData ___m_craftUpgradeItem,
+        out Work __state)
     {
+        __state = player && ___m_craftRecipe && ___m_craftRecipe.m_item && IsTraining(___m_craftRecipe.m_item.gameObject.name)
+            ? new Work(player, ___m_craftRecipe, ___m_craftUpgradeItem) : default;
         if (!player || !___m_craftRecipe || !___m_craftRecipe.m_item ||
             !Wands.Contains(___m_craftRecipe.m_item.gameObject.name)) return true;
         var quality = (___m_craftUpgradeItem?.m_quality ?? 0) + 1;
@@ -116,6 +137,78 @@ internal static class AlchemistMagicPatch
         Refuse(player, MakeText(quality));
         return false;
     }
+
+    // --- Alchemy gained by making alchemist items ---
+
+    private readonly struct Work
+    {
+        internal readonly string Item;
+        internal readonly int Quality;
+        internal readonly bool Upgrade;
+        internal readonly int Before;
+
+        internal Work(Player player, Recipe recipe, ItemDrop.ItemData upgraded)
+        {
+            Item = recipe.m_item.gameObject.name;
+            Upgrade = upgraded != null;
+            Quality = (upgraded?.m_quality ?? 0) + 1;
+            Before = Count(player, Item, Quality);
+        }
+    }
+
+    private static int Count(Player player, string item, int quality)
+    {
+        var count = 0;
+        foreach (var held in player.GetInventory().GetAllItems())
+            if (held.m_quality == quality && PrefabName(held) == item) count += held.m_stack;
+        return count;
+    }
+
+    // Each level of each item counts as a first time once for each character. Upgrades made again give nothing.
+    private static void AfterCrafting(Player player, Work __state)
+    {
+        if (!player || __state.Item == null) return;
+        var made = Count(player, __state.Item, __state.Quality) - __state.Before;
+        if (made <= 0) return;
+        var potions = __state.Upgrade ? 0 : made * RepeatPotions;
+        if (FirstTime(player, $"{__state.Item}:{__state.Quality}"))
+            potions += __state.Upgrade ? FirstPotions : FirstPotions - RepeatPotions;
+        if (potions > 0) Train(player, potions);
+    }
+
+    private static bool FirstTime(Player player, string work)
+    {
+        player.m_customData.TryGetValue(FirstTimesKey, out var saved);
+        var done = string.IsNullOrEmpty(saved) ? new List<string>() : new List<string>(saved.Split(','));
+        if (done.Contains(work)) return false;
+        done.Add(work);
+        player.m_customData[FirstTimesKey] = string.Join(",", done);
+        return true;
+    }
+
+    // The game gives one level at most for each gain and discards the rest, so the potions are counted one by one, as if
+    // they had been made. Only the final level is announced.
+    private static void Train(Player player, int potions)
+    {
+        var skills = player.GetSkills();
+        var before = (int)skills.GetSkillLevel(AlchemySkill);
+        training = true;
+        try
+        {
+            for (var i = 0; i < potions; i++) player.RaiseSkill(AlchemySkill);
+        }
+        finally
+        {
+            training = false;
+        }
+        var level = (int)skills.GetSkillLevel(AlchemySkill);
+        if (level <= before) return;
+        player.OnSkillLevelup(AlchemySkill, level);
+        var icon = skills.GetSkillList().Find(skill => skill.m_info.m_skill == AlchemySkill)?.m_info.m_icon;
+        player.Message(MessageHud.MessageType.Center, $"$msg_skillup $skill_{(int)AlchemySkill}: {level}", 0, icon);
+    }
+
+    private static bool NotTraining() => !training;
 
     // --- Odin's hats ---
 

@@ -5,7 +5,7 @@ m_description: >-
   $bmr_warlocks_vest_description
 
 
-  <color=YELLOW>Requires Intellect 29</color>
+  <color=YELLOW>Requires Intellect 41</color>
 clonePrefabName: 
 mockName: 
 customIcon: 
@@ -39,9 +39,9 @@ Moddifiers:
 SE_Equip:
   EffectName: bmr_warlocksvest
 SE_SET_Equip:
-  SetName: Eitr Set Lv3
+  SetName: Eitr Set Lv4
   Size: 3
-  EffectName: magicalSetLv3
+  EffectName: magicalSetLv4
 ShieldStats:
   m_blockPower: 10
   m_blockPowerPerLevel: 0

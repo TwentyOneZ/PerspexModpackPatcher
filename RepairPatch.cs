@@ -89,6 +89,8 @@ internal static class RepairPatch
         }
     }
 
+    // A full repair costs a fraction of the coins to craft the item, growing only with the
+    // durability its upgrades add: each point of durability costs the same at every level.
     internal static int CoinsNeeded(ItemDrop.ItemData item)
     {
         var maxDurability = item.GetMaxDurability();
@@ -99,9 +101,14 @@ internal static class RepairPatch
         foreach (var resource in recipe.m_resources)
         {
             if (resource?.m_resItem?.m_itemData?.m_shared?.m_name != "$item_coins") continue;
-            for (var level = 1; level <= item.m_quality; level++) baseCoins += resource.GetAmount(level);
+            baseCoins += resource.GetAmount(1);
         }
         var wear = Mathf.Clamp01(1f - item.m_durability / maxDurability);
-        return Mathf.Max(0, Mathf.RoundToInt(baseCoins * wear * CoinMultiplier.Value));
+        // Shared values, so the blacksmith's durability bonus does not raise the price.
+        var shared = item.m_shared;
+        var growth = shared.m_maxDurability > 0f
+            ? 1f + Mathf.Max(0, item.m_quality - 1) * shared.m_durabilityPerLevel / shared.m_maxDurability
+            : 1f;
+        return Mathf.Max(0, Mathf.RoundToInt(baseCoins * growth * wear * CoinMultiplier.Value));
     }
 }

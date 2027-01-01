@@ -187,7 +187,7 @@ $jc_crystalball_ext_description
 $jc_gemstone_furnace
 = Lapidador Astral
 $jc_gemstone_furnace_description
-= Um aparelho que lapida gemas devagar e sempre. Usa a sua habilidade de Joalheria e tem uma pequena chance de pular níveis de gema.
+= Um aparelho que lapida gemas devagar e sempre, uma por vez, até a avançada. Usa a habilidade de Joalheria do último jogador que colocou uma gema. Cada gema lapidada treina quem a colocou.
 $jc_gemstone_furnace_additem
 = Adicionar gema
 $jc_attach_jewel

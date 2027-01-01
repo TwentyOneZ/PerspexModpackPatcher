@@ -52,6 +52,9 @@ internal static class ProfessionsPatch
             prefix: new HarmonyMethod(typeof(ProfessionsPatch), nameof(OnlyActiveExperience)));
     }
 
+    internal static bool TryProfession(Skills.SkillType skill, out Professions.Professions.Profession profession) =>
+        ProfessionSkills.TryGetValue(skill, out profession);
+
     private static bool OnlyActiveExperience(Skills.SkillType skillType)
     {
         if (Player.m_localPlayer == null || !ProfessionSkills.TryGetValue(skillType, out var profession) ||
@@ -60,6 +63,9 @@ internal static class ProfessionsPatch
                setting.Value != Professions.Professions.ProfessionToggle.BlockExperience &&
                setting.Value != Professions.Professions.ProfessionToggle.BlockUsage;
     }
+
+    // EpicMMO is optional, and naming its types without it would break this panel.
+    internal static bool ShowAttributes;
 
     private struct ClickState
     {
@@ -185,6 +191,7 @@ internal static class ProfessionsPatch
             var skill = (Skills.SkillType)SkillType.Invoke(null, new object[] { pair.Key });
             var level = selected ? player.GetSkills().GetSkillLevel(skill) : inactive.TryGetValue(pair.Key, out var saved) ? saved : 0f;
             ShowLevel(element, Mathf.FloorToInt(level));
+            if (ShowAttributes) ProfessionAttributesPatch.Show(element, pair.Key);
         }
         var panel = ((GameObject)Panel.GetValue(null))?.GetComponent<ProfessionPanel>();
         if (panel == null) return;

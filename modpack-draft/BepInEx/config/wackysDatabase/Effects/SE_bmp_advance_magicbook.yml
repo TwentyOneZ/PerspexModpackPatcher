@@ -6,7 +6,7 @@ ClonedSE:
 CustomIcon: 
 FlashIcon: false
 CooldownIcon: false
-Tooltip: Boost wearer's <color=orange>Eitr</color> by <color=orange>+48</color>. Movement speed reduced by 10%.
+Tooltip: Boost wearer's <color=orange>Eitr</color> by <color=orange>+48</color>.
 Attributes: None
 StartMessageLoc: TopLeft
 StartMessage: ''

@@ -52,6 +52,7 @@ internal static class LegendsRogueSnatchPatch
             (1f + LevelSystem.Instance.getAddCriticalChance() / 40f) *
             Mathf.Sqrt(__instance.GetMaxHealth()));
         if (!LegendsDuelistChallengePatch.AwardCoins(player, amount)) return;
+        LegendsDuelistChallengePatch.ShowCoins(__instance.GetCenterPoint(), amount);
         rogue.hitCount--;
         Snatched.Add(__instance.GetInstanceID());
         player.Message(MessageHud.MessageType.TopLeft,

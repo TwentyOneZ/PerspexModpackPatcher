@@ -1,0 +1,12 @@
+name: BMP_DruidsTome_Transmuted
+clonePrefabName: BMP_DruidsTome_Transmuted
+craftingStation: Scribe Table
+minStationLevel: 1
+maxStationLevelCap: 
+repairStation: 
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- BMP_DruidsTome:1:0:False
+- Coins:1080:0:False

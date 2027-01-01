@@ -27,7 +27,7 @@ To build, install .NET SDK and set `ValheimPath` to your Valheim directory. The 
 - Monk Chi Power Up on Block + Chi Strike: spend 80% of maximum stamina for one Chi charge, up to three uses before a separate 120-second cooldown.
 - Sit and use the third class ability to repair equipped gear: Duelist one-handed blades, Ranger bows and crossbows, Berserker one- or two-handed weapons, Valkyrie shields and Enchanter staves. It spends Rested time and stamina, has no cooldown and needs 15 seconds out of combat; Discipline or Alteration improves the repair.
 - Munin class tutorials describe the modified abilities and show gemstone names instead of internal item identifiers.
-- Metavoker Reactive Armor on Block + Ability 1, with charge release on Block + Ability 3.
+- Metavoker Reactive Armor on Block + Ability 1, which stores absorbed damage; the same keys release it on nearby enemies.
 - Mage Fire, Frost and Arcane affinities with charge regeneration, focus switching, meditation, independent Fireball/Meteor and Frost abilities, Arcane toggles, Eitr Shield, elemental damage passives and Thunderstone Surge.
 - Enchanter elemental weapon and armor cycles, stack-based weapon procs, staff restoration while sitting and Thunderstone cooldown relief.
 - Enchanter biome effects for Meadows, Black Forest, Swamp, Mountain, Plains, Ocean, Mist and Ash.

@@ -1,3 +1,39 @@
+<h3>Changelog 1.4.38</h3>
+<ul>
+<li><b>Metavoker, Reactive Armor:</b> it now stores 40% to 100% of the damage it absorbs, growing with Abjuration and Endurance. Use Block + Light again to release it: the nearest enemies within 6m each take all the stored damage as lightning and are staggered. It also happens when the armor loses its last charge. Block + Warp no longer releases it. The icon shows the charges left and the stored damage.</li>
+<li><b>Automatic fuel:</b> a campfire, torch or brazier that you turn OFF (B key) is no longer refilled from chests and dropped items. It showed OFF but kept being refilled.</li>
+<li><b>Boarding ships:</b> aiming at the hull no longer shows "Set URL" in place of the ladder. If you are in the water or outside the ship and close to its ladder, aiming anywhere on the hull now lets you climb aboard.</li>
+<li><b>Sail image:</b> only the player who is steering can now set the URL of the sail image, with the Page Down key. The key can be changed in the patcher's config.</li>
+<li><b>Repair cost:</b> upgrading an item no longer makes its repair much more expensive. The price now grows only with the durability the item gains, so each point of durability costs the same at every level. For example, a full repair of a level 7 Carapace helmet goes from 11040 to 960 coins. Level 1 items cost the same as before.</li>
+<li><b>Ship alerts:</b> when a creature attacks a ship inside an active ward, the owner of the ward and the players permitted on it now see a message on the screen, wherever they are, with the ship, the attacker and whose ward it is. It repeats at most every 30 seconds per ship, and also tells you if the ship is destroyed. The ward still does not reduce the damage.</li>
+<li><b>Rogue and Duelist:</b> coins now fly out of the creature, with their sound, when a Rogue pickpockets it and when a Duelist wins a duel. Larger amounts show more coins. You can now see that the theft worked even if the hit kills the creature.</li>
+<li><b>Jewelcrafting creatures:</b> the Crystal Golem of the crystal caves now has a level (25) and gives 800 to 1000 XP. The Crystal Reapers, which showed "???", are now level 75, like Fader. As with any other creature, attacking one more than 15 levels above you deals only 10% of the damage.</li>
+<li><b>Tidy Chests:</b> locked items and slots (Shift+L, Shift+K), restock slots (Shift+R) and items pinned in the chest list are now saved with your character. Updating the modpack no longer erases them, and each character keeps its own. Marks already erased by earlier updates must be made again once.</li>
+<li><b>Character saving:</b> fixed an error that could stop your character from being saved and flood the log when certain extra mods, such as Wire's Acoustics, were installed alongside the modpack.</li>
+<li><b>Measuring FPS drops:</b> added PieceBatcher 1.2.1, with its optimizations turned off, so it does not change how the game looks or syncs. It is there to find what causes the severe FPS drops in some parts of the Black Forest. If you find such a place, stand still, open the console (F5) and type pos, pb loop, pb prof and pb scene. Wait 20 seconds, type pb loop and pb prof again, and send us the results.</li>
+</ul>
+<h3>Changelog 1.4.37</h3>
+<ul>
+<li><b>Arrows after death:</b> arrows that were equipped when you went fishing no longer stay in your inventory after you die. They now go to the tombstone with everything else.</li>
+<li><b>Alchemist items:</b> making the Flame, Ice, Lightning and Poison Wands, the transmuted books, Odin's Alchemy Wand, Odin's Dragon Staff and Odin's hats now trains Alchemy. The first time you make each item, and the first time you upgrade it to each level, is worth 50 potions. Making it again is worth 10.</li>
+<li><b>Astral Gemcutter:</b> each gem it cuts now trains Jewelcrafting for the player who added it, even if the cut fails. It no longer takes gems from nearby chests or from the ground by itself, so your simple gems are safe. Coal is still added automatically.</li>
+<li><b>Transmuted books:</b> at the Scribe Table, an alchemist can turn the Beginners and Advanced Magic Books and the Druids Tome into purple transmuted versions for 120, 360 or 1080 coins. They give the same Eitr without the movement and Eitr regeneration penalties. Making and using them takes Alchemy 20, 40 or 60 instead of Intellect. A book and its transmuted version do not add up.</li>
+<li><b>Mage armor:</b> the game's mage armors from the Mistlands, Ashlands and Deep North (and the Deep North mage cape) now follow the same progression as the other mage sets. They give maximum Eitr, have a set bonus that also counts pieces of the other mage set of the same biome, have more armor, and are weak to physical (+50%) and elemental (+25%) damage. Eitr regeneration is 27%, 32% or 37% per piece. The Mistlands and Ashlands sets ask for less Intellect, and the Mistlands one no longer asks for Endurance.</li>
+<li><b>Arcane Weaver and Frostfang:</b> their requirements and set bonuses were swapped. Frostfang (Mountain) now asks for Intellect 25 to 29 and its set gives +18 Eitr. Arcane Weaver (Plains) asks for Intellect 37 to 41 and gives +22.</li>
+<li><b>Eitr accessories:</b> they now have penalties like the other Eitr equipment. Wizards Belt: -10% movement and -30% Eitr regeneration. Eitr Earring, Ring and Necklace: -2% movement and -5% Eitr regeneration each.</li>
+<li><b>Attributes and professions:</b> each attribute point now gives +1% experience in two professions, up to double at 100 points. The professions panel shows your current bonus.
+<ul>
+<li>Strength: Mining and Blacksmithing</li>
+<li>Dexterity: Foraging and Exploration</li>
+<li>Intellect: Alchemy and Cooking</li>
+<li>Endurance: Lumberjacking and Sailing</li>
+<li>Vigour: Farming and Ranching</li>
+<li>Specializing: Jewelcrafting and Building</li>
+</ul></li>
+<li><b>Resetting attributes:</b> the first reset still costs 1 coin per point, but each reset raises the price per point by 1 coin. It falls by 1 each game day, back to 1. After you pay for a reset, you can reset again for free for 5 minutes, or until you gain experience in a profession. Messages tell you when this free period starts and ends, and when the price falls. Haldor no longer sells the Reset Trophy. The ones dropped by bosses still work.</li>
+<li><b>EpicJewels:</b> updated to 1.1.3, which adds a Vietnamese translation.</li>
+<li><b>Skill floors:</b> the level of a skill that death cannot take away (the light blue number in the skills window) now rises a little faster at first and slower the higher it gets. Without dying, it is still about 46 when the skill reaches 100. After that it keeps rising, but ever more slowly, and 100 is practically out of reach. Floors already earned are kept.</li>
+</ul>
 <h3>Changelog 1.4.36</h3>
 <ul>
 <li><b>Bosses:</b> Eikthyr, The Elder, Bonemass, Moder, Yagluth and The Queen now always drop one random piece of their armor set, plus one more random piece for each star. Before, each piece had a 20% chance, so a boss could drop none.</li>

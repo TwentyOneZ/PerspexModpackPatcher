@@ -12,8 +12,9 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.51")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.53")]
 [BepInDependency(MarketplaceQuestPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(TidyChestsPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [BepInDependency("ValheimLegends")]
 public sealed class Patcher : BaseUnityPlugin
@@ -37,20 +38,21 @@ public sealed class Patcher : BaseUnityPlugin
         AllowInWater = Config.Bind("Hearthstone", "AllowInWater", false, "Allow teleporting while in water.");
         registerFallbackItems = Config.Bind("Items", "RegisterFallbackItems", false,
             "Create basic slot trophies and Deathstone when WackysDatabase item definitions are not installed. Hearthstone and Marketstone are always registered.");
-        RepairPatch.CoinMultiplier = Config.Bind("Repair", "CoinMultiplier", 0.5f, "Fraction of the recipe's coin cost used for a full repair, scaled by wear.");
+        RepairPatch.CoinMultiplier = Config.Bind("Repair", "CoinMultiplier", 0.5f, "Fraction of the coins to craft the item used for a full repair, scaled by wear and by the durability gained with upgrades.");
         TrophyXpPatch.Configure(Config);
         ExplorationPatch.Configure(Config);
         LegendsMageFrostPatch.Configure(Config);
         GroupCoinSharePatch.Configure(Config);
         NightVetoPatch.Configure(Config);
         KeyPrompts.Configure(Config);
+        SailUrlPatch.Configure(Config);
         HotbarDiagnostics.Configure(Config, Logger);
         harmony = new Harmony("twentyonez.perspex.patcher");
         foreach (var type in AccessTools.GetTypesFromAssembly(typeof(Patcher).Assembly))
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.51 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.53 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -77,6 +79,11 @@ public sealed class Patcher : BaseUnityPlugin
             Install("Gem synergy page", () => GemSynergyPage.Install(harmony));
         if (loaded.Contains("EpicMMOSystem"))
             Install("EpicMMO levels", () => EpicMmoPatch.Install(harmony));
+        if (loaded.Contains("EpicMMOSystem") && loaded.Contains("Professions"))
+        {
+            ProfessionsPatch.ShowAttributes = Install("Profession attributes", () => ProfessionAttributesPatch.Install(harmony));
+            Install("Attribute reset", () => AttributeResetPatch.Install(harmony));
+        }
         if (loaded.Contains("ItemRequiresSkillLevel") && loaded.Contains("BowsBeforeHoes"))
             Install("Quiver ammo requirements", () => QuiverAmmoRequirementsPatch.Install(harmony));
         if (loaded.Contains("Cooking"))
@@ -85,6 +92,10 @@ public sealed class Patcher : BaseUnityPlugin
             Install("Backpack and mouse wheel", () => BackpackScrollPatch.Install(harmony));
         if (loaded.Contains("MagicPlugin") && loaded.Contains("PotionsPlus") && loaded.Contains("EpicMMOSystem"))
             Install("Alchemist magic", () => AlchemistMagicPatch.Install(harmony));
+        if (loaded.Contains("MagicPlugin") && loaded.Contains("Jewelcrafting"))
+            Install("Eitr jewelry", () => EitrJewelryPatch.Install(harmony));
+        if (loaded.Contains("Jewelcrafting"))
+            Install("Astral Gemcutter", () => AstralGemcutterPatch.Install(harmony));
         if (loaded.Contains("Resurrection"))
             Install("Resurrection dialog", () => ResurrectionDialogPatch.Install(harmony));
         if (loaded.Contains("ValheimLegends"))
@@ -178,6 +189,13 @@ public sealed class Patcher : BaseUnityPlugin
             Install("Queen's portal", () => QueenPortalPatch.Install(harmony));
         if (loaded.Contains("AutomaticFuel"))
             Install("Automatic fuel", () => AutomaticFuelPatch.Install(harmony));
+        if (loaded.Contains("VikingSails"))
+            Install("Sail image key", () => SailUrlPatch.Install(harmony));
+        if (loaded.Contains("SkillFloors"))
+            Install("Skill floors", () => SkillFloorsPatch.Install(harmony));
+        if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(TidyChestsPatch.Guid))
+            Install("Tidy Chests marks", () => TidyChestsPatch.Install(harmony));
+        Install("Ship alerts", () => ShipAlertPatch.Install(harmony));
         Install("Boss armor", () => BossArmorPatch.Install(harmony));
         if (loaded.Contains("LootBox"))
             Install("Loot box armor", () => LootBoxArmorPatch.Install(harmony));
@@ -257,7 +275,8 @@ public sealed class Patcher : BaseUnityPlugin
         syncLegends?.Invoke();
         if (nightVeto) NightVetoPatch.Update();
         KeyPrompts.Update();
-        ScreenText.Draw(NightVetoPatch.Text, KeyPrompts.Text);
+        SailUrlPatch.Update();
+        ScreenText.Draw(NightVetoPatch.Text, KeyPrompts.Text, ShipAlertPatch.Text);
         if (!Input.GetKeyDown(KeyCode.P)) return;
         var player = Player.m_localPlayer;
         var bed = player?.GetHoverObject()?.GetComponentInParent<Bed>();

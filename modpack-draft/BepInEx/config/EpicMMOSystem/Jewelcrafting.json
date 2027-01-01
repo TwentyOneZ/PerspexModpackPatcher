@@ -3,18 +3,24 @@
     "name": "Crystal_Frost_Reaper",
     "minExp": 3000,
     "maxExp": 4000,
-    "level": 0
+    "level": 75
   },
   {
     "name": "Crystal_Flame_Reaper",
     "minExp": 3000,
     "maxExp": 4000,
-    "level": 0
+    "level": 75
   },
   {
     "name": "Crystal_Soul_Reaper",
     "minExp": 3000,
     "maxExp": 4000,
-    "level": 0
+    "level": 75
+  },
+  {
+    "name": "JC_Crystal_Golem",
+    "minExp": 800,
+    "maxExp": 1000,
+    "level": 25
   }
 ]

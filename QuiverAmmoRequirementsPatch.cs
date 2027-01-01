@@ -38,7 +38,14 @@ internal static class QuiverAmmoRequirementsPatch
         foreach (var item in character.GetInventory().GetAllItems())
         {
             if (!Usable(item, ammoType)) continue;
+            // The game drops only items that are not marked as equipped when a player dies, and unequips only the current
+            // ammo. Without this, arrows replaced by fishing bait kept the mark and stayed with the player. Arrows inside
+            // a quiver are left alone: there the mark is the quiver's own selection.
+            var previous = (ItemDrop.ItemData)AmmoField.GetValue(character);
+            if (previous != null && previous != item && character.GetInventory().GetAllItems().Contains(previous))
+                character.UnequipItem(previous, false);
             AmmoField.SetValue(character, item);
+            item.m_equipped = true;
             return true;
         }
 

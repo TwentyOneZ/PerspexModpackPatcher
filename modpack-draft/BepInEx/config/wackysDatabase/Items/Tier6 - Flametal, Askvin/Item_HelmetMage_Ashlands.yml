@@ -5,7 +5,7 @@ m_description: >-
   $item_helmet_mage_ashlands_description
 
 
-  <color=YELLOW>Requires Intellect 79</color>
+  <color=YELLOW>Requires Intellect 67</color>
 clonePrefabName: 
 mockName: 
 mockBasePrefab: 
@@ -192,12 +192,12 @@ Damage:
   NonPlayer: 0
 Damage_Per_Level: 
 Armor:
-  armor: 19
+  armor: 24
   armorPerLevel: 2
 FoodStats: 
 Moddifiers:
   m_movementModifier: 0
-  m_EitrRegen: 0.3
+  m_EitrRegen: 0.32
   m_homeItemsStaminaModifier: 0
   m_heatResistanceModifier: 0
   m_jumpStaminaModifier: 0
@@ -207,8 +207,12 @@ Moddifiers:
   m_swimStaminaModifier: 0
   m_sneakStaminaModifier: 0
   m_runStaminaModifier: 0
-SE_Equip: 
-SE_SET_Equip: 
+SE_Equip:
+  EffectName: perspex_eitr_helmetmage_ashlands
+SE_SET_Equip:
+  SetName: Eitr Set Lv6
+  Size: 3
+  EffectName: magicalSetLv6
 SE_SET_Equips: 
 ShieldStats:
   m_blockPower: 10
@@ -255,7 +259,15 @@ m_maxQuality: 4
 m_value: 0
 ConsumableStatusEffect: 
 AppendToolTip: 
-damageModifiers: []
+damageModifiers:
+- Blunt:Weak
+- Slash:Weak
+- Pierce:Weak
+- Fire:SlightlyWeak
+- Frost:SlightlyWeak
+- Lightning:SlightlyWeak
+- Poison:SlightlyWeak
+- Damage:SlightlyWeak
 GEffects: 
 GEffectsPLUS:
   Hit_Effects: []

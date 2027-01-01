@@ -347,21 +347,15 @@
 - PrefabName: ArmorMageChest
   Requirements:
   - Skill: Intellect
-    Level: 57
+    Level: 50
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
     ExhibitionName: 
-  - Skill: Body
-    Level: 20
-    BlockCraft: false
-    BlockEquip: true
-    EpicMMO: true
-    ExhibitionName: Endurance
 - PrefabName: ArmorMageChest_Ashlands
   Requirements:
   - Skill: Intellect
-    Level: 83
+    Level: 74
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -369,21 +363,15 @@
 - PrefabName: ArmorMageLegs
   Requirements:
   - Skill: Intellect
-    Level: 56
+    Level: 49
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
     ExhibitionName: 
-  - Skill: Body
-    Level: 20
-    BlockCraft: false
-    BlockEquip: true
-    EpicMMO: true
-    ExhibitionName: Endurance
 - PrefabName: ArmorMageLegs_Ashlands
   Requirements:
   - Skill: Intellect
-    Level: 81
+    Level: 69
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -1296,6 +1284,14 @@
     BlockEquip: true
     EpicMMO: true
     ExhibitionName: 
+- PrefabName: BMP_AdvanceMagicBook_Transmuted
+  Requirements:
+  - Skill: Alchemy
+    Level: 40
+    BlockCraft: true
+    BlockEquip: true
+    EpicMMO: false
+    ExhibitionName: 
 - PrefabName: BMP_ArcticStaff
   Requirements:
   - Skill: Intellect
@@ -1319,6 +1315,14 @@
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
+    ExhibitionName: 
+- PrefabName: BMP_BeginnersMagicBook_Transmuted
+  Requirements:
+  - Skill: Alchemy
+    Level: 20
+    BlockCraft: true
+    BlockEquip: true
+    EpicMMO: false
     ExhibitionName: 
 - PrefabName: BMP_BeginnerStaff
   Requirements:
@@ -1375,6 +1379,14 @@
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
+    ExhibitionName: 
+- PrefabName: BMP_DruidsTome_Transmuted
+  Requirements:
+  - Skill: Alchemy
+    Level: 60
+    BlockCraft: true
+    BlockEquip: true
+    EpicMMO: false
     ExhibitionName: 
 - PrefabName: BMP_Dvergr_Earring
   Requirements:
@@ -1715,7 +1727,7 @@
 - PrefabName: BMR_PolarWolfCape
   Requirements:
   - Skill: Level
-    Level: 36
+    Level: 21
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -1723,7 +1735,7 @@
 - PrefabName: BMR_PolarWolfChest
   Requirements:
   - Skill: Intellect
-    Level: 41
+    Level: 29
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -1731,7 +1743,7 @@
 - PrefabName: BMR_PolarWolfHood
   Requirements:
   - Skill: Intellect
-    Level: 37
+    Level: 25
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -1739,7 +1751,7 @@
 - PrefabName: BMR_PolarWolfLegs
   Requirements:
   - Skill: Intellect
-    Level: 39
+    Level: 27
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -1843,7 +1855,7 @@
 - PrefabName: BMR_WarlocksCape
   Requirements:
   - Skill: Level
-    Level: 21
+    Level: 36
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -1851,7 +1863,7 @@
 - PrefabName: BMR_WarlocksHood
   Requirements:
   - Skill: Intellect
-    Level: 25
+    Level: 37
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -1859,7 +1871,7 @@
 - PrefabName: BMR_WarlocksPants
   Requirements:
   - Skill: Intellect
-    Level: 27
+    Level: 39
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -1867,7 +1879,7 @@
 - PrefabName: BMR_WarlocksVest
   Requirements:
   - Skill: Intellect
-    Level: 29
+    Level: 41
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -2800,14 +2812,8 @@
     ExhibitionName: Dexterity
 - PrefabName: HelmetMage
   Requirements:
-  - Skill: Body
-    Level: 19
-    BlockCraft: false
-    BlockEquip: true
-    EpicMMO: true
-    ExhibitionName: Endurance
   - Skill: Intellect
-    Level: 54
+    Level: 47
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
@@ -2815,7 +2821,7 @@
 - PrefabName: HelmetMage_Ashlands
   Requirements:
   - Skill: Intellect
-    Level: 79
+    Level: 67
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true

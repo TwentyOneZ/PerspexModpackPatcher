@@ -5,7 +5,7 @@ m_description: >-
   $item_helmet_mage_description
 
 
-  <color=YELLOW>Requires Endurance 19, Intellect 54</color>
+  <color=YELLOW>Requires Intellect 47</color>
 clonePrefabName: 
 mockName: 
 customIcon: 
@@ -135,14 +135,18 @@ Damage:
   Spirit: 0
 Damage_Per_Level: 
 Armor:
-  armor: 16
+  armor: 20
   armorPerLevel: 2
 FoodStats: 
 Moddifiers:
   m_movementModifier: 0
-  m_EitrRegen: 0.2
-SE_Equip: 
-SE_SET_Equip: 
+  m_EitrRegen: 0.27
+SE_Equip:
+  EffectName: perspex_eitr_helmetmage
+SE_SET_Equip:
+  SetName: Eitr Set Lv5
+  Size: 3
+  EffectName: magicalSetLv5
 ShieldStats:
   m_blockPower: 10
   m_blockPowerPerLevel: 0
@@ -173,7 +177,15 @@ m_toolTier: 0
 m_maxQuality: 7
 m_value: 0
 ConsumableStatusEffect: 
-damageModifiers: []
+damageModifiers:
+- Blunt:Weak
+- Slash:Weak
+- Pierce:Weak
+- Fire:SlightlyWeak
+- Frost:SlightlyWeak
+- Lightning:SlightlyWeak
+- Poison:SlightlyWeak
+- Damage:SlightlyWeak
 GEffects: 
 GEffectsPLUS:
   Hit_Effects: []

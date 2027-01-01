@@ -1,4 +1,4 @@
-using System;
+using System.Linq;
 using EpicMMOSystem;
 using HarmonyLib;
 using UnityEngine;
@@ -43,9 +43,15 @@ internal static class LegendsReactiveArmorPatch
     private static bool Input(Player player)
     {
         if (player != Player.m_localPlayer || !player.IsBlocking()) return true;
-        if (VL_Utility.Ability1_Input_Down) { Activate(player); return false; }
-        if (VL_Utility.Ability3_Input_Down) { Release(player); return false; }
-        return true;
+        if (VL_Utility.Ability1_Input_Down)
+        {
+            if (player.GetSEMan().GetStatusEffect(ArmorHash) is PerspexReactiveArmor { Charges: > 0 } armor)
+                Release(player, armor);
+            else Activate(player);
+            return false;
+        }
+        // Dekas releases its own version of the armor with Block + Ability 3.
+        return !VL_Utility.Ability3_Input_Down;
     }
 
     private static void Activate(Player player)
@@ -74,32 +80,45 @@ internal static class LegendsReactiveArmorPatch
         player.RaiseSkill(ValheimLegends.ValheimLegends.AbjurationSkill, VL_Utility.GetLightSkillGain * 3f);
     }
 
-    private static void Release(Player player)
+    private static void Release(Player player, PerspexReactiveArmor armor)
     {
         var effects = player.GetSEMan();
-        if (effects.GetStatusEffect(ArmorHash) is not PerspexReactiveArmor armor)
-        {
-            player.Message(MessageHud.MessageType.TopLeft, "Reactive Armor is not up.");
-            return;
-        }
-        var charges = armor.Charges;
-        foreach (var target in Character.GetAllCharacters())
-        {
-            if (charges <= 0) break;
-            if (target == null || !BaseAI.IsEnemy(player, target) ||
-                Vector3.Distance(player.transform.position, target.transform.position) > 6f ||
-                !VL_Utility.LOS_IsValid(target, player.transform.position, player.GetCenterPoint())) continue;
-            target.Stagger(target.transform.position - player.transform.position);
-            Effect(target, "fx_VL_ForwardLightningShock");
-            charges--;
-        }
         effects.RemoveStatusEffect(ArmorHash, false);
         var cooldown = effects.GetStatusEffect(CooldownHash);
         if (cooldown != null)
             cooldown.m_ttl = Mathf.Max(Cooldown() * 3f,
-                cooldown.m_ttl - Cooldown() * 3f * charges / armor.MaxCharges);
+                cooldown.m_ttl - Cooldown() * 3f * armor.Charges / armor.MaxCharges);
         ValheimLegends.ValheimLegends.shouldUseGuardianPower = false;
         Effect(player, "fx_VL_Lightburst");
+        Discharge(player, armor);
+    }
+
+    // Each of the nearest enemies takes the whole stored damage and is then staggered.
+    private static void Discharge(Player player, PerspexReactiveArmor armor)
+    {
+        var damage = armor.ReleaseDamage;
+        armor.Absorbed = 0f;
+        if (damage <= 0f) return;
+        var origin = player.transform.position;
+        var targets = Character.GetAllCharacters()
+            .Where(target => target != null && !target.IsDead() && BaseAI.IsEnemy(player, target) &&
+                             Vector3.Distance(origin, target.transform.position) <= 6f &&
+                             VL_Utility.LOS_IsValid(target, origin, player.GetCenterPoint()))
+            .OrderBy(target => Vector3.Distance(origin, target.transform.position))
+            .Take(armor.MaxCharges).ToList();
+        foreach (var target in targets)
+        {
+            var direction = target.transform.position - origin;
+            var hit = new HitData();
+            hit.m_damage.m_lightning = damage;
+            hit.m_point = target.GetCenterPoint();
+            hit.m_dir = direction.normalized;
+            hit.m_skill = ValheimLegends.ValheimLegends.AbjurationSkill;
+            hit.SetAttacker(player);
+            Effect(target, "fx_VL_ForwardLightningShock");
+            target.Damage(hit);
+            if (target != null && !target.IsDead()) target.Stagger(direction);
+        }
     }
 
     private static void Absorb(Character __instance, HitData hit)
@@ -116,6 +135,7 @@ internal static class LegendsReactiveArmorPatch
         var covered = Mathf.Clamp01(available / cost);
         player.UseStamina(Mathf.Min(available, cost));
         hit.ApplyModifier(1f - covered);
+        armor.Absorbed += damage * covered;
         if (!hit.m_ranged && hit.GetAttacker() is Character attacker)
         {
             attacker.Stagger(-hit.m_dir);
@@ -132,6 +152,7 @@ internal static class LegendsReactiveArmorPatch
         player.GetSEMan().RemoveStatusEffect(ArmorHash, false);
         var cooldown = player.GetSEMan().GetStatusEffect(CooldownHash);
         if (cooldown != null) cooldown.m_ttl = Mathf.Min(cooldown.m_ttl, Cooldown() * 3f);
+        Discharge(player, armor);
     }
 
     private static void Effect(Character target, string prefabName)
@@ -146,12 +167,16 @@ internal sealed class PerspexReactiveArmor : StatusEffect
     internal int Charges = 3;
     internal int MaxCharges = 3;
     internal float StaminaModifier = 1f;
+    internal float Absorbed;
+    private float releaseShare = 0.4f;
+
+    internal float ReleaseDamage => Absorbed * releaseShare * VL_GlobalConfigs.g_DamageModifer;
 
     public PerspexReactiveArmor()
     {
         name = "SE_VL_Reactivearmor";
         m_name = "Reactive Armor";
-        m_tooltip = "Absorbs hits using stamina. Release remaining charges while blocking.";
+        m_tooltip = "Absorbs hits using stamina and stores part of their damage. Released or broken, it strikes the nearest enemies with it.";
         m_icon = MageVisuals.Icon("StaffShield");
     }
 
@@ -162,7 +187,11 @@ internal sealed class PerspexReactiveArmor : StatusEffect
         MaxCharges = 3 + Mathf.RoundToInt(Mathf.Sqrt(2f * LegendsAttributes.Power(skill, Parameter.Body)));
         Charges = MaxCharges;
         StaminaModifier = 1f - LegendsAttributes.Power(skill, Parameter.Agility) / 300f;
+        releaseShare = 0.4f + 0.6f * LegendsAttributes.Share(skill, Parameter.Body);
     }
+
+    // Charges left and the damage a release would deal now.
+    public override string GetIconText() => $"{Charges} | {Mathf.RoundToInt(ReleaseDamage)}";
 
     public override void UpdateStatusEffect(float dt)
     {

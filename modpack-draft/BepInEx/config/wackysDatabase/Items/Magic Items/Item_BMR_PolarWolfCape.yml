@@ -5,7 +5,7 @@ m_description: >-
   $bmr_polarwolf_cape_description
 
 
-  <color=YELLOW>Requires Level 36</color>
+  <color=YELLOW>Requires Level 21</color>
 clonePrefabName: 
 mockName: 
 customIcon: 
@@ -39,9 +39,9 @@ Moddifiers:
 SE_Equip:
   EffectName: bmr_polarwolfcape
 SE_SET_Equip:
-  SetName: Eitr Set Lv4
+  SetName: Eitr Set Lv3
   Size: 3
-  EffectName: magicalSetLv4
+  EffectName: magicalSetLv3
 ShieldStats:
   m_blockPower: 10
   m_blockPowerPerLevel: 0

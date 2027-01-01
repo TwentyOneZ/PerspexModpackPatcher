@@ -24,9 +24,20 @@ public static class LegendsCompatibility
     // in Initialize loads that assembly too early and prevents the BepInEx entrypoint patch.
     public static void Finish()
     {
-        new Harmony("twentyonez.perspex.legends.preloader").Patch(
-            AccessTools.Method(typeof(Chainloader), "Start"),
+        var harmony = new Harmony("twentyonez.perspex.legends.preloader");
+        harmony.Patch(AccessTools.Method(typeof(Chainloader), "Start"),
             transpiler: new HarmonyMethod(typeof(LegendsCompatibility), nameof(RedirectPluginLoad)));
+        try
+        {
+            var resolver = Type.GetType("BepInEx.Preloader.PreloaderRunner, BepInEx.Preloader", true);
+            harmony.Patch(AccessTools.DeclaredMethod(resolver, "LocalResolve"),
+                prefix: new HarmonyMethod(typeof(LegendsCompatibility), nameof(ResolveDynamicLocations)));
+        }
+        catch (Exception error)
+        {
+            BepInEx.Logging.Logger.CreateLogSource("Perspex DynamicLocations compatibility")
+                .LogWarning("Could not hook the BepInEx assembly resolver: " + error);
+        }
     }
 
     public static IEnumerable<CodeInstruction> RedirectPluginLoad(IEnumerable<CodeInstruction> source)
@@ -69,7 +80,27 @@ public static class LegendsCompatibility
         }
     }
 
-    private static Assembly LoadDynamicLocations(string path)
+    private static Assembly dynamicLocations;
+
+    // A mod that searches the types of every assembly before DynamicLocations loads (Wire's Acoustics does) makes
+    // BepInEx resolve ValheimRAFT's reference from disk. ValheimRAFT would then keep using that unpatched copy.
+    public static bool ResolveDynamicLocations(ResolveEventArgs args, ref Assembly __result)
+    {
+        if (new AssemblyName(args.Name).Name != "DynamicLocations") return true;
+        if (dynamicLocations == null)
+        {
+            var path = Directory.GetFiles(Paths.PluginPath, "DynamicLocations.dll", SearchOption.AllDirectories).FirstOrDefault();
+            if (path == null) return true;
+            LoadDynamicLocations(path);
+        }
+        __result = dynamicLocations;
+        return false;
+    }
+
+    // The plugin loader and the resolver must share one copy.
+    private static Assembly LoadDynamicLocations(string path) => dynamicLocations ??= ReadDynamicLocations(path);
+
+    private static Assembly ReadDynamicLocations(string path)
     {
         var log = BepInEx.Logging.Logger.CreateLogSource("Perspex DynamicLocations compatibility");
         byte[] patched;

@@ -218,8 +218,8 @@ Increased movement, health and stamina regeneration. Reduced fall damage. Consum
 = Mais velocidade e regeneração de vida e vigor. Menos dano de queda. Consome éter para se manter.
 Reactive Armor
 = Armadura Reativa
-Absorbs hits using stamina. Release remaining charges while blocking.
-= Absorve golpes usando vigor. Libere as cargas restantes enquanto bloqueia.
+Absorbs hits using stamina and stores part of their damage. Released or broken, it strikes the nearest enemies with it.
+= Absorve golpes usando vigor e guarda parte do dano. Ao ser liberada ou quebrada, atinge com ele os inimigos mais próximos.
 Reactive Armor is recovering.
 = A Armadura Reativa está em recarga.
 Chi Power Up is recovering.
@@ -556,8 +556,6 @@ Consumed 1 {0} to heal your companion.
 = 1 {0!} usado para curar seu companheiro.
 Reactive Armor is not ready.
 = A Armadura Reativa está em recarga.
-Reactive Armor is not up.
-= A Armadura Reativa não está ativa.
 Smoke Bomb!
 = Bomba de Fumaça!
 Windfury! Spirit Shock is ready.
@@ -764,6 +762,40 @@ unlocks another profession.
 = desbloqueia outra profissão.
 Relearn at {0} of your previous level.
 = Reaprenda com {0} do seu nível anterior.
+Strength: +{0}% XP
+= Força: +{0}% XP
+Dexterity: +{0}% XP
+= Destreza: +{0}% XP
+Intellect: +{0}% XP
+= Inteligência: +{0}% XP
+Endurance: +{0}% XP
+= Resistência: +{0}% XP
+Vigour: +{0}% XP
+= Vitalidade: +{0}% XP
+Specializing: +{0}% XP
+= Especialização: +{0}% XP
++1% experience per point: {0} and {1}
+= +1% de experiência por ponto: {0!} e {1!}
+
+# --- Attribute reset ---
+Reset your {0} attribute points for free?
+= Redefinir de graça os seus {0} pontos de atributo?
+Free for another {0}, or until you gain experience in a profession.
+= Grátis por mais {0}, ou até você ganhar experiência em uma profissão.
+Reset your {0} attribute points for {1} Coins?
+= Redefinir os seus {0} pontos de atributo por {1} moedas?
+The price per point is now {0}. It rises by 1 with each reset and falls by 1 each day.
+= O preço por ponto agora é {0}. Sobe 1 a cada redefinição e cai 1 por dia.
+You do not have enough Coins: a Reset Trophy will be used.
+= Você não tem moedas suficientes: um Troféu de Reinicialização será usado.
+You need {0} Coins to reset your attributes.
+= Você precisa de {0} moedas para redefinir os atributos.
+For 5 minutes you can reset your attributes again for free, until you gain experience in a profession.
+= Por 5 minutos você pode redefinir os atributos de novo de graça, até ganhar experiência em uma profissão.
+The free attribute reset has ended. The next one costs {0} Coins per point.
+= A redefinição gratuita de atributos acabou. Agora custa {0} moeda(s) por ponto.
+Resetting your attributes is cheaper now: {0} Coins per point.
+= Redefinir os atributos ficou mais barato: {0} moeda(s) por ponto.
 
 You Can't Use This Ammo
 = Você não pode usar esta munição
@@ -1163,8 +1195,12 @@ Summons illusions of nearby enemies.
 = - Cada golpe gasta uma carga e vigor em vez de vida, e desequilibra quem ataca corpo a corpo.
 - Abjuration adds charges with Endurance and lowers the stamina spent with Dexterity.
 = - Abjuração aumenta as cargas com Resistência e reduz o vigor gasto com Destreza.
-- <color=yellow>Block + Warp</color> releases the remaining charges, staggering one enemy within 6m per charge and shortening the cooldown.
-= - <color=yellow>Bloqueio + Distorção</color> libera as cargas restantes, desequilibrando um inimigo a até 6m por carga e encurtando a recarga.
+- The armor stores 40% to 100% of the damage it absorbs, growing with Abjuration and Endurance.
+= - A armadura guarda de 40% a 100% do dano que absorve, conforme Abjuração e Resistência.
+- <color=yellow>Block + Light</color> again, or losing the last charge, strikes the nearest enemies within 6m, up to the maximum number of charges: each takes all the stored damage as lightning and is staggered.
+= - <color=yellow>Bloqueio + Luz</color> de novo, ou a perda da última carga, atinge os inimigos mais próximos a até 6m, no máximo um por carga máxima: cada um sofre todo o dano guardado como raio e é desequilibrado.
+- Releasing spends every charge, even with no enemy near. The more charges left, the shorter the cooldown.
+= - Liberar gasta todas as cargas, mesmo sem inimigos por perto. Quanto mais cargas restarem, menor a recarga.
 <color=#8CE07A>Safe Fall</color>
 = <color=#8CE07A>Queda Segura (Safe Fall)</color>
 <color=yellow>Hold jump</color> in the air to fall slowly; it consumes 18 stamina per second.
@@ -2079,10 +2115,6 @@ Well done angler! you have become quite a master at reeling in all the fish in V
 # --- Status effects of the item sets (WackysDatabase) ---
 Eitr Boost
 = Reforço de Éter
-Boost wearer's <color=orange>Eitr</color> by <color=orange>+{0}</color>. Movement speed reduced by 10%.
-= Aumenta o <color=orange>éter</color> de quem veste em <color=orange>+{0}</color>. Velocidade de movimento reduzida em 10%.
-Boost wearer's <color=orange>Eitr</color> by <color=orange>+{0}</color>. Movement speed reduced by 10%
-= Aumenta o <color=orange>éter</color> de quem veste em <color=orange>+{0}</color>. Velocidade de movimento reduzida em 10%
 Boost wearer's <color=orange>Eitr</color> by <color=orange>+{0}</color>.
 = Aumenta o <color=orange>éter</color> de quem veste em <color=orange>+{0}</color>.
 Barbarian's War Harness
@@ -2161,6 +2193,18 @@ Translocator Crystal
 = Cristal Translocador
 A translocator crystal that could be used to build an improved portal.
 = Um cristal translocador que pode ser usado para construir um portal melhorado.
+Transmuted Beginners Magic Book
+= Livro de Magia do Iniciante Transmutado
+Transmuted Advanced Magic Book
+= Livro de Magia Avançado Transmutado
+Transmuted Druids Tome
+= Tomo do Druida Transmutado
+A beginner's book whose burden an alchemist has transmuted away. Its Eitr does not add to that of the original book.
+= Livro de iniciante cujo fardo foi transmutado por um alquimista. O éter dele não se soma ao do livro original.
+An advanced book whose burden an alchemist has transmuted away. Its Eitr does not add to that of the original book.
+= Livro avançado cujo fardo foi transmutado por um alquimista. O éter dele não se soma ao do livro original.
+A druid's tome whose burden an alchemist has transmuted away. Its Eitr does not add to that of the original tome.
+= Tomo de druida cujo fardo foi transmutado por um alquimista. O éter dele não se soma ao do tomo original.
 Lesser Translocator Crystal
 = Cristal Translocador Menor
 A lesser translocator crystal that could be used to build an improved portal.
@@ -3445,6 +3489,8 @@ Learn GrandMaster {0} for {1} coins.
 = <color=YELLOW>Requer Destreza {0}</color>
 <color=YELLOW>Requires Endurance {0}</color>
 = <color=YELLOW>Requer Resistência {0}</color>
+<color=YELLOW>Requires Alchemy {0}</color>
+= <color=YELLOW>Requer Alquimia {0}</color>
 <color=YELLOW>Requires Intellect {0}</color>
 = <color=YELLOW>Requer Inteligência {0}</color>
 <color=YELLOW>Requires Level {0}</color>
@@ -5743,6 +5789,8 @@ The group invitation expired.
 # --- Night countdown ---
 The night will pass in {0}s ({1}/{2} in bed).
 = A noite vai passar em {0}s ({1}/{2} na cama).
+While steering, press {0} to set the sail image.
+= Ao pilotar, aperte {0} para definir a imagem da vela.
 Hold {0} to stop it.
 = Segure {0} para impedir.
 {0} stopped the night from passing ({1}/{2}).
@@ -5751,3 +5799,11 @@ The night will not pass: not enough players in bed.
 = A noite não vai passar: há poucos jogadores na cama.
 You cannot stop the night right now.
 = Você não pode impedir a passagem da noite agora.
+
+# --- Ship alerts ---
+{0} is under attack by {1} at the ward of {2}!
+= {0!} sob ataque de {1} no totem de {2}!
+{0} was destroyed by {1} at the ward of {2}!
+= {0!} foi destruído por {1} no totem de {2}!
+Custom vehicle
+= Veículo personalizado

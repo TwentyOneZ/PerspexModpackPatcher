@@ -41,7 +41,7 @@ internal static class LegendsDuelistChallengePatch
         if (view == null || !view.IsValid()) return;
         view.Register<ZDOID>(DeathRpc, (sender, id) =>
         {
-            if (player == Player.m_localPlayer) Finish(player, id);
+            if (player == Player.m_localPlayer) Finish(player, id, ZNetScene.instance?.FindInstance(id)?.GetComponent<Character>());
         });
     }
 
@@ -119,12 +119,7 @@ internal static class LegendsDuelistChallengePatch
         }
         player.UseStamina(VL_Utility.GetQuickShotCost);
         player.StartEmote("point");
-        var rich = stake >= LevelSystem.Instance.getLevel();
-        var position = target.GetCenterPoint();
-        var sound = ZNetScene.instance?.GetPrefab(rich ? "sfx_coins_pile_destroyed" : "sfx_coins_destroyed");
-        if (sound != null) UnityEngine.Object.Instantiate(sound, position, Quaternion.identity);
-        var visual = ZNetScene.instance?.GetPrefab(rich ? "vfx_coin_pile_destroyed" : "vfx_coin_stack_destroyed");
-        if (visual != null) UnityEngine.Object.Instantiate(visual, position, Quaternion.identity);
+        ShowCoins(target.GetCenterPoint(), stake);
         if (Death.Count + Mastery.Count >= 50) { Death.Clear(); Mastery.Clear(); }
         var duel = (target.GetMaxHealth(), target.GetHoverName());
         if (!target.IsOwner() || UnityEngine.Random.value < 0.33f)
@@ -149,7 +144,7 @@ internal static class LegendsDuelistChallengePatch
     {
         if (__instance == null || hit?.GetAttacker() != Player.m_localPlayer || hit.m_ranged ||
             !__instance.IsStaggering() || !Mastery.Remove(__instance.GetZDOID(), out var duel)) return;
-        Reward(Player.m_localPlayer, duel);
+        Reward(Player.m_localPlayer, duel, __instance.GetCenterPoint());
     }
 
     // The network id is read before the death, which may destroy the creature at once.
@@ -164,27 +159,39 @@ internal static class LegendsDuelistChallengePatch
         foreach (var player in Player.GetAllPlayers())
         {
             if (player == null || Vector3.Distance(player.transform.position, __instance.transform.position) > 70f) continue;
-            if (player == Player.m_localPlayer) { Finish(player, __state); continue; }
+            if (player == Player.m_localPlayer) { Finish(player, __state, __instance); continue; }
             var view = player.GetComponent<ZNetView>();
             if (view != null && view.IsValid()) view.InvokeRPC(DeathRpc, __state);
         }
     }
 
-    private static void Finish(Player player, ZDOID id)
+    // The creature may be gone from this game already; the coins then fly from the player.
+    private static void Finish(Player player, ZDOID id, Character creature)
     {
         if (ValheimLegends.ValheimLegends.vl_player?.vl_class != ValheimLegends.ValheimLegends.PlayerClass.Duelist) return;
-        if (Death.Remove(id, out var duel)) Reward(player, duel);
+        if (Death.Remove(id, out var duel)) Reward(player, duel, (creature != null ? creature : player).GetCenterPoint());
         else if (Mastery.Remove(id))
             player.GetSEMan().RemoveStatusEffect("SE_VL_Ability1_CD".GetStableHashCode(), false);
     }
 
-    private static void Reward(Player player, (float health, string name) duel)
+    private static void Reward(Player player, (float health, string name) duel, Vector3 position)
     {
         var amount = Mathf.CeilToInt(Mathf.Sqrt(duel.health) *
             (2f + LevelSystem.Instance.getAddCriticalChance() / 40f));
         if (!AwardCoins(player, amount)) return;
+        ShowCoins(position, amount);
         player.GetSEMan().RemoveStatusEffect("SE_VL_Ability1_CD".GetStableHashCode(), false);
         player.Message(MessageHud.MessageType.TopLeft, $"Spoiled {amount} coins from {duel.name}!");
+    }
+
+    // Flying coins and their sound: the large version when the coins are at least the player's level.
+    internal static void ShowCoins(Vector3 position, int amount)
+    {
+        var rich = amount >= LevelSystem.Instance.getLevel();
+        var sound = ZNetScene.instance?.GetPrefab(rich ? "sfx_coins_pile_destroyed" : "sfx_coins_destroyed");
+        if (sound != null) UnityEngine.Object.Instantiate(sound, position, Quaternion.identity);
+        var visual = ZNetScene.instance?.GetPrefab(rich ? "vfx_coin_pile_destroyed" : "vfx_coin_stack_destroyed");
+        if (visual != null) UnityEngine.Object.Instantiate(visual, position, Quaternion.identity);
     }
 
     internal static bool AwardCoins(Player player, int amount)

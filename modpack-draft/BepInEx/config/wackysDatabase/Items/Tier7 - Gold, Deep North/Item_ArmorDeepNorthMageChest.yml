@@ -22,12 +22,12 @@ Secondary_Attack:
 Damage: 
 Damage_Per_Level: 
 Armor:
-  armor: 22
+  armor: 28
   armorPerLevel: 2
 FoodStats: 
 Moddifiers:
   m_movementModifier: -0.02
-  m_EitrRegen: 0.6
+  m_EitrRegen: 0.37
   m_homeItemsStaminaModifier: 0
   m_heatResistanceModifier: 0
   m_jumpStaminaModifier: 0
@@ -37,8 +37,12 @@ Moddifiers:
   m_swimStaminaModifier: 0
   m_sneakStaminaModifier: 0
   m_runStaminaModifier: 0
-SE_Equip: 
-SE_SET_Equip: 
+SE_Equip:
+  EffectName: perspex_eitr_armordeepnorthmagechest
+SE_SET_Equip:
+  SetName: Eitr Set Lv7
+  Size: 3
+  EffectName: magicalSetLv7
 SE_SET_Equips: 
 ShieldStats:
   m_blockPower: 10
@@ -86,7 +90,14 @@ m_value: 0
 ConsumableStatusEffect: 
 AppendToolTip: 
 damageModifiers:
+- Blunt:Weak
+- Slash:Weak
+- Pierce:Weak
+- Fire:SlightlyWeak
 - Frost:Resistant
+- Lightning:SlightlyWeak
+- Poison:SlightlyWeak
+- Damage:SlightlyWeak
 GEffects: 
 GEffectsPLUS:
   Hit_Effects: []

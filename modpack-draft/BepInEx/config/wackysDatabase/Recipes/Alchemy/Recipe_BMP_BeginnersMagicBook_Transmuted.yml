@@ -1,0 +1,12 @@
+name: BMP_BeginnersMagicBook_Transmuted
+clonePrefabName: BMP_BeginnersMagicBook_Transmuted
+craftingStation: Scribe Table
+minStationLevel: 1
+maxStationLevelCap: 
+repairStation: 
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- BMP_BeginnersMagicBook:1:0:False
+- Coins:120:0:False

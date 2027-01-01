@@ -27,7 +27,7 @@ Armor:
 FoodStats: 
 Moddifiers:
   m_movementModifier: 0
-  m_EitrRegen: 0.2
+  m_EitrRegen: 0.37
   m_homeItemsStaminaModifier: 0
   m_heatResistanceModifier: 0
   m_jumpStaminaModifier: 0
@@ -37,8 +37,12 @@ Moddifiers:
   m_swimStaminaModifier: 0
   m_sneakStaminaModifier: 0
   m_runStaminaModifier: 0
-SE_Equip: 
-SE_SET_Equip: 
+SE_Equip:
+  EffectName: perspex_eitr_capedeepnorthmage
+SE_SET_Equip:
+  SetName: Eitr Set Lv7
+  Size: 3
+  EffectName: magicalSetLv7
 SE_SET_Equips: 
 ShieldStats:
   m_blockPower: 10
@@ -86,6 +90,9 @@ m_value: 0
 ConsumableStatusEffect: 
 AppendToolTip: 
 damageModifiers:
+- Blunt:SlightlyWeak
+- Slash:SlightlyWeak
+- Pierce:SlightlyWeak
 - Frost:Resistant
 GEffects: 
 GEffectsPLUS:

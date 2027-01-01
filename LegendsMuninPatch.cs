@@ -191,7 +191,9 @@ internal static class LegendsMuninPatch
             "<color=#7FC8FF>20 stamina | 120s cooldown</color>\n" +
             "- Each hit spends a charge and stamina instead of health, and staggers melee attackers.\n" +
             "- Abjuration adds charges with Endurance and lowers the stamina spent with Dexterity.\n" +
-            "- <color=yellow>Block + Warp</color> releases the remaining charges, staggering one enemy within 6m per charge and shortening the cooldown.\n" +
+            "- The armor stores 40% to 100% of the damage it absorbs, growing with Abjuration and Endurance.\n" +
+            "- <color=yellow>Block + Light</color> again, or losing the last charge, strikes the nearest enemies within 6m, up to the maximum number of charges: each takes all the stored damage as lightning and is staggered.\n" +
+            "- Releasing spends every charge, even with no enemy near. The more charges left, the shorter the cooldown.\n" +
             "\n" +
             "<color=#8CE07A>Safe Fall</color>\n" +
             "<color=yellow>Hold jump</color> in the air to fall slowly; it consumes 18 stamina per second.\n" +

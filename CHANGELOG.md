@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.2.53 — 2027-01-01
+
+- Metavoker (`LegendsReactiveArmorPatch.cs`): Reactive Armor stores 40% to 100% of the damage it absorbs, growing with Abjuration and Endurance. Block + Light again, or losing the last charge, deals all of it as lightning to each of the nearest enemies within 6 m (at most the maximum number of charges) and staggers them. Block + Warp no longer releases it. The status icon shows the charges and the stored damage.
+- AutomaticFuel (`AutomaticFuelPatch.cs`): fires, torches and braziers turned OFF with its key are no longer refilled: the key and the refill used different settings.
+- VikingSails (`SailUrlPatch.cs`): the hull of a ship no longer asks for the sail's URL. The player who steers sets it with a key (`Ships/SailImageKey`, Page Down), shown when aiming at the helm. For players in the water or outside the ship, aiming at the hull now works as the ladder when it is within reach.
+- Repair (`RepairPatch.cs`): the coin cost no longer adds the coins of every upgrade. A full repair costs `CoinMultiplier` (still 0.5) of the coins to craft the item, times the durability at its level divided by the durability at level 1, so each point of durability costs the same at every level. The blacksmith's durability bonus does not raise the price.
+- Wards (`ShipAlertPatch.cs`): when a creature hits or destroys a ship inside an active ward, the ward's owner and its permitted players see it on the screen wherever they are, at most once every 30 seconds per ship (the destruction is always shown). ValheimRAFT vehicles count as one ship. Damage is unchanged.
+- Rogue and Duelist (`LegendsRogueSnatchPatch.cs`, `LegendsDuelistChallengePatch.cs`): Pickpocket and winning a duel now show flying coins with their sound on the creature, as the duel challenge does. The large version is used when the coins are at least the player's level.
+- Tidy Chests (`TidyChestsPatch.cs`): the locked items and slots, the restock slots and the pinned items are now saved with the character and restored when it spawns. They were only in the mod's config file, which each modpack update replaces. A character without saved marks starts with those in the file.
+- Preloader (`LegendsCompatibility.cs`): the DynamicLocations fix now also applies when another mod, such as Wire's Acoustics, makes the game load DynamicLocations early. ValheimRAFT used the unpatched copy, which threw AmbiguousMatchException and stopped the character from being saved.
+
+## 0.2.52 — 2027-01-01
+
+- Ammo (`QuiverAmmoRequirementsPatch.cs`): when the ammo in use is replaced, such as arrows by fishing bait, the previous ammo is now unequipped. It used to stay marked as equipped, so it was not moved to the tombstone when the player died.
+- Alchemist items (`AlchemistMagicPatch.cs`): making an elemental wand, a transmuted book, Odin's Alchemy Wand, Odin's Dragon Staff or one of Odin's hats now trains Alchemy. The first time a character makes each item, or upgrades it to each level, counts as 50 potions. Making it again counts as 10, and repeating an upgrade gives nothing.
+- Astral Gemcutter (`AstralGemcutterPatch.cs`): each gem it cuts, well or badly, now gives its Jewelcrafting experience to the player who added it. Its description no longer promises a chance to skip gem tiers, which it never had.
+- AutomaticFuel (`AutomaticFuelPatch.cs`): it no longer puts gems in the Astral Gemcutter. It still adds the coal.
+- Eitr Ring and Eitr Necklace (`EitrJewelryPatch.cs`): each now takes 2% movement speed and 5% Eitr regeneration.
+- Profession experience (`ProfessionAttributesPatch.cs`): each point of an EpicMMO attribute gives 1% more experience in two professions. Strength: Mining and Blacksmithing. Dexterity: Foraging and Exploration. Intellect: Alchemy and Cooking. Endurance: Lumberjacking and Sailing. Vigour: Farming and Ranching. Specializing: Jewelcrafting and Building. The bonus is added to others, such as the Philosopher's Stone, and is shown in the professions panel and in the attribute tooltips.
+- Attribute reset (`AttributeResetPatch.cs`): costs the points returned x the character's reset counter. Each paid reset adds 1 to the counter and each game day removes 1, down to 1. After a paid reset, resetting again is free for 5 minutes or until the character gains experience in a profession. Free resets do not change the counter or the 5 minutes. Messages tell the player when the free period starts and ends and when the price falls.
+- Skill floors (`SkillFloorsPatch.cs`): the floor of a skill (the level that death cannot take away) now gains less experience as it rises: rate x (1 - floor / 100)^2. The modpack sets the SkillFloors rate to 0.34, so a character that never died still has a floor of about 46 when the skill reaches 100.
+
 ## 0.2.51 — 2026-12-31
 
 - Bosses (`BossArmorPatch.cs`): a boss with two or more armor pieces in its drops always gives one random piece, plus one for each star. The chances in the Drop That config are no longer used for them. Each piece used to be rolled on its own.

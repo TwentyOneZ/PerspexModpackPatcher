@@ -5,7 +5,7 @@ m_description: >-
   $bmr_warlocks_cape_description
 
 
-  <color=YELLOW>Requires Level 21</color>
+  <color=YELLOW>Requires Level 36</color>
 clonePrefabName: 
 mockName: 
 customIcon: 
@@ -39,9 +39,9 @@ Moddifiers:
 SE_Equip:
   EffectName: bmr_warlockscape
 SE_SET_Equip:
-  SetName: Eitr Set Lv3
+  SetName: Eitr Set Lv4
   Size: 3
-  EffectName: magicalSetLv3
+  EffectName: magicalSetLv4
 ShieldStats:
   m_blockPower: 10
   m_blockPowerPerLevel: 0
