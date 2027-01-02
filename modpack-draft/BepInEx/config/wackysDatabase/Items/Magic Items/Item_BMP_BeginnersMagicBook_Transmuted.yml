@@ -1,18 +1,16 @@
 name: BMP_BeginnersMagicBook_Transmuted
 m_weight: 2
-m_name: "Transmuted Beginners Magic Book"
+m_name: $bmp_beginners_magicbook
 m_description: >-
-  A beginner's book whose burden an alchemist has transmuted away. Its Eitr does not add to that of the original book.
+  $bmp_beginners_magicbook_description
 
 
-  <color=YELLOW>Requires Alchemy 20</color>
+  <color=YELLOW>Requires Intellect 8</color>
 clonePrefabName: BMP_BeginnersMagicBook
 mockName: 
-customIcon: BMP_BeginnersMagicBook_Transmuted.png
+customIcon: 
 material: 
-materials:
-- TransmutedBeginnersMagicBook
-- TransmutedBeginnersMagicBook
+materials: 
 customVisual: 
 snapshotRotation: 
 snapshotOnMaterialChange: true
@@ -27,8 +25,8 @@ Armor:
   armorPerLevel: 1
 FoodStats: 
 Moddifiers:
-  m_movementModifier: 0
-  m_EitrRegen: 0
+  m_movementModifier: -0.1
+  m_EitrRegen: -0.15
   m_homeItemsStaminaModifier: 0
   m_heatResistanceModifier: 0
   m_jumpStaminaModifier: 0

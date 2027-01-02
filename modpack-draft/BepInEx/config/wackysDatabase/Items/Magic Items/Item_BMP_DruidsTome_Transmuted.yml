@@ -1,15 +1,15 @@
 name: BMP_DruidsTome_Transmuted
 m_weight: 2
-m_name: "Transmuted Druids Tome"
+m_name: $bmp_druidstome
 m_description: >-
-  A druid's tome whose burden an alchemist has transmuted away. Its Eitr does not add to that of the original tome.
+  $bmp_druidstome_description
 
 
-  <color=YELLOW>Requires Alchemy 60</color>
+  <color=YELLOW>Requires Intellect 60</color>
 clonePrefabName: BMP_DruidsTome
 mockName: 
-customIcon: BMP_DruidsTome_Transmuted.png
-material: TransmutedDruidsTome
+customIcon: 
+material: 
 materials: 
 customVisual: 
 snapshotRotation: 
@@ -25,8 +25,8 @@ Armor:
   armorPerLevel: 1
 FoodStats: 
 Moddifiers:
-  m_movementModifier: 0
-  m_EitrRegen: 0
+  m_movementModifier: -0.1
+  m_EitrRegen: -0.25
   m_homeItemsStaminaModifier: 0
   m_heatResistanceModifier: 0
   m_jumpStaminaModifier: 0

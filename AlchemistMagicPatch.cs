@@ -8,7 +8,7 @@ namespace PerspexModpackPatcher;
 
 // Anyone makes, upgrades and uses the Flame, Ice, Lightning and Poison Wands. They have one level per biome, and each
 // asks for more Intellect to use. ItemRequiresSkillLevel has one requirement per item, so it keeps the one of level 1.
-// Making a transmuted book or an item of Odin, or transmuting a weapon or armor (TransmutationPatch), trains Alchemy
+// Making an item of Odin, or transmuting a weapon or armor (TransmutationPatch), trains Alchemy
 // like a small batch of potions. Upgrades do not.
 // Odin's hats, also made by alchemists, strengthen the wands (Wizard) and the Staff of Healing (Warlock).
 internal static class AlchemistMagicPatch
@@ -24,7 +24,6 @@ internal static class AlchemistMagicPatch
         { "BMP_FlameWand", "BMP_IceWand", "BMP_LightningWand", "BMP_PoisonWand" };
     private static readonly HashSet<string> OtherTraining = new()
     {
-        "BMP_BeginnersMagicBook_Transmuted", "BMP_AdvanceMagicBook_Transmuted", "BMP_DruidsTome_Transmuted",
         "Odins_Alchemy_Wand", "Odins_Dragon_Staff", "Odins_Wizard_Hat", "Odins_Warlock_Hat"
     };
     internal static readonly Skills.SkillType AlchemySkill =

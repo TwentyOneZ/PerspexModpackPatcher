@@ -1,15 +1,15 @@
 name: BMP_AdvanceMagicBook_Transmuted
 m_weight: 2
-m_name: "Transmuted Advanced Magic Book"
+m_name: $bmp_advance_magicbook
 m_description: >-
-  An advanced book whose burden an alchemist has transmuted away. Its Eitr does not add to that of the original book.
+  $bmp_advance_magicbook_description
 
 
-  <color=YELLOW>Requires Alchemy 40</color>
+  <color=YELLOW>Requires Intellect 42</color>
 clonePrefabName: BMP_AdvanceMagicBook
 mockName: 
-customIcon: BMP_AdvanceMagicBook_Transmuted.png
-material: TransmutedAdvanceMagicBook
+customIcon: 
+material: 
 materials: 
 customVisual: 
 snapshotRotation: 
@@ -25,8 +25,8 @@ Armor:
   armorPerLevel: 1
 FoodStats: 
 Moddifiers:
-  m_movementModifier: 0
-  m_EitrRegen: 0
+  m_movementModifier: -0.1
+  m_EitrRegen: -0.2
   m_homeItemsStaminaModifier: 0
   m_heatResistanceModifier: 0
   m_jumpStaminaModifier: 0

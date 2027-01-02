@@ -1286,11 +1286,11 @@
     ExhibitionName: 
 - PrefabName: BMP_AdvanceMagicBook_Transmuted
   Requirements:
-  - Skill: Alchemy
-    Level: 40
-    BlockCraft: true
+  - Skill: Intellect
+    Level: 42
+    BlockCraft: false
     BlockEquip: true
-    EpicMMO: false
+    EpicMMO: true
     ExhibitionName: 
 - PrefabName: BMP_ArcticStaff
   Requirements:
@@ -1318,11 +1318,11 @@
     ExhibitionName: 
 - PrefabName: BMP_BeginnersMagicBook_Transmuted
   Requirements:
-  - Skill: Alchemy
-    Level: 20
-    BlockCraft: true
+  - Skill: Intellect
+    Level: 8
+    BlockCraft: false
     BlockEquip: true
-    EpicMMO: false
+    EpicMMO: true
     ExhibitionName: 
 - PrefabName: BMP_BeginnerStaff
   Requirements:
@@ -1382,11 +1382,11 @@
     ExhibitionName: 
 - PrefabName: BMP_DruidsTome_Transmuted
   Requirements:
-  - Skill: Alchemy
+  - Skill: Intellect
     Level: 60
-    BlockCraft: true
+    BlockCraft: false
     BlockEquip: true
-    EpicMMO: false
+    EpicMMO: true
     ExhibitionName: 
 - PrefabName: BMP_Dvergr_Earring
   Requirements:

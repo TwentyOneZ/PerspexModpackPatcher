@@ -10,8 +10,10 @@ using UnityEngine.UI;
 
 namespace PerspexModpackPatcher;
 
-// In a tab of the Alchemy Table (TransmutationTab), an alchemist transmutes any weapon or piece of armor at any level: half the weight and half the
-// movement penalty for everyone, and less penalty still for a wearer who knows Alchemy. The item stays the same item,
+// In a tab of the Alchemy Table (TransmutationTab), an alchemist transmutes any weapon, shield or piece of armor that
+// slows the wearer, at any level: half the weight and half the movement penalty for everyone. Gear without a penalty is
+// left out, as are the things that slow by how they are carried and not by their material: backpacks, books, jewelry,
+// quivers, torches and lanterns. A mark on one of those, from before this rule, does nothing. The item stays the same item,
 // with a mark in its saved data, so its set, upgrades, gems, requirements and repairs are those of the original.
 // The marked item gets its own copy of the game's shared data, so that other mods also read the new weight, penalty
 // and icon. TransmutationVisuals colors it.
@@ -20,9 +22,7 @@ internal static class TransmutationPatch
     internal const string Mark = "Perspex_Transmuted";
     private const float Weight = 0.5f;
     private const float Penalty = 0.5f;
-    private const float AlchemistPenalty = 0.25f; // of the original penalty, at Alchemy 100
     private const int CostFactor = 4;
-    private const int MovementIndex = 0; // of Player.s_equipmentModifierSources
     private const string Purple = "#C080FF";
 
     private sealed class Tier
@@ -63,7 +63,7 @@ internal static class TransmutationPatch
         { "Gold", 7 }, { "Frostwood", 7 }, { "MooseHide", 7 }, { "MooseSinew", 7 }, { "NornThread", 7 }, { "FrostCore", 7 }
     };
 
-    private static readonly Dictionary<string, int> NoRecipe = new() { { "BBH_Yagluth_Quiver", 4 }, { "SwordIronFire", 6 } };
+    private static readonly Dictionary<string, int> NoRecipe = new() { { "SwordIronFire", 6 } };
 
     // Weapons only by their type.
     private static readonly HashSet<string> NotGear = new()
@@ -86,17 +86,12 @@ internal static class TransmutationPatch
     private static readonly ConditionalWeakTable<Recipe, Offer> Offers = new();
     private static readonly MethodInfo Clone = AccessTools.Method(typeof(object), "MemberwiseClone");
 
-    private static AccessTools.FieldRef<Player, float[]> modifiers;
     private static FieldInfo selectedRecipe, availableRecipes;
     private static bool purpleTitle;
     private static MethodInfo recipeOf, elementOf, changed, setupEquipment, updatePanel, inCraftTab;
 
     internal static void Install(Harmony harmony)
     {
-        modifiers = AccessTools.FieldRefAccess<Player, float[]>("m_equipmentModifierValues");
-        if (AccessTools.Field(typeof(Player), "s_equipmentModifierSources")?.GetValue(null) is not string[] sources
-            || sources[MovementIndex] != "m_movementModifier")
-            throw new MissingFieldException("Player", "s_equipmentModifierSources");
         selectedRecipe = AccessTools.Field(typeof(InventoryGui), "m_selectedRecipe");
         availableRecipes = AccessTools.Field(typeof(InventoryGui), "m_availableRecipes");
         recipeOf = AccessTools.PropertyGetter(selectedRecipe?.FieldType, "Recipe");
@@ -112,8 +107,6 @@ internal static class TransmutationPatch
         HarmonyMethod Early(string name) => new(typeof(TransmutationPatch), name) { priority = Priority.First };
         HarmonyMethod Late(string name) => new(typeof(TransmutationPatch), name) { priority = Priority.Last };
         harmony.Patch(changed, prefix: Early(nameof(BeforeChanged)));
-        // First, while the Jewelcrafting gem that frees the shield of its penalty still has it removed.
-        harmony.Patch(AccessTools.Method(typeof(Player), "UpdateModifiers"), postfix: Early(nameof(AfterUpdateModifiers)));
         harmony.Patch(AccessTools.Method(typeof(ItemDrop.ItemData), nameof(ItemDrop.ItemData.GetTooltip), new[] { typeof(int) }),
             postfix: Late(nameof(AfterTooltip)));
         harmony.Patch(AccessTools.Method(typeof(InventoryGrid), "CreateItemTooltip"),
@@ -131,7 +124,7 @@ internal static class TransmutationPatch
     // --- The marked item ---
 
     internal static bool IsMarked(ItemDrop.ItemData item) =>
-        item?.m_customData is { Count: > 0 } data && data.ContainsKey(Mark);
+        item?.m_customData is { Count: > 0 } data && data.ContainsKey(Mark) && IsSlowingGear(item);
 
     private static void BeforeChanged(List<ItemDrop.ItemData> ___m_inventory)
     {
@@ -183,36 +176,18 @@ internal static class TransmutationPatch
             "The armor's materials were transmuted to be lighter, without losing their strength.",
         ItemDrop.ItemData.ItemType.Shield =>
             "The shield's materials were transmuted to be lighter, without losing their strength.",
-        ItemDrop.ItemData.ItemType.Misc =>
-            "The quiver's materials were transmuted to be lighter, without losing their strength.",
         _ => "The weapon's materials were transmuted to be lighter, without losing their power."
     };
-
-    private static float AlchemyOf(Player player) =>
-        Mathf.Clamp(player.GetSkills().GetSkillLevel(AlchemistMagicPatch.AlchemySkill), 0f, 100f);
-
-    private static void AfterUpdateModifiers(Player __instance)
-    {
-        var values = modifiers(__instance);
-        if (values == null || values.Length <= MovementIndex) return;
-        var removed = 0f;
-        foreach (var item in __instance.GetInventory().GetAllItems())
-            if (item.m_equipped && item.m_shared.m_movementModifier < 0f && IsMarked(item) && Copies.TryGetValue(item.m_shared, out _))
-                removed -= item.m_shared.m_movementModifier / Penalty;
-        if (removed > 0f) values[MovementIndex] += removed * AlchemistPenalty * AlchemyOf(__instance) / 100f;
-    }
 
     private static string Percent(float value) => (value * 100f).ToString("0.##", CultureInfo.InvariantCulture);
 
     private static void AfterTooltip(ItemDrop.ItemData __instance, ref string __result)
     {
-        var player = Player.m_localPlayer;
-        if (!player || !IsMarked(__instance) || !Copies.TryGetValue(__instance.m_shared, out var original)) return;
+        if (!IsMarked(__instance) || !Copies.TryGetValue(__instance.m_shared, out var original)) return;
         string Line(string text) => $"\n<color={Purple}>{TranslationPatch.Text(text)}</color>";
         __result += "\n" + Line("Transmuted: half the weight");
-        if (original.Movement >= 0f) return;
-        var kept = Penalty - AlchemistPenalty * AlchemyOf(player) / 100f;
-        __result += Line($"Your movement penalty with it: {Percent(original.Movement * kept)}% instead of {Percent(original.Movement)}%");
+        if (original.Movement < 0f)
+            __result += Line($"Movement penalty: {Percent(original.NewMovement)}% instead of {Percent(original.Movement)}%");
     }
 
     // The title is changed on its way in: the game rebuilds a tooltip whose texts differ from the ones it gave.
@@ -227,10 +202,14 @@ internal static class TransmutationPatch
 
     // --- What can be transmuted, and its price ---
 
-    internal static bool CanTransmute(ItemDrop.ItemData item)
+    internal static bool CanTransmute(ItemDrop.ItemData item) => IsSlowingGear(item) && !IsMarked(item);
+
+    // The penalty is read from the prefab: some gems take it from the item for a moment.
+    private static bool IsSlowingGear(ItemDrop.ItemData item)
     {
         var shared = item?.m_shared;
-        if (shared == null || !item.m_dropPrefab || shared.m_maxStackSize != 1 || IsMarked(item)) return false;
+        if (shared == null || !item.m_dropPrefab || shared.m_maxStackSize != 1) return false;
+        if (!item.m_dropPrefab.TryGetComponent<ItemDrop>(out var prefab) || prefab.m_itemData.m_shared.m_movementModifier >= 0f) return false;
         var name = item.m_dropPrefab.name;
         // Cast pieces become another item in the furnace; backpacks set their own weight and penalty.
         if (name.EndsWith("Uncooked", StringComparison.Ordinal) || name.Contains("Backpack") || NotGear.Contains(name)) return false;
@@ -247,8 +226,6 @@ internal static class TransmutationPatch
             case ItemDrop.ItemData.ItemType.Bow:
             case ItemDrop.ItemData.ItemType.Attach_Atgeir:
                 return true;
-            case ItemDrop.ItemData.ItemType.Misc:
-                return name.EndsWith("_Quiver", StringComparison.Ordinal);
             default:
                 return false;
         }
@@ -301,18 +278,12 @@ internal static class TransmutationPatch
     internal static bool IsAlchemist(Player player) =>
         player.GetSkills().GetSkillLevel(AlchemistMagicPatch.AlchemySkill) >= Tiers[0].Alchemy;
 
-    // The books are ordinary recipes of the table, moved from its craft tab to ours.
     private static void BeforeRecipeList(InventoryGui __instance, List<Recipe> recipes)
     {
         var player = Player.m_localPlayer;
         if (!player || recipes == null || !(bool)inCraftTab.Invoke(__instance, null)) return;
-        if (!TransmutationTab.AtTable(player)) return;
-        if (!TransmutationTab.Selected)
-        {
-            if (TransmutationTab.Exists) recipes.RemoveAll(TransmutationTab.IsBook);
-            return;
-        }
-        recipes.RemoveAll(recipe => !TransmutationTab.IsBook(recipe));
+        if (!TransmutationTab.AtTable(player) || !TransmutationTab.Selected) return;
+        recipes.Clear();
         var station = player.GetCurrentCraftingStation();
         foreach (var item in player.GetInventory().GetAllItems())
             if (CanTransmute(item) && OfferFor(item, station) is { } recipe) recipes.Add(recipe);
@@ -391,6 +362,7 @@ internal static class TransmutationPatch
         ___m_craftTimer = -1f;
         if (!Transmute(player, ___m_craftRecipe, offer)) return;
         if (station) station.m_craftItemDoneEffects.Create(player.transform.position, Quaternion.identity);
+        TransmutationTab.Celebrate(player);
         updatePanel.Invoke(__instance, new object[] { false });
     }
 
@@ -408,8 +380,7 @@ internal static class TransmutationPatch
             TranslationPatch.Text($"Weight: {Percent(shared.m_weight / 100f)} to {Percent(shared.m_weight * Weight / 100f)}");
         if (shared.m_movementModifier < 0f)
             text += "\n" + TranslationPatch.Text(
-                $"Movement penalty: {Percent(shared.m_movementModifier)}% to {Percent(shared.m_movementModifier * Penalty)}%") +
-                "\n" + TranslationPatch.Text($"With Alchemy 100: {Percent(shared.m_movementModifier * (Penalty - AlchemistPenalty))}%");
+                $"Movement penalty: {Percent(shared.m_movementModifier)}% to {Percent(shared.m_movementModifier * Penalty)}%");
         __instance.m_recipeDecription.text = text +
             $"\n\n<color={(able ? "#00FF00" : "#FF0000")}>{TranslationPatch.Text($"Requires Alchemy {tier.Alchemy} to transmute")}</color>";
         __instance.m_variantButton.gameObject.SetActive(false);

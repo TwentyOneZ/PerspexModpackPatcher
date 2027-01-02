@@ -95,7 +95,7 @@ public sealed class Patcher : BaseUnityPlugin
             Install("Alchemist magic", () => AlchemistMagicPatch.Install(harmony));
             Install("Transmute tab", () => TransmutationTab.Install(harmony));
             if (Install("Transmuted equipment", () => TransmutationPatch.Install(harmony)))
-                Install("Transmuted colors", () => TransmutationVisuals.Install(harmony));
+                Install("Transmuted colors", () => TransmutationVisuals.Install(harmony, Config));
         }
         if (loaded.Contains("MagicPlugin") && loaded.Contains("Jewelcrafting"))
             Install("Eitr jewelry", () => EitrJewelryPatch.Install(harmony));

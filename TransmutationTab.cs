@@ -8,50 +8,34 @@ using UnityEngine.UI;
 
 namespace PerspexModpackPatcher;
 
-// A third tab at the Alchemy Table, for alchemists, with all that is transmuted: weapons and armor (TransmutationPatch)
-// and the magic books, which are ordinary recipes of that table. The game and the other mods take it for the craft tab.
+// A third tab at the Alchemy Table, for alchemists, to transmute weapons and armor (TransmutationPatch).
 internal static class TransmutationTab
 {
     private const string Table = "opalchemy"; // PotionsPlus
     private const float Spacing = 107f; // as VNEI, which places its own tab after the last one that is shown
 
-    private static readonly HashSet<string> Books = new()
-        { "BMP_BeginnersMagicBook_Transmuted", "BMP_AdvanceMagicBook_Transmuted", "BMP_DruidsTome_Transmuted" };
-
-    private static AccessTools.FieldRef<InventoryGui, Recipe> craftRecipe;
     private static Action<InventoryGui> refresh;
     private static Button tab;
 
     internal static void Install(Harmony harmony)
     {
-        craftRecipe = AccessTools.FieldRefAccess<InventoryGui, Recipe>("m_craftRecipe");
         var update = AccessTools.Method(typeof(InventoryGui), "UpdateCraftingPanel");
         refresh = gui => update.Invoke(gui, new object[] { false });
-        // PotionsPlus gives extra copies and experience for anything made at its table.
-        var extras = AccessTools.Method("PotionsPlus.PotionsPlus+ApplyAlchemySkillOnAlchemyTableCrafting:Postfix");
-        if (extras == null || extras.GetParameters().Length == 0 || extras.GetParameters()[0].ParameterType != typeof(InventoryGui))
-            throw new MissingMethodException("PotionsPlus", "ApplyAlchemySkillOnAlchemyTableCrafting");
-
         HarmonyMethod Mine(string name, int order) => new(typeof(TransmutationTab), name) { priority = order };
-        harmony.Patch(extras, prefix: Mine(nameof(NotForBooks), Priority.First));
         harmony.Patch(AccessTools.Method(typeof(InventoryGui), "Awake"), postfix: Mine(nameof(AfterAwake), Priority.Last));
         harmony.Patch(update, prefix: Mine(nameof(BeforeUpdatePanel), Priority.First));
         harmony.Patch(AccessTools.Method(typeof(InventoryGui), "InCraftTab"), postfix: Mine(nameof(AfterInCraftTab), Priority.Last));
+        var place = AccessTools.Method("VNEI.UI.MainVneiHandler:UpdateTabPosition");
+        if (place != null) harmony.Patch(place, postfix: Mine(nameof(AfterVneiPosition), Priority.Last));
     }
 
-    internal static bool Exists => tab;
-
     internal static bool Selected => tab && tab.gameObject.activeSelf && !tab.interactable;
-
-    internal static bool IsBook(Recipe recipe) => recipe && recipe.m_item && Books.Contains(recipe.m_item.gameObject.name);
 
     internal static bool AtTable(Player player)
     {
         var station = player ? player.GetCurrentCraftingStation() : null;
         return station && station.name.StartsWith(Table, StringComparison.Ordinal);
     }
-
-    private static bool NotForBooks(InventoryGui __0) => !IsBook(craftRecipe(__0));
 
     private static void AfterInCraftTab(ref bool __result)
     {
@@ -68,6 +52,45 @@ internal static class TransmutationTab
         tab.onClick.AddListener(() => Select(__instance));
         tab.interactable = true;
         tab.gameObject.SetActive(false);
+        Label();
+    }
+
+    // The game keeps writing the original text again on every label it has translated once. The copy must not be one of
+    // them: it gets its own text before the game first translates the screen, and is forgotten if it was already there.
+    private static void Label()
+    {
+        var text = TranslationPatch.Text("Transmute").ToUpperInvariant(); // as the other tabs
+        foreach (var name in new[] { "Text", "Selected/Text (1)" })
+        {
+            var child = tab.transform.Find(name);
+            if (!child || !child.TryGetComponent<TMP_Text>(out var label)) continue;
+            Localization.instance.RemoveTextFromCache(label);
+            if (label.text != text) label.text = text;
+        }
+    }
+
+    // VNEI goes after the last thing shown before it, which can be the border under the tabs: too low, and over our tab.
+    private static void AfterVneiPosition()
+    {
+        var row = InventoryGui.instance ? InventoryGui.instance.m_tabUpgrade.transform.parent : null;
+        var own = row ? row.Find("VNEI") : null;
+        if (!own) return;
+        for (var i = own.GetSiblingIndex() - 1; i >= 0; i--)
+        {
+            var other = row.GetChild(i);
+            if (!other.gameObject.activeSelf || !other.GetComponent<Button>()) continue;
+            ((RectTransform)own).anchoredPosition = ((RectTransform)other).anchoredPosition + new Vector2(Spacing, 0f);
+            return;
+        }
+    }
+
+    // The effects of the Philosopher's Stones of PotionsPlus. The other players see and hear them too.
+    internal static void Celebrate(Player player)
+    {
+        MageVisuals.Spawn("PP_sfx_stoneuse", player.transform.position);
+        MageVisuals.Spawn("VFX_PurplePotionDrink", player.transform.position);
+        var station = player.GetCurrentCraftingStation();
+        if (station) MageVisuals.Spawn("VFX_StonePurple", station.transform.position + Vector3.up * 0.8f);
     }
 
     // Through the craft tab, so that every other tab closes and the other mods start the list over.
@@ -106,7 +129,7 @@ internal static class TransmutationTab
         }
         tab.gameObject.SetActive(shown);
         if (!shown) return;
-        tab.GetComponentInChildren<TMP_Text>(true).text = TranslationPatch.Text("Transmute");
+        Label();
         ((RectTransform)tab.transform).anchoredPosition =
             ((RectTransform)__instance.m_tabUpgrade.transform).anchoredPosition + new Vector2(Spacing, 0f);
     }

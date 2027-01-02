@@ -1,8 +1,0 @@
-name: TransmutedAdvanceMagicBook
-original: bmp_PP_Standard_Material
-overwrite: false
-changes:
-  colors:
-    _Color: [0.671, 0.316, 1.738, 1]
-  floats: {}
-  textures: {}

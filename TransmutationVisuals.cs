@@ -2,21 +2,21 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace PerspexModpackPatcher;
 
-// Colors the transmuted items purple, like the transmuted books: icon, item on the ground, on stands, in the hands, on
+// Colors the transmuted items purple: icon, item on the ground, on stands, in the hands, on
 // the back and on the body. Which slots of a player or armor stand are transmuted is one number in its network data,
 // with a bit for each VisSlot, so everyone with this patcher sees it.
 internal static class TransmutationVisuals
 {
     private const string ZdoSlots = "Perspex_TransmutedSlots";
     private const string ZdoStand = "Perspex_TransmutedStand";
-    private const int QuiverBit = 1 << 20;
-    private static readonly Color Tint = new(0.85f, 0.4f, 2.2f, 1f); // the one of the books' materials
+    private static readonly Color FullTint = new(0.85f, 0.4f, 2.2f, 1f);
     private static readonly int Slots = ZdoSlots.GetStableHashCode();
     private static readonly int Stand = ZdoStand.GetStableHashCode();
     private static readonly int ColorId = Shader.PropertyToID("_Color");
@@ -46,12 +46,17 @@ internal static class TransmutationVisuals
     private static AccessTools.FieldRef<VisEquipment, ZNetView> view;
     private static AccessTools.FieldRef<VisEquipment, SkinnedMeshRenderer> body;
     private static readonly Dictionary<string, AccessTools.FieldRef<Humanoid, ItemDrop.ItemData>> worn = new();
-    private static MethodInfo equippedQuiver;
-    private static FieldInfo quiverInstance;
     private static bool headless;
+    private static ConfigEntry<float> strength;
 
-    internal static void Install(Harmony harmony)
+    private static Color Tint => UnityEngine.Color.Lerp(UnityEngine.Color.white, FullTint, strength.Value);
+
+    internal static void Install(Harmony harmony, ConfigFile config)
     {
+        strength = config.Bind("Transmutation", "ColorStrength", 0.1f, new ConfigDescription(
+            "How purple transmuted items look to you: 0 is the original color, 1 is a strong purple. Items in the world change at once; icons change the next time the game starts.",
+            new AcceptableValueRange<float>(0f, 1f)));
+        strength.SettingChanged += (_, _) => Repaint();
         headless = SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null;
         view = AccessTools.FieldRefAccess<VisEquipment, ZNetView>("m_nview");
         body = AccessTools.FieldRefAccess<VisEquipment, SkinnedMeshRenderer>("m_bodyModel");
@@ -73,27 +78,12 @@ internal static class TransmutationVisuals
             prefix: Early(nameof(BeforeArmorStand)), postfix: Late(nameof(AfterArmorStand)));
         harmony.Patch(AccessTools.Method(typeof(ItemStand), "UpdateAttach"),
             prefix: Early(nameof(BeforeItemStand)), postfix: Late(nameof(AfterItemStand)));
-        // Quivers are worn in slots of Bows Before Hoes.
-        equippedQuiver = AccessTools.Method(FindType("BowsBeforeHoes", "Functions"), "GetEquippedQuiver");
         if (headless) return;
 
         harmony.Patch(AccessTools.Method(typeof(VisEquipment), "UpdateEquipmentVisuals"),
             prefix: Early(nameof(BeforeVisuals)), postfix: Late(nameof(AfterVisuals)));
         harmony.Patch(AccessTools.Method(typeof(ItemDrop), "Start"), postfix: Late(nameof(AfterItemStart)));
         harmony.Patch(AccessTools.Method(typeof(ItemStand), "UpdateVisual"), postfix: Late(nameof(AfterStandVisual)));
-        var quiver = FindType("BowsBeforeHoes", "QuiverVisual");
-        quiverInstance = quiver == null ? null : AccessTools.Field(quiver, "m_instance");
-        var update = quiver == null ? null : AccessTools.Method(quiver, "UpdateQuiverVisual");
-        if (quiverInstance != null && update != null) harmony.Patch(update, postfix: Late(nameof(AfterQuiver)));
-    }
-
-    private static Type FindType(string assembly, string name)
-    {
-        foreach (var loaded in AppDomain.CurrentDomain.GetAssemblies())
-            if (loaded.GetName().Name == assembly)
-                foreach (var type in AccessTools.GetTypesFromAssembly(loaded))
-                    if (type.Name == name) return type;
-        return null;
     }
 
     private static void View(VisSlot slot, string instance, string hash, int texture = 0)
@@ -120,8 +110,6 @@ internal static class TransmutationVisuals
         {
             slots |= Bit(VisSlot.HandLeft, "m_leftItem") | Bit(VisSlot.HandRight, "m_rightItem") |
                 Bit(VisSlot.BackLeft, "m_hiddenLeftItem") | Bit(VisSlot.BackRight, "m_hiddenRightItem");
-            if (equippedQuiver != null && TransmutationPatch.IsMarked(equippedQuiver.Invoke(null, new object[] { __instance }) as ItemDrop.ItemData))
-                slots |= QuiverBit;
         }
         Characters.GetOrCreateValue(visEq).Local = slots;
         Store(view(visEq), Slots, slots);
@@ -195,16 +183,6 @@ internal static class TransmutationVisuals
         }
     }
 
-    private static void AfterQuiver(Component __instance)
-    {
-        var character = __instance.GetComponent<VisEquipment>();
-        if (!character || !Characters.TryGetValue(character, out var seen) || (seen.Shown & QuiverBit) == 0) return;
-        if (quiverInstance.GetValue(__instance) is not GameObject shown || !shown) return;
-        if (seen.Colored.TryGetValue(QuiverBit, out var colored) && ReferenceEquals(colored, shown)) return;
-        seen.Colored[QuiverBit] = shown;
-        Color(shown);
-    }
-
     private static void AfterItemStart(ItemDrop __instance)
     {
         if (!TransmutationPatch.IsMarked(__instance.m_itemData)) return;
@@ -237,11 +215,28 @@ internal static class TransmutationVisuals
         if (!material || !material.HasProperty(ColorId)) return material;
         if (Materials.TryGetValue(material, out var colored) && colored) return colored;
         colored = new Material(material);
-        var color = material.GetColor(ColorId);
-        colored.SetColor(ColorId, new Color(color.r * Tint.r, color.g * Tint.g, color.b * Tint.b, color.a));
+        Paint(material, colored);
         // A variant of a shield has a material of its own for each copy: not worth keeping.
         if (!material.name.EndsWith("(Instance)", StringComparison.Ordinal)) Materials[material] = colored;
         return colored;
+    }
+
+    private static void Paint(Material original, Material colored)
+    {
+        var color = original.GetColor(ColorId);
+        var tint = Tint;
+        colored.SetColor(ColorId, new Color(color.r * tint.r, color.g * tint.g, color.b * tint.b, color.a));
+    }
+
+    // Players are built again, for what is painted on the body. The rest shares the materials changed here.
+    private static void Repaint()
+    {
+        foreach (var pair in Materials)
+            if (pair.Key && pair.Value) Paint(pair.Key, pair.Value);
+        Textures.Clear();
+        foreach (var player in Player.GetAllPlayers())
+            if (player.TryGetComponent<VisEquipment>(out var character) && Characters.TryGetValue(character, out var seen))
+                seen.Shown = 0;
     }
 
     private static void ColorBody(SkinnedMeshRenderer model, int property)
@@ -290,11 +285,12 @@ internal static class TransmutationVisuals
                 { name = source.name + "_Transmuted", wrapMode = source.wrapMode, filterMode = source.filterMode };
             copy.ReadPixels(new Rect(0f, 0f, width, height), 0, 0);
             var pixels = copy.GetPixels32();
+            var tint = Tint;
             for (var i = 0; i < pixels.Length; i++)
             {
-                pixels[i].r = (byte)(pixels[i].r * Tint.r);
-                pixels[i].g = (byte)(pixels[i].g * Tint.g);
-                pixels[i].b = (byte)Math.Min(255f, pixels[i].b * Tint.b);
+                pixels[i].r = (byte)(pixels[i].r * tint.r);
+                pixels[i].g = (byte)(pixels[i].g * tint.g);
+                pixels[i].b = (byte)Math.Min(255f, pixels[i].b * tint.b);
             }
             copy.SetPixels32(pixels);
             copy.Apply(mipmaps, true);

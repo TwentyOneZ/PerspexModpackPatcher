@@ -1092,7 +1092,7 @@ Torch pairs do not count.
 It goes on by itself until the item is whole; stand up or press it again to stop.
 = Continua sozinho até o item ficar inteiro; levante-se ou aperte de novo para parar.
 With yours whole, press it again to repair the same kind of item equipped by the nearest party member within 10 m who needs it: one member per press, at your cost.
-= Com o seu inteiro, aperte de novo para reparar o mesmo tipo de item equipado pelo membro do grupo mais próximo, a até 10 m, que precise: um membro por vez, e você paga o custo.
+= Com o seu inteiro, aperte de novo para reparar o mesmo tipo de item equipado pelo membro do grupo mais próximo, a até 10 m, que precise: um membro por vez, e consome tempo do seu Descansado.
 Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.
 = Exige o efeito Descansado e 15s sem causar nem sofrer dano, sem nenhum inimigo notando você.
 Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Discipline 100. Dexterity lowers this stamina cost by up to 30%.
@@ -2151,22 +2151,18 @@ The armor's materials were transmuted to be lighter, without losing their streng
 = Os materiais da armadura foram transmutados para ficarem mais leves, sem perder sua resistência.
 The shield's materials were transmuted to be lighter, without losing their strength.
 = Os materiais do escudo foram transmutados para ficarem mais leves, sem perder sua resistência.
-The quiver's materials were transmuted to be lighter, without losing their strength.
-= Os materiais da aljava foram transmutados para ficarem mais leves, sem perder sua resistência.
 The weapon's materials were transmuted to be lighter, without losing their power.
 = Os materiais da arma foram transmutados para ficarem mais leves, sem perder sua força.
 <color=#C080FF>The armor's materials were transmuted to be lighter, without losing their strength.</color>
 = <color=#C080FF>Os materiais da armadura foram transmutados para ficarem mais leves, sem perder sua resistência.</color>
 <color=#C080FF>The shield's materials were transmuted to be lighter, without losing their strength.</color>
 = <color=#C080FF>Os materiais do escudo foram transmutados para ficarem mais leves, sem perder sua resistência.</color>
-<color=#C080FF>The quiver's materials were transmuted to be lighter, without losing their strength.</color>
-= <color=#C080FF>Os materiais da aljava foram transmutados para ficarem mais leves, sem perder sua resistência.</color>
 <color=#C080FF>The weapon's materials were transmuted to be lighter, without losing their power.</color>
 = <color=#C080FF>Os materiais da arma foram transmutados para ficarem mais leves, sem perder sua força.</color>
 Transmuted: half the weight
 = Transmutação: metade do peso
-Your movement penalty with it: {0}% instead of {1}%
-= Sua penalidade de movimento com este item: {0}% em vez de {1}%
+Movement penalty: {0}% instead of {1}%
+= Penalidade de movimento: {0}% em vez de {1}%
 Transmute
 = Transmutar
 Transmuted: {0}
@@ -2177,8 +2173,6 @@ Weight: {0} to {1}
 = Peso: de {0} para {1}
 Movement penalty: {0}% to {1}%
 = Penalidade de movimento: de {0}% para {1}%
-With Alchemy 100: {0}%
-= Com Alquimia 100: {0}%
 Requires Alchemy {0} to transmute
 = Requer Alquimia {0} para transmutar
 
@@ -2237,18 +2231,6 @@ Translocator Crystal
 = Cristal Translocador
 A translocator crystal that could be used to build an improved portal.
 = Um cristal translocador que pode ser usado para construir um portal melhorado.
-Transmuted Beginners Magic Book
-= Livro de Magia do Iniciante Transmutado
-Transmuted Advanced Magic Book
-= Livro de Magia Avançado Transmutado
-Transmuted Druids Tome
-= Tomo do Druida Transmutado
-A beginner's book whose burden an alchemist has transmuted away. Its Eitr does not add to that of the original book.
-= Livro de iniciante cujo fardo foi transmutado por um alquimista. O éter dele não se soma ao do livro original.
-An advanced book whose burden an alchemist has transmuted away. Its Eitr does not add to that of the original book.
-= Livro avançado cujo fardo foi transmutado por um alquimista. O éter dele não se soma ao do livro original.
-A druid's tome whose burden an alchemist has transmuted away. Its Eitr does not add to that of the original tome.
-= Tomo de druida cujo fardo foi transmutado por um alquimista. O éter dele não se soma ao do tomo original.
 Lesser Translocator Crystal
 = Cristal Translocador Menor
 A lesser translocator crystal that could be used to build an improved portal.
@@ -4803,8 +4785,8 @@ A Miner can build a totem that levels the terrain at skill 30.
 = O Minerador pode construir um totem que nivela o terreno no nível 30.
 A Forager gets extra loot from collected berries, stones, wood, and flint on the floor. They can also plant berries bushes, mushrooms and other pickables after level 25. Extract their seeds at food preparation table.
 = O Coletor recebe mais ao coletar frutas silvestres, pedras, madeira e sílex do chão. Depois do nível 25, também pode plantar arbustos, cogumelos e outras plantas silvestres. Extraia as sementes na mesa de preparação de alimentos.
-Alchemists can transmute any weapon or armor in the Transmute tab of the Alchemy Table: half the weight and half the movement penalty, without losing its level, gems or set. They also have a chance to duplicate the outcome of any potion recipe.
-= O Alquimista pode transmutar qualquer arma ou armadura na aba Transmutar da Mesa de Alquimia: metade do peso e da penalidade de movimento, sem perder o nível, as gemas nem o conjunto. Ele também tem chance de duplicar o resultado de qualquer receita de poção.
+Alchemists can transmute weapons and armor that slow you down, in the Transmute tab of the Alchemy Table: half the weight and half the movement penalty, without losing their level, gems or set. They also have a chance to duplicate the outcome of any potion recipe.
+= Alquimistas podem transmutar armas e armaduras que deixam você mais lento, na aba Transmutar da Mesa de Alquimia: metade do peso e metade da penalidade de movimento, sem perder nível, gemas ou conjunto. Eles também têm chance de duplicar o resultado de qualquer receita de poção.
 A Chef gets better stats from their cooked food. At level 30, the food they put on a cooking station comes off by itself when it is ready. At level 50, cooked food can be perfect, giving 10% extra speed for 3 minutes after eating.
 = O Cozinheiro faz comidas com atributos melhores. No nível 30, a comida que ele põe para assar se solta sozinha quando fica pronta. No nível 50, a comida pode sair perfeita e dar 10% de velocidade por 3 minutos a quem comer.
 A Jeweler has up to 50% better chances to improve a gem, as well as socketing items.

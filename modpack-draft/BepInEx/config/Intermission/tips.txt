@@ -62,7 +62,7 @@ A Builder can build taller structures and, at level 30, craft the blueprint for 
 A Farmer can get extra crops and collect in the area at level 20, check crop timers at level 30, build a totem that takes care of their crops at level 30, and ignore biome restriction on crops at level 50. At level 50 they can also craft the blueprint for the Advanced Seed Totem, which covers a 12 x 12 m square.
 A Miner can build a totem that levels the terrain at skill 30.
 A Forager gets extra loot from collected berries, stones, wood, and flint on the floor. They can also plant berries bushes, mushrooms and other pickables after level 25. Extract their seeds at food preparation table.
-Alchemists can transmute any weapon or armor in the Transmute tab of the Alchemy Table: half the weight and half the movement penalty, without losing its level, gems or set. They also have a chance to duplicate the outcome of any potion recipe.
+Alchemists can transmute weapons and armor that slow you down, in the Transmute tab of the Alchemy Table: half the weight and half the movement penalty, without losing their level, gems or set. They also have a chance to duplicate the outcome of any potion recipe.
 A Chef gets better stats from their cooked food. At level 30, the food they put on a cooking station comes off by itself when it is ready. At level 50, cooked food can be perfect, giving 10% extra speed for 3 minutes after eating.
 A Jeweler has up to 50% better chances to improve a gem, as well as socketing items.
 A Lumberjack gets more from chopping trees, deals more damage, takes less damage from falling trees, and gets a bonus movement speed in forests. They can also build a ghost lumberyard that plants and chops trees for you at level 30.
