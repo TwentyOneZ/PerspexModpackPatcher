@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.56 — 2027-01-02
+
+- Item levels (`ItemLevelPatch.cs`): the last level of an item made or upgraded at a workbench, forge, black forge or galdr table is now the highest one that station allows with every extension and the two levels of Blacksmithing: station + 2 - station level of the recipe + 1. Extensions are counted from the build menus. The limits some mods put on the station level of their items no longer apply. The elemental wands and items of other stations keep their last level. The four extensions that the Magic Crystal Table mod adds to the black forge and the galdr table can no longer be built, so those stations stop at 6 and 5.
+- Backpacks and quivers (`GearSlotsPatch.cs`): slots and carry weight now come from tables by level and replace `Backpack Size` and `Carry Bonus` of AdventureBackpacks for its eight backpacks. Sizes that do not fill a rectangle hide the cells past the last slot (`BackpackSlots.cs`). Backpacks with more items than slots keep them in extra cells that only give items out; the mod would drop them, and the game would delete those in removed columns when loading.
+- Repair (`RepairPatch.cs`): the price per point of durability now follows the upgrades. An item upgraded to the damage, armor or block power of a later biome pays the price of that biome times the square root of its gain, so it always costs more per point than an equally strong item of that biome. Capes, leather and other items that gain their whole first value per level only go up to double, at their last level.
+- Perforation (`PerforationPatch.cs`, Humite on knives): the bleed is now 4 / 8 / 12% (was 2 / 4 / 6%) of the damage really dealt, with the sneak attack, staggered target, critical hit and resistances. Jewelcrafting measured the hit before all of them. The bleed also counts as damage of the player who caused it. It is still split in four ticks over 2 seconds. The owner of the target applies it, so everyone needs this version.
+
 ## 0.2.55 — 2027-01-01
 
 - Transmutation (`TransmutationPatch.cs`): only weapons, shields and armor with a movement penalty can be transmuted, and the penalty is half for everyone: the extra reduction for a wearer who knows Alchemy is gone. Quivers are out, like backpacks, books, jewelry, torches and lanterns. The mark of earlier versions does nothing on an item that no longer qualifies.

@@ -14,6 +14,10 @@ internal static class RepairPatch
 {
     // Coins to craft an item of each biome, from the Meadows to the Deep North. They tell the biome of an item.
     private static readonly int[] BiomeCoins = { 30, 60, 120, 240, 480, 960, 1820, 3840 };
+    // Damage, armor and block power of a level 1 sword, heavy chest and round shield of each biome.
+    private static readonly float[] BiomeDamage = { 20, 35, 55, 75, 95, 115, 135, 170 };
+    private static readonly float[] BiomeArmor = { 2, 8, 14, 20, 26, 32, 38, 44 };
+    private static readonly float[] BiomeBlock = { 6, 24, 42, 60, 78, 96, 114, 132 };
     private static readonly float[] DefaultPrices = { 0.075f, 0.3f, 0.5f, 0.7f, 1f, 1.25f, 2.5f, 3f };
     private static ConfigEntry<string> pricePerPoint;
     private static ConfigEntry<float> wornShare, priceMultiplier;
@@ -117,8 +121,8 @@ internal static class RepairPatch
         }
     }
 
-    // Each point of durability repaired has a price, set by the biome of the item. An upgraded item costs more to repair
-    // only because it has more durability. Items crafted without coins are repaired for free.
+    // Each point of durability repaired has a price, set by the biome of the item and by what its upgrades added: damage
+    // of weapons, block power of shields, armor of everything worn. Items crafted without coins are repaired for free.
     internal static int CoinsNeeded(ItemDrop.ItemData item)
     {
         var maxDurability = item.GetMaxDurability();
@@ -135,16 +139,56 @@ internal static class RepairPatch
         // Shared values, so the blacksmith's durability bonus does not raise the price.
         var shared = item.m_shared;
         var points = wear * (shared.m_maxDurability + Mathf.Max(0, item.m_quality - 1) * shared.m_durabilityPerLevel);
-        return Price(baseCoins, points, IsWorn(shared.m_itemType));
+        return Mathf.Max(0, Mathf.RoundToInt(points * PointPrice(shared, item.m_quality, baseCoins)));
     }
 
-    private static int Price(int craftCoins, float points, bool worn)
+    private static float PointPrice(ItemDrop.ItemData.SharedData shared, int quality, int craftCoins)
     {
-        if (craftCoins <= 0) return 0;
+        if (craftCoins <= 0) return 0f;
         var biome = 0;
         while (biome + 1 < BiomeCoins.Length && craftCoins >= BiomeCoins[biome + 1]) biome++;
-        return Mathf.Max(0, Mathf.RoundToInt(points * prices[biome] * (worn ? wornShare.Value : 1f) * priceMultiplier.Value));
+        var worn = IsWorn(shared.m_itemType);
+        var upgrades = Mathf.Max(0, quality - 1);
+        float price;
+        if (worn)
+            price = Upgraded(biome, BiomeArmor, shared.m_armor, shared.m_armorPerLevel, upgrades, shared.m_maxQuality);
+        else if (shared.m_itemType == ItemDrop.ItemData.ItemType.Shield)
+            price = Upgraded(biome, BiomeBlock, shared.m_blockPower, shared.m_blockPowerPerLevel, upgrades, shared.m_maxQuality);
+        else
+        {
+            // By percentage, so that knives and bows do not pay less only because each of their hits is weaker.
+            var damage = CombatDamage(shared.m_damages);
+            var gain = damage > 0f ? CombatDamage(shared.m_damagesPerLevel) / damage * upgrades : 0f;
+            price = Matched(biome, BiomeDamage, BiomeDamage[biome] * (1f + gain));
+        }
+        return price * (worn ? wornShare.Value : 1f) * priceMultiplier.Value;
     }
+
+    private static float Upgraded(int biome, float[] biomeValues, float first, float perLevel, int upgrades, int lastLevel)
+    {
+        if (first <= 0f || perLevel <= 0f) return prices[biome];
+        // Capes and leather gain their whole first value at each level: their price only grows to double at the last one.
+        if (perLevel >= first) return prices[biome] * (1f + upgrades / (float)Mathf.Max(1, lastLevel - 1));
+        return Matched(biome, biomeValues, biomeValues[biome] + perLevel * upgrades);
+    }
+
+    // An item upgraded to match those of a later biome pays the price of that biome, plus the square root of its gain. Of
+    // two equally strong items, the one from the earlier biome gained more, so each of its points always costs more.
+    private static float Matched(int biome, float[] biomeValues, float value)
+    {
+        var last = biomeValues.Length - 1;
+        var next = biome;
+        while (next < last && value > biomeValues[next]) next++;
+        var price = value >= biomeValues[last] ? prices[last] * value / biomeValues[last]
+            : next == biome ? prices[biome]
+            : Mathf.Lerp(prices[next - 1], prices[next],
+                (value - biomeValues[next - 1]) / (biomeValues[next] - biomeValues[next - 1]));
+        return price * Mathf.Sqrt(value / biomeValues[biome]);
+    }
+
+    // Without chop and pickaxe, which do nothing to creatures.
+    private static float CombatDamage(HitData.DamageTypes damage) => damage.m_damage + damage.m_blunt + damage.m_slash +
+        damage.m_pierce + damage.m_fire + damage.m_frost + damage.m_lightning + damage.m_poison + damage.m_spirit;
 
     private static bool IsWorn(ItemDrop.ItemData.ItemType type) => type is ItemDrop.ItemData.ItemType.Helmet
         or ItemDrop.ItemData.ItemType.Chest or ItemDrop.ItemData.ItemType.Legs or ItemDrop.ItemData.ItemType.Shoulder

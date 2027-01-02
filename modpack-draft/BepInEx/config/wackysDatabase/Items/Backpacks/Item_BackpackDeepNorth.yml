@@ -1,5 +1,6 @@
 name: BackpackDeepNorth
-m_weight: 2
+m_weight: 130
+scale_weight_by_quality: 0
 m_name: $vapok_mod_item_backpack_deepnorth
 m_description: >-
   $vapok_mod_item_backpack_deepnorth_description

@@ -7,9 +7,10 @@ namespace PerspexModpackPatcher;
 // field in its own Character.Damage prefix, so the marks are kept aside and added after every other prefix.
 internal static class LegendsHitMarks
 {
+    internal const short Perforation = 0x1000;
     internal const short Venom = 0x2000;
     internal const short Execute = 0x4000;
-    private const short All = Venom | Execute;
+    private const short All = Perforation | Venom | Execute;
     private static readonly ConditionalWeakTable<HitData, StrongBox<short>> Pending = new();
 
     internal static void Install(Harmony harmony) => harmony.Patch(

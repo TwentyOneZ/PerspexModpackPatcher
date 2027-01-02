@@ -67,6 +67,8 @@ internal static class AlchemistMagicPatch
 
     private static string PrefabName(ItemDrop.ItemData item) => item?.m_dropPrefab ? item.m_dropPrefab.name : null;
 
+    internal static bool IsWand(string prefab) => Wands.Contains(prefab);
+
     internal static bool IsWand(ItemDrop.ItemData item) => PrefabName(item) is { } name && Wands.Contains(name);
 
     private static bool IsTraining(string item) => OtherTraining.Contains(item);

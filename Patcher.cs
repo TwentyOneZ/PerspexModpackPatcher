@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.55")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.56")]
 [BepInDependency(MarketplaceQuestPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(TidyChestsPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Jotunn.Main.ModGuid)]
@@ -52,7 +52,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.55 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.56 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -151,7 +151,8 @@ public sealed class Patcher : BaseUnityPlugin
                 Install("Legends Warp", () => LegendsWarpPatch.Install(harmony));
                 Install("Legends Warp signal", () => LegendsWarpSignal.Install(harmony));
                 Install("Legends ally support", () => LegendsAllyPatch.Install(harmony));
-                Install("Legends hit marks", () => LegendsHitMarks.Install(harmony));
+                if (Install("Legends hit marks", () => LegendsHitMarks.Install(harmony)) && loaded.Contains("Jewelcrafting"))
+                    Install("Perforation", () => PerforationPatch.Install(harmony));
                 Install("Legends Venom", () => LegendsVenomPatch.Install(harmony));
                 Install("Legends dual wield stamina", () => LegendsDualWieldStaminaPatch.Install(harmony));
                 Install("Legends Monk and Valkyrie", () => LegendsMonkValkyriePatch.Install(harmony));
@@ -209,6 +210,11 @@ public sealed class Patcher : BaseUnityPlugin
         Install("Ship alerts", () => ShipAlertPatch.Install(harmony));
         Install("Boss armor", () => BossArmorPatch.Install(harmony));
         Install("Coin drop limit", () => CoinDropPatch.Install(harmony));
+        Install("Item levels", () => ItemLevelPatch.Install(harmony));
+        if (loaded.Contains("AdventureBackpacks"))
+            Install("Backpack slots", () => GearSlotsPatch.InstallBackpacks(harmony));
+        if (loaded.Contains("BowsBeforeHoes"))
+            Install("Quiver slots", () => GearSlotsPatch.InstallQuivers(harmony));
         if (loaded.Contains("LootBox"))
             Install("Loot box armor", () => LootBoxArmorPatch.Install(harmony));
         if (loaded.Contains("Groups"))

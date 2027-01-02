@@ -1,5 +1,6 @@
 name: BackpackAshlands
-m_weight: 2
+m_weight: 115
+scale_weight_by_quality: 0
 m_name: $vapok_mod_item_backpack_ashlands
 m_description: >-
   $vapok_mod_item_backpack_ashlands_description
