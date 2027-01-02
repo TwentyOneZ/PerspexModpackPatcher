@@ -114,6 +114,7 @@ internal static class LegendsMuninPatch
             "<color=orange>REPAIR</color>\n" +
             "<color=yellow>Sit and press Dash</color> to repair an equipped one- or two-handed weapon.\n" +
             "It goes on by itself until the item is whole; stand up or press it again to stop.\n" +
+            "With yours whole, press it again to repair the same kind of item equipped by the nearest party member within 10 m who needs it: one member per press, at your cost.\n" +
             "Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.\n" +
             "Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Discipline 100. Dexterity lowers this stamina cost by up to 30%.\n" +
             "It has no cooldown. Rested is not renewed by a fire during the repair.\n" +
@@ -147,8 +148,8 @@ internal static class LegendsMuninPatch
             "- The abilities become Shadow Stalk, Stagger and Dash.\n" +
             "- You move 10% faster, recover health and stamina, can jump again in the air, and your fists deal blunt and slash damage and block better with Discipline.\n" +
             "- You take 40% less fall damage, up to 80% less at 100 Dexterity.\n" +
-            "- After a grace period of 30s or more it consumes Eitr, which does not regenerate in this form.\n" +
-            "- Without Eitr the form ends and needs 180s; otherwise its cooldown is 30s.\n" +
+            "- It lasts until you leave it, has a 10s cooldown after that, and uses no Eitr. Eitr does not regenerate in this form.\n" +
+            "- Each form has its own ability cooldowns, and they keep recharging while you are in the other one.\n" +
             "\n" +
             "<color=orange>PASSIVES</color>\n" +
             "<color=#8CE07A>Seeds</color>\n" +
@@ -171,6 +172,7 @@ internal static class LegendsMuninPatch
             "\n" +
             "<color=#8CE07A>Warp</color> <color=#A8A8A8>- Evocation, Dexterity</color>\n" +
             "Teleport farther while held.\n" +
+            "The crosshair turns blue when you can reach the point in sight.\n" +
             "<color=#7FC8FF>15 stamina to start plus 15 stamina per second | 6s cooldown</color>\n" +
             "Excess distance adds to the lightning damage around the arrival point, up to double; if no enemy is hit, it returns up to half of the stamina spent.\n" +
             "\n" +
@@ -236,6 +238,7 @@ internal static class LegendsMuninPatch
             "<color=orange>REPAIR</color>\n" +
             "<color=yellow>Sit and press Seismic Slash</color> to repair an equipped one-handed blade.\n" +
             "It goes on by itself until the item is whole; stand up or press it again to stop.\n" +
+            "With yours whole, press it again to repair the same kind of item equipped by the nearest party member within 10 m who needs it: one member per press, at your cost.\n" +
             "Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.\n" +
             "Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Discipline 100. Dexterity lowers this stamina cost by up to 30%.\n" +
             "It has no cooldown. Rested is not renewed by a fire during the repair.\n" +
@@ -381,6 +384,7 @@ internal static class LegendsMuninPatch
             "<color=orange>REPAIR</color>\n" +
             "<color=yellow>Sit and press Zone Charge</color> to repair an equipped staff.\n" +
             "It goes on by itself until the item is whole; stand up or press it again to stop.\n" +
+            "With yours whole, press it again to repair the same kind of item equipped by the nearest party member within 10 m who needs it: one member per press, at your cost.\n" +
             "Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.\n" +
             "Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Alteration 100. Dexterity lowers this stamina cost by up to 30%.\n" +
             "It has no cooldown. Rested is not renewed by a fire during the repair.\n" +
@@ -444,7 +448,7 @@ internal static class LegendsMuninPatch
             "<color=#7FC8FF>20 stamina | 30s cooldown shared with Spirit Shock</color>\n" +
             "\n" +
             "<color=#8CE07A>Shell</color> <color=#A8A8A8>- Abjuration, Endurance</color>\n" +
-            "You and your allies take 40% to 80% less elemental damage and add 10 to 60 spirit damage to every hit, which only hurts the undead and a few others, for 25s to 55s.\n" +
+            "You and your allies take 40% to 80% less elemental damage and 10% to 20% less physical damage, and add 10 to 60 spirit damage to every hit, which only hurts the undead and a few others, for 25s to 55s.\n" +
             "<color=#7FC8FF>25 stamina | 120s cooldown</color>\n" +
             "- <color=yellow>Block + Shell</color> crafts a Spirit Binding Vial from 1 Thunderstone.\n" +
             "- The vial has its own 600s cooldown, shown as Spirit Vial Cooldown, reduced by Intellect and Alteration to 150s. It does not block your abilities.\n" +
@@ -454,6 +458,7 @@ internal static class LegendsMuninPatch
             "<color=#8CE07A>Enrage</color> <color=#A8A8A8>- Alteration, Endurance</color>\n" +
             "You and your allies move 20% to 45% faster and regenerate 5 to 10 stamina per second, for 16s to 36s.\n" +
             "<color=#7FC8FF>25 stamina | 60s cooldown</color>\n" +
+            "- Shell also fills the stagger bar 15% to 30% less, so a block takes more hits to break.\n" +
             "- Shell and Enrage have your strength on every ally, not theirs.\n" +
             "\n" +
             "<color=#8CE07A>Water Glide</color>\n" +
@@ -503,6 +508,7 @@ internal static class LegendsMuninPatch
             "<color=orange>REPAIR</color>\n" +
             "<color=yellow>Sit and press Leap</color> to repair an equipped shield.\n" +
             "It goes on by itself until the item is whole; stand up or press it again to stop.\n" +
+            "With yours whole, press it again to repair the same kind of item equipped by the nearest party member within 10 m who needs it: one member per press, at your cost.\n" +
             "Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.\n" +
             "Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Discipline 100. Dexterity lowers this stamina cost by up to 30%.\n" +
             "It has no cooldown. Rested is not renewed by a fire during the repair.\n" +
@@ -544,6 +550,7 @@ internal static class LegendsMuninPatch
             "<color=orange>REPAIR</color>\n" +
             "<color=yellow>Sit and press Power Shot</color> to repair an equipped bow or crossbow.\n" +
             "It goes on by itself until the item is whole; stand up or press it again to stop.\n" +
+            "With yours whole, press it again to repair the same kind of item equipped by the nearest party member within 10 m who needs it: one member per press, at your cost.\n" +
             "Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.\n" +
             "Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Discipline 100. Dexterity lowers this stamina cost by up to 30%.\n" +
             "It has no cooldown. Rested is not renewed by a fire during the repair.\n" +

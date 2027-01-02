@@ -1,0 +1,10 @@
+name: BBH_Seeker_Bow_Recipe_BlackForge
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- YggdrasilWood:3:1:True
+- Carapace:3:1:True
+- Wisp:1:0:True
+- Coins:960:960:False

@@ -1,0 +1,10 @@
+name: BBH_Surtling_Bow_Recipe_BlackForge
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- FlametalNew:15:5:True
+- SurtlingCore:10:0:True
+- Eitr:25:5:True
+- Coins:1820:1820:False

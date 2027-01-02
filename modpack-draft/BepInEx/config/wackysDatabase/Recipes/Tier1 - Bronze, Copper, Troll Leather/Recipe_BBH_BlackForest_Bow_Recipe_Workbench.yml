@@ -1,0 +1,10 @@
+name: BBH_BlackForest_Bow_Recipe_Workbench
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- RoundLog:2:0:True
+- DeerHide:1:2:True
+- TrollHide:1:1:True
+- Coins:60:60:False

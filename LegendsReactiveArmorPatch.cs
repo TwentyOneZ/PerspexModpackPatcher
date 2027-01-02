@@ -182,6 +182,7 @@ internal sealed class PerspexReactiveArmor : StatusEffect
 
     public override void Setup(Character character)
     {
+        m_startEffects = LegendsShieldBubble.Effects(LegendsShieldBubble.White);
         base.Setup(character);
         var skill = character.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AbjurationSkill);
         MaxCharges = 3 + Mathf.RoundToInt(Mathf.Sqrt(2f * LegendsAttributes.Power(skill, Parameter.Body)));
@@ -196,6 +197,7 @@ internal sealed class PerspexReactiveArmor : StatusEffect
     public override void UpdateStatusEffect(float dt)
     {
         if (m_icon == null) m_icon = MageVisuals.Icon("StaffShield");
+        if (LegendsShieldBubble.Lost(m_startEffectInstances, m_character)) TriggerStartEffects();
         m_ttl = Charges;
         m_time = 0f;
         base.UpdateStatusEffect(dt);

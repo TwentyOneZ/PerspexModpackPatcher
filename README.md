@@ -14,7 +14,7 @@ To build, install .NET SDK and set `ValheimPath` to your Valheim directory. The 
 - Consumable trophies for extra rows, quick slots, lightweight slots, ammo, misc, food and four utility slot levels. The trophies set player keys used by the modpack's ExtraSlots configuration.
 - Coin cost for repairing worn equipment, based on the coin amount in its crafting recipe, quality, wear and a configurable multiplier. The repair tooltip lists costs, and coins are removed after a successful repair.
 - Creature trophies grant configurable experience when EpicMMOSystem is installed. The original UsefulTrophiesXP DLL is not needed.
-- Exploration map access only while the profession is selected, with a large-map exception while sitting near a fire, plus treasure bonuses. The conflicting map and treasure hooks from Professions and Exploration are removed when detected.
+- Exploration map access only while the profession is selected, with large-map exceptions while sitting near a fire and while choosing a portal destination, plus treasure bonuses. The conflicting map and treasure hooks from Professions and Exploration are removed when detected.
 - Valheim Legends HUD placement and class storage in vanilla player data. PerspexCharacterAuthority saves the full player snapshot on the server, including this class value.
 - MyriadJewels 0.1.4 sage/mint prefab lookup throttling during login, preserving the cultivator binding while avoiding repeated global object scans.
 - Professions 1.4.7 patch for Craftsman Trophy slot purchases, 50% skill recovery on relearning, and levels in each profession's status square. `BlockExperience` permits use without XP; `BlockUsage` prevents use while inactive.
@@ -22,7 +22,7 @@ To build, install .NET SDK and set `ValheimPath` to your Valheim directory. The 
 - Metavoker Translocation: Block + Ability 2 opens a player picker for accepted Go To or Summon requests, with safe destinations, stamina cost, and cooldown.
 - Shaman Chain Healing on Block + Ability 3, with healing reduced by 30% for each nearby ally healed.
 - Rogue and Druid Fenring form fall damage reduction of 40% to 80%, growing with Dexterity.
-- Druid Fenring shapeshift on Block + Ability 2, with Eitr sustain and Shadow Stalk, Stagger and Dash while transformed.
+- Druid Fenring shapeshift on Block + Ability 2, with no time limit or Eitr cost, and Shadow Stalk, Stagger and Dash with their own cooldowns while transformed.
 - Ranger wolf summons with synchronized scale, food-based healing and dismissal during Ability 2 cooldown.
 - Monk Chi Power Up on Block + Chi Strike: spend 80% of maximum stamina for one Chi charge, up to three uses before a separate 120-second cooldown.
 - Sit and use the third class ability to repair equipped gear: Duelist one-handed blades, Ranger bows and crossbows, Berserker one- or two-handed weapons, Valkyrie shields and Enchanter staves. It spends Rested time and stamina, has no cooldown and needs 15 seconds out of combat; Discipline or Alteration improves the repair.

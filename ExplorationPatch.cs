@@ -14,6 +14,7 @@ internal static class ExplorationPatch
     private static float nextCheck;
     private static float nextNotice;
     private static bool treasurePatchSafe = true;
+    private static AccessTools.FieldRef<bool> choosingPortal;
 
     internal static void Configure(ConfigFile config)
     {
@@ -40,6 +41,16 @@ internal static class ExplorationPatch
         }
     }
 
+    // Target Portal picks the destination on the large map. It sets this flag before opening the map and clears it
+    // whenever the map closes, so without the profession the map is only open while choosing.
+    internal static void AllowPortalMap()
+    {
+        var field = AccessTools.DeclaredField(AccessTools.TypeByName("TargetPortal.Map"), "Teleporting");
+        if (field == null || !field.IsStatic || field.FieldType != typeof(bool))
+            throw new MissingFieldException("Target Portal has changed; portals need Exploration to open the map.");
+        choosingPortal = AccessTools.StaticFieldRefAccess<bool>(field);
+    }
+
     private static bool HasExploration(Player player)
     {
         if (player == null) return false;
@@ -63,6 +74,7 @@ internal static class ExplorationPatch
         SelectedExploration(player) && Skill(player, "Exploration") >= minimapLevel.Value;
 
     private static bool Large(Player player) => SelectedExploration(player) ||
+        choosingPortal != null && choosingPortal() ||
         (player.IsSitting() &&
             EffectArea.IsPointInsideArea(player.transform.position, EffectArea.Type.Fire, 0f) != null);
 

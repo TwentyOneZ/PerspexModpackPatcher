@@ -1,0 +1,11 @@
+name: BBH_Surtling_Bow
+m_weight: 1.5
+m_name: $item_bow_surtling
+m_description: >-
+  $item_bow_surtling_description
+
+
+  <color=YELLOW>Requires Dexterity 80</color>
+
+  <color=YELLOW>Requires Intellect 30</color>
+damageModifiers: []

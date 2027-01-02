@@ -1,0 +1,9 @@
+name: Recipe_KnifeButcher
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- Wood:2:0:True
+- Tin:4:0:True
+- Coins:60:60:False

@@ -128,7 +128,7 @@ internal static class GroupCoinSharePatch
         var total = Mathf.Min(pending, Count(__instance));
         pending = 0;
         if (__instance.IsDead() || ZRoutedRpc.instance == null) return;
-        var members = Nearby(__instance);
+        var members = Nearby(__instance, range.Value);
         var share = total / (members.Count + 1);
         if (members.Count == 0 || share <= 0) return;
         // The remainder stays with whoever picked the coins up.
@@ -137,18 +137,20 @@ internal static class GroupCoinSharePatch
         Notify(__instance, $"Shared {share * members.Count} coins with your party.");
     }
 
-    private static List<long> Nearby(Player player)
+    // Party members within the distance, from the nearest to the farthest.
+    internal static List<long> Nearby(Player player, float distance)
     {
         var result = new List<long>();
-        if (groupPlayers.Invoke(null, null) is not IEnumerable party) return result;
+        if (groupPlayers?.Invoke(null, null) is not IEnumerable party) return result;
         var ids = new HashSet<long>();
         foreach (var member in party) ids.Add((long)peerId.GetValue(member));
-        foreach (var other in Player.GetAllPlayers())
+        foreach (var other in Player.GetAllPlayers().Where(other => other)
+                     .OrderBy(other => Vector3.Distance(other.transform.position, player.transform.position)))
         {
-            if (!other || other == player || other.IsDead()) continue;
+            if (other == player || other.IsDead()) continue;
             var id = other.GetZDOID().UserID;
             if (id != 0 && ids.Contains(id) && !result.Contains(id) &&
-                Vector3.Distance(other.transform.position, player.transform.position) <= range.Value) result.Add(id);
+                Vector3.Distance(other.transform.position, player.transform.position) <= distance) result.Add(id);
         }
         return result;
     }

@@ -1,0 +1,11 @@
+name: Recipe_SnowShovel
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- FineWood:5:1:True
+- FlametalNew:4:10:True
+- FaderEmber:2:0:True
+- Upgrader0Weapon:1:0:False
+- Coins:1820:1820:False

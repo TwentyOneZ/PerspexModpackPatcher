@@ -1,0 +1,13 @@
+name: BackpackDeepNorth_Recipe_BlackForge
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- CapeDeepNorth:1:0:True
+- MooseHide:6:3:True
+- MooseSinew:2:1:True
+- FrostCore:3:0:True
+- Ice:0:10:True
+- Upgrader7Armor:1:0:False
+- Coins:7680:7680:False

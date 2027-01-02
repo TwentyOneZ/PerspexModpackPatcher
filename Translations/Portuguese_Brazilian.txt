@@ -150,8 +150,8 @@ Reduces elemental damage taken by {0}%, while adding {1}% Spirit damage
 = Reduz em {0}% o dano elemental recebido e adiciona {1}% de dano espiritual
 Reduces elemental damage taken by {0}%, while adding {1} Spirit damage to your attacks
 = Reduz em {0}% o dano elemental recebido e adiciona {1} de dano espiritual aos seus ataques
-Reduces elemental damage taken by {0}% and adds {1} Spirit damage to your attacks.
-= Reduz em {0}% o dano elemental recebido e adiciona {1} de dano espiritual aos seus ataques.
+Reduces elemental damage taken by {0}% and physical damage by {1}%, and adds {2} Spirit damage to your attacks.
+= Reduz em {0}% o dano elemental e em {1}% o dano físico recebidos, e adiciona {2} de dano espiritual aos seus ataques.
 Enraged by a shaman, regenerating {0} stamina per second and moving {1}% faster
 = Enfurecido por um xamã: regenera {0} de vigor por segundo e se move {1}% mais rápido
 Reduces damage taken by {0}% + .05%*Abjuration
@@ -214,8 +214,8 @@ Thawed
 = Descongelado
 Shapeshift: Fenring
 = Metamorfose: Fenring
-Increased movement, health and stamina regeneration. Reduced fall damage. Consumes Eitr to sustain.
-= Mais velocidade e regeneração de vida e vigor. Menos dano de queda. Consome éter para se manter.
+Increased movement, health and stamina regeneration. Reduced fall damage. Eitr does not regenerate.
+= Mais velocidade e regeneração de vida e vigor. Menos dano de queda. O éter não se regenera.
 Reactive Armor
 = Armadura Reativa
 Absorbs hits using stamina and stores part of their damage. Released or broken, it strikes the nearest enemies with it.
@@ -518,6 +518,12 @@ This item does not need repair.
 = Este item não precisa de reparo.
 Repaired {0}: +{1} durability.
 = {0!} reparado: +{1} de durabilidade.
+Party equipment repaired ({0}): {1} +{2} durability.
+= Equipamento do grupo reparado ({0}): {1!} +{2} de durabilidade.
+{0} repaired your equipment: {1} +{2} durability.
+= {0} reparou seu equipamento: {1!} +{2} de durabilidade.
+You and your party nearby have nothing to repair.
+= Você e seu grupo por perto não têm nada para reparar.
 You need one coin to shoot.
 = Você precisa de uma moeda para atirar.
 {0} is too far away to challenge!
@@ -538,8 +544,6 @@ Snatched {0} coins from {1}!
 = Você furtou {0} moedas de {1!}!
 Can't shapeshift again yet.
 = Você ainda não pode se transformar de novo.
-Ran out of Eitr to sustain shapeshifting.
-= O éter acabou e a metamorfose terminou.
 Must be unarmed to use Chi Power Up.
 = É preciso estar desarmado para usar Concentrar Chi.
 Chi charges are full.
@@ -1087,6 +1091,8 @@ Torch pairs do not count.
 = <color=yellow>Sente-se e aperte Investida</color> para reparar a arma de uma ou duas mãos equipada.
 It goes on by itself until the item is whole; stand up or press it again to stop.
 = Continua sozinho até o item ficar inteiro; levante-se ou aperte de novo para parar.
+With yours whole, press it again to repair the same kind of item equipped by the nearest party member within 10 m who needs it: one member per press, at your cost.
+= Com o seu inteiro, aperte de novo para reparar o mesmo tipo de item equipado pelo membro do grupo mais próximo, a até 10 m, que precise: um membro por vez, e você paga o custo.
 Needs the Rested effect and 15s without dealing or taking damage, with no enemy noticing you.
 = Exige o efeito Descansado e 15s sem causar nem sofrer dano, sem nenhum inimigo notando você.
 Each second of Rested spent, plus 3 stamina, restores 0.5 durability, up to 2.5 at Discipline 100. Dexterity lowers this stamina cost by up to 30%.
@@ -1133,10 +1139,10 @@ Summons defenders and Drusquitos; staying within 5m of where you cast it returns
 = - Você se move 10% mais rápido, recupera vida e vigor, pode pular de novo no ar, e seus punhos causam dano esmagador e cortante e bloqueiam melhor com Disciplina.
 - You take 40% less fall damage, up to 80% less at 100 Dexterity.
 = - Você sofre 40% menos dano de queda, até 80% menos com 100 de Destreza.
-- After a grace period of 30s or more it consumes Eitr, which does not regenerate in this form.
-= - Após um período inicial de 30s ou mais, a forma consome éter, que não se regenera nela.
-- Without Eitr the form ends and needs 180s; otherwise its cooldown is 30s.
-= - Sem éter, a forma acaba e precisa de 180s; caso contrário, a recarga é de 30s.
+- It lasts until you leave it, has a 10s cooldown after that, and uses no Eitr. Eitr does not regenerate in this form.
+= - Ela dura até você sair, tem recarga de 10s depois disso e não gasta éter. O éter não se regenera nesta forma.
+- Each form has its own ability cooldowns, and they keep recharging while you are in the other one.
+= - Cada forma tem as próprias recargas de habilidades, que continuam correndo enquanto você está na outra.
 <color=#8CE07A>Seeds</color>
 = <color=#8CE07A>Sementes (Seeds)</color>
 Eating Ancient Seeds, Birch Seeds, Pine Cones, Fir Cones and other seeds restores stamina and Eitr over time.
@@ -1161,6 +1167,8 @@ Summons or launches a light.
 = <color=#8CE07A>Distorção (Warp)</color> <color=#A8A8A8>- Evocação, Destreza</color>
 Teleport farther while held.
 = Teleporta mais longe quanto mais tempo a tecla é segurada.
+The crosshair turns blue when you can reach the point in sight.
+= A mira fica azul quando você já alcança o ponto mirado.
 <color=#7FC8FF>15 stamina to start plus 15 stamina per second | 6s cooldown</color>
 = <color=#7FC8FF>15 de vigor para começar, mais 15 de vigor por segundo | Recarga de 6s</color>
 Excess distance adds to the lightning damage around the arrival point, up to double; if no enemy is hit, it returns up to half of the stamina spent.
@@ -1509,8 +1517,8 @@ Nearby lightning/spirit damage and spirit drain.
 = <color=#7FC8FF>20 de vigor | Recarga de 30s, compartilhada com Choque Espiritual</color>
 <color=#8CE07A>Shell</color> <color=#A8A8A8>- Abjuration, Endurance</color>
 = <color=#8CE07A>Carapaça (Shell)</color> <color=#A8A8A8>- Abjuração, Resistência</color>
-You and your allies take 40% to 80% less elemental damage and add 10 to 60 spirit damage to every hit, which only hurts the undead and a few others, for 25s to 55s.
-= Você e seus aliados sofrem de 40% a 80% menos dano elemental e adicionam de 10 a 60 de dano espiritual a cada golpe, que só fere mortos-vivos e alguns outros, por 25s a 55s.
+You and your allies take 40% to 80% less elemental damage and 10% to 20% less physical damage, and add 10 to 60 spirit damage to every hit, which only hurts the undead and a few others, for 25s to 55s.
+= Você e seus aliados sofrem de 40% a 80% menos dano elemental e de 10% a 20% menos dano físico, e adicionam de 10 a 60 de dano espiritual a cada golpe, que só fere mortos-vivos e alguns outros, por 25s a 55s.
 <color=#7FC8FF>25 stamina | 120s cooldown</color>
 = <color=#7FC8FF>25 de vigor | Recarga de 120s</color>
 - <color=yellow>Block + Shell</color> crafts a Spirit Binding Vial from 1 Thunderstone.
@@ -1521,6 +1529,8 @@ You and your allies move 20% to 45% faster and regenerate 5 to 10 stamina per se
 = Você e seus aliados se movem de 20% a 45% mais rápido e regeneram de 5 a 10 de vigor por segundo, por 16s a 36s.
 <color=#7FC8FF>25 stamina | 60s cooldown</color>
 = <color=#7FC8FF>25 de vigor | Recarga de 60s</color>
+- Shell also fills the stagger bar 15% to 30% less, so a block takes more hits to break.
+= - A Carapaça também enche a barra de desequilíbrio de 15% a 30% menos, então o bloqueio aguenta mais golpes antes de quebrar.
 - Shell and Enrage have your strength on every ally, not theirs.
 = - Carapaça e Enfurecer têm a sua força em todos os aliados, não a deles.
 <color=#8CE07A>Water Glide</color>
@@ -1957,10 +1967,10 @@ Ashlands Boss
 = Terras Cinzentas: Chefe
 Kill Fader again
 = Mate Fader outra vez
-Deep North Frost Blobs
-= Norte profundo: Bolhas de gelo
-Destroy the frozen and Morkhalla blob packs
-= Destrua os bandos de bolhas congeladas e de Morkhalla
+Deep North Morkhalla Blobs
+= Norte profundo: Bolhas de Morkhalla
+Destroy 20 Morkhalla blobs
+= Destrua 20 bolhas de Morkhalla
 Deep North Invaders
 = Norte profundo: Invasores
 Defeat 15 skeletons, goblins, and hostile Dvergr
@@ -1973,10 +1983,10 @@ Deep North Jotun Warriors
 = Norte profundo: Guerreiros Jotun
 Defeat 12 warriors of each fighting style
 = Derrote 12 guerreiros de cada estilo de luta
-Deep North Fallen and Mole
-= Norte profundo: Caídos e Sem-olhos
-Defeat 12 Fallen Warriors and 12 Elaking Moles
-= Derrote 12 guerreiros caídos e 12 toupeiras elaking (Sem-olhos)
+Deep North Elaking Moles
+= Norte profundo: Sem-olhos
+Defeat 12 Elaking Moles
+= Derrote 12 toupeiras elaking (Sem-olhos)
 Deep North Elite Hunt
 = Norte profundo: Caça de elite
 Defeat 5 Jotun Witches, 5 Frost Trolls, and 5 Barka
@@ -2003,10 +2013,10 @@ Hunt Plains elite creatures <color=orange>[Once per season]</color>
 = Cace criaturas de elite da Planície <color=orange>[Uma vez por estação]</color>
 Hunt Mistlands elite creatures <color=orange>[Once per season]</color>
 = Cace criaturas de elite das Terras nevoadas <color=orange>[Uma vez por estação]</color>
-Hunt one-star Ashlands elite creatures <color=orange>[Once per season]</color>
-= Cace criaturas de elite de uma estrela das Terras Cinzentas <color=orange>[Uma vez por estação]</color>
-Hunt one-star Deep North elite creatures <color=orange>[Once per season]</color>
-= Cace criaturas de elite de uma estrela do Norte profundo <color=orange>[Uma vez por estação]</color>
+Hunt Ashlands elite creatures <color=orange>[Once per season]</color>
+= Cace criaturas de elite das Terras Cinzentas <color=orange>[Uma vez por estação]</color>
+Hunt Deep North elite creatures <color=orange>[Once per season]</color>
+= Cace criaturas de elite do Norte profundo <color=orange>[Uma vez por estação]</color>
 Boar Saddle
 = Sela de javali
 Collect 20 Boar Trophies and 500 Coins so I can craft you a Boar Saddle
@@ -2136,6 +2146,42 @@ Wanderer's Ward
 Warrior's Tempest Plate
 = Armadura Tempestuosa do Guerreiro
 
+# --- Transmuted weapons and armor ---
+The armor's materials were transmuted to be lighter, without losing their strength.
+= Os materiais da armadura foram transmutados para ficarem mais leves, sem perder sua resistência.
+The shield's materials were transmuted to be lighter, without losing their strength.
+= Os materiais do escudo foram transmutados para ficarem mais leves, sem perder sua resistência.
+The quiver's materials were transmuted to be lighter, without losing their strength.
+= Os materiais da aljava foram transmutados para ficarem mais leves, sem perder sua resistência.
+The weapon's materials were transmuted to be lighter, without losing their power.
+= Os materiais da arma foram transmutados para ficarem mais leves, sem perder sua força.
+<color=#C080FF>The armor's materials were transmuted to be lighter, without losing their strength.</color>
+= <color=#C080FF>Os materiais da armadura foram transmutados para ficarem mais leves, sem perder sua resistência.</color>
+<color=#C080FF>The shield's materials were transmuted to be lighter, without losing their strength.</color>
+= <color=#C080FF>Os materiais do escudo foram transmutados para ficarem mais leves, sem perder sua resistência.</color>
+<color=#C080FF>The quiver's materials were transmuted to be lighter, without losing their strength.</color>
+= <color=#C080FF>Os materiais da aljava foram transmutados para ficarem mais leves, sem perder sua resistência.</color>
+<color=#C080FF>The weapon's materials were transmuted to be lighter, without losing their power.</color>
+= <color=#C080FF>Os materiais da arma foram transmutados para ficarem mais leves, sem perder sua força.</color>
+Transmuted: half the weight
+= Transmutação: metade do peso
+Your movement penalty with it: {0}% instead of {1}%
+= Sua penalidade de movimento com este item: {0}% em vez de {1}%
+Transmute
+= Transmutar
+Transmuted: {0}
+= Transmutação concluída: {0}
+Keeps its level, gems and set.
+= Mantém o nível, as gemas e o conjunto.
+Weight: {0} to {1}
+= Peso: de {0} para {1}
+Movement penalty: {0}% to {1}%
+= Penalidade de movimento: de {0}% para {1}%
+With Alchemy 100: {0}%
+= Com Alquimia 100: {0}%
+Requires Alchemy {0} to transmute
+= Requer Alquimia {0} para transmutar
+
 # --- Items (WackysDatabase) ---
 Yeah, you like that? You salty ham!
 = Gostou, foi? Seu presunto salgado!
@@ -2145,14 +2191,12 @@ Yeah, you like that? You salty ham!
 = <color=GREEN>Combina com o estilo de luta dos Monges.</color>
 <color=YELLOW>Sacrifice this to earn experience.</color>
 = <color=YELLOW>Sacrifique isto para ganhar experiência.</color>
-<color=YELLOW>Each level requires more Intellect to use. Only alchemists can make and upgrade it.</color>
-= <color=YELLOW>Cada nível exige mais Inteligência para usar. Só alquimistas podem fazê-la e melhorá-la.</color>
+<color=YELLOW>Each level requires more Intellect to use.</color>
+= <color=YELLOW>Cada nível exige mais Inteligência para usar.</color>
 <color=orange>+20% damage with the Flame, Ice, Lightning and Poison Wands.</color>
 = <color=orange>+20% de dano com as Varinhas de Chamas, Gelo, Raio e Veneno.</color>
 <color=orange>+25% healing with the Staff of Healing.</color>
 = <color=orange>+25% de cura com o Cajado de Cura.</color>
-Wand level {0} requires Alchemy {1} to make
-= Fazer a varinha de nível {0} requer Alquimia {1}
 Wand level {0} requires Intellect {1} to use
 = Usar a varinha de nível {0} requer Inteligência {1}
 <color=YELLOW>Requires <color=GREEN>Alchemy Proficiency</color>, Intellect {0}</color>
@@ -4759,8 +4803,8 @@ A Miner can build a totem that levels the terrain at skill 30.
 = O Minerador pode construir um totem que nivela o terreno no nível 30.
 A Forager gets extra loot from collected berries, stones, wood, and flint on the floor. They can also plant berries bushes, mushrooms and other pickables after level 25. Extract their seeds at food preparation table.
 = O Coletor recebe mais ao coletar frutas silvestres, pedras, madeira e sílex do chão. Depois do nível 25, também pode plantar arbustos, cogumelos e outras plantas silvestres. Extraia as sementes na mesa de preparação de alimentos.
-Only an Alchemist can make and upgrade the Flame, Ice, Lightning and Poison Wands, up to level 8, but anyone with enough Intellect can use them. Alchemists also have a chance to duplicate the outcome of any potion recipe.
-= Só o Alquimista pode fazer e melhorar as Varinhas de Chamas, Gelo, Raio e Veneno, até o nível 8, mas qualquer um com Inteligência suficiente pode usá-las. Ele também tem chance de duplicar o resultado de qualquer receita de poção.
+Alchemists can transmute any weapon or armor in the Transmute tab of the Alchemy Table: half the weight and half the movement penalty, without losing its level, gems or set. They also have a chance to duplicate the outcome of any potion recipe.
+= O Alquimista pode transmutar qualquer arma ou armadura na aba Transmutar da Mesa de Alquimia: metade do peso e da penalidade de movimento, sem perder o nível, as gemas nem o conjunto. Ele também tem chance de duplicar o resultado de qualquer receita de poção.
 A Chef gets better stats from their cooked food. At level 30, the food they put on a cooking station comes off by itself when it is ready. At level 50, cooked food can be perfect, giving 10% extra speed for 3 minutes after eating.
 = O Cozinheiro faz comidas com atributos melhores. No nível 30, a comida que ele põe para assar se solta sozinha quando fica pronta. No nível 50, a comida pode sair perfeita e dar 10% de velocidade por 3 minutos a quem comer.
 A Jeweler has up to 50% better chances to improve a gem, as well as socketing items.

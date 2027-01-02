@@ -1,0 +1,10 @@
+name: BBH_Bonemaw_Bow_Recipe_Forge
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- FineWood:10:0:True
+- Iron:4:3:True
+- Guck:4:2:True
+- Coins:120:120:False

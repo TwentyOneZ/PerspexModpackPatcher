@@ -4,6 +4,8 @@ using System.Linq;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using HarmonyLib;
+using TidyChests.Restock;
+using TidyChests.Stash;
 
 namespace PerspexModpackPatcher;
 
@@ -28,6 +30,20 @@ internal static class TidyChestsPatch
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Player), nameof(Player.OnSpawned)),
             postfix: new HarmonyMethod(typeof(TidyChestsPatch), nameof(Spawned)));
         config.SettingChanged += Changed;
+        PatchStash(harmony);
+    }
+
+    internal static void PatchStash(Harmony harmony) =>
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(StashRules), nameof(StashRules.Judge)),
+            postfix: new HarmonyMethod(typeof(TidyChestsPatch), nameof(Judged)));
+
+    // A restock slot is marked for one item, but the Stash button held back whatever lay in it. The restock slot is the
+    // last rule the mod checks, so an item held back by it passed all the others.
+    private static void Judged(ItemFacts facts, RestockMarks ____restock, ref StashVerdict __result)
+    {
+        if (__result != StashVerdict.RestockSlot) return;
+        var item = ____restock.Find(facts.GridX, facts.GridY)?.Item;
+        if (!string.IsNullOrEmpty(item) && item != facts.SharedName) __result = StashVerdict.Stash;
     }
 
     internal static ConfigEntry<string>[] Find(ConfigFile config) => Settings.Select(setting =>

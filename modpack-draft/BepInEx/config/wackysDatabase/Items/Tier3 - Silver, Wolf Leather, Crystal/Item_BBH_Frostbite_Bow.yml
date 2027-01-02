@@ -1,0 +1,9 @@
+name: BBH_Frostbite_Bow
+m_weight: 1.5
+m_name: $item_bow_frostbite
+m_description: >-
+  $item_bow_frostbite_description
+
+
+  <color=YELLOW>Requires Dexterity 51</color>
+damageModifiers: []

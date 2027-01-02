@@ -1,0 +1,11 @@
+name: BBH_Eitr_Bow
+m_weight: 1.5
+m_name: $item_bow_eitr
+m_description: >-
+  $item_bow_eitr_description
+
+
+  <color=YELLOW>Requires Dexterity 72</color>
+
+  <color=YELLOW>Requires Intellect 72</color>
+damageModifiers: []

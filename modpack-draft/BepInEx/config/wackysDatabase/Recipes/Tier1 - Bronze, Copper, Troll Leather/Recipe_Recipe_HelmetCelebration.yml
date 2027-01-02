@@ -1,0 +1,12 @@
+name: Recipe_HelmetCelebration
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- DeerHide:2:1:True
+- Bronze:1:1:True
+- BjornHide:1:0:True
+- AmberPearl:1:0:True
+- Upgrader0Armor:1:0:False
+- Coins:60:60:False

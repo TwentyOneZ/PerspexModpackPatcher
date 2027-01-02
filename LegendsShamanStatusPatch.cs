@@ -17,6 +17,8 @@ internal static class LegendsShamanStatusPatch
             postfix: new HarmonyMethod(typeof(LegendsShamanStatusPatch), nameof(ShellDefaults)));
         harmony.Patch(AccessTools.Method(typeof(SE_Shell), nameof(SE_Shell.UpdateStatusEffect)),
             prefix: new HarmonyMethod(typeof(LegendsShamanStatusPatch), nameof(ShellTick)));
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(SE_Shell), nameof(SE_Shell.OnDamaged)),
+            postfix: new HarmonyMethod(typeof(LegendsShamanStatusPatch), nameof(ShellDamage)));
         harmony.Patch(AccessTools.Constructor(typeof(SE_Enrage)),
             postfix: new HarmonyMethod(typeof(LegendsShamanStatusPatch), nameof(EnrageDefaults)));
         harmony.Patch(AccessTools.Method(typeof(SE_Enrage), nameof(SE_Enrage.UpdateStatusEffect)),
@@ -73,7 +75,20 @@ internal static class LegendsShamanStatusPatch
         else if (__instance is SE_Enrage enrage) SetEnrage(enrage, share);
     }
 
-    // 40% to 80% less elemental damage, 10 to 60 spirit damage, 25s to 55s.
+    // Physical protection is a quarter of the elemental one: 10% to 20%.
+    private static float ShellPhysical(SE_Shell shell) => (1f - shell.resistModifier) * 0.25f;
+
+    // Legends only reduces the elemental damage.
+    private static void ShellDamage(SE_Shell __instance, HitData hit)
+    {
+        var modifier = 1f - ShellPhysical(__instance);
+        hit.m_damage.m_blunt *= modifier;
+        hit.m_damage.m_pierce *= modifier;
+        hit.m_damage.m_slash *= modifier;
+    }
+
+    // 40% to 80% less elemental damage, 10% to 20% less physical damage, 15% to 30% less stagger, 10 to 60 spirit
+    // damage, 25s to 55s. Less stagger keeps a block from breaking; the game adds it to the tooltip by itself.
     private static void SetShell(SE_Shell shell, float share)
     {
         shell.doOnce = false;
@@ -81,8 +96,9 @@ internal static class LegendsShamanStatusPatch
         shell.spiritDamageOffset = (10f + 50f * share) *
             VL_GlobalConfigs.g_DamageModifer * VL_GlobalConfigs.c_shamanShell;
         shell.resistModifier = 1f - Mathf.Clamp((0.4f + 0.4f * share) * VL_GlobalConfigs.c_shamanShell, 0f, 0.95f);
-        shell.m_tooltip = $"Reduces elemental damage taken by {(1f - shell.resistModifier) * 100f:0}% and adds " +
-                          $"{shell.spiritDamageOffset:0} Spirit damage to your attacks.";
+        shell.m_staggerModifier = -Mathf.Clamp((0.15f + 0.15f * share) * VL_GlobalConfigs.c_shamanShell, 0f, 0.95f);
+        shell.m_tooltip = $"Reduces elemental damage taken by {(1f - shell.resistModifier) * 100f:0}% and physical damage by " +
+                          $"{ShellPhysical(shell) * 100f:0}%, and adds {shell.spiritDamageOffset:0} Spirit damage to your attacks.";
     }
 
     // 20% to 45% faster, 5 to 10 stamina per second, 16s to 36s.

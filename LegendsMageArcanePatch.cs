@@ -236,6 +236,8 @@ internal sealed class PerspexArcaneBuff : StatusEffect
 
     public override void Setup(Character character)
     {
+        if (Kind == LegendsMageArcanePatch.Buff.Shield)
+            m_startEffects = LegendsShieldBubble.Effects(LegendsShieldBubble.Purple);
         base.Setup(character);
         if (Kind == LegendsMageArcanePatch.Buff.Intellect && character is Player player &&
             player == Player.m_localPlayer) player.AddEitr(1f);
@@ -254,6 +256,7 @@ internal sealed class PerspexArcaneBuff : StatusEffect
         if (m_icon == null) m_icon = MageVisuals.Icon(Kind == LegendsMageArcanePatch.Buff.Shield ?
             "StaminaUpgrade_Greydwarf" : Kind == LegendsMageArcanePatch.Buff.Intellect ?
             "HelmetPointyHat" : "Eitr");
+        if (LegendsShieldBubble.Lost(m_startEffectInstances, m_character)) TriggerStartEffects();
         base.UpdateStatusEffect(dt);
         if (m_character is not Player player || player != Player.m_localPlayer ||
             Kind == LegendsMageArcanePatch.Buff.Shield) return;

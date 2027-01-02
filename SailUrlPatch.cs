@@ -9,11 +9,15 @@ namespace PerspexModpackPatcher;
 // VikingSails makes the whole hull ask for the sail's image, and the hull is usually what a swimmer aims at when
 // looking for the ladder. The image now has its own key, only for the player who steers, and the hull answers as the
 // ladder to players outside the ship who can reach it.
+// Valheim 1.0 also renamed the sail of every ship, from "sail_full" to "Karve_Sail", so the mod (1.1.5) no longer
+// finds it: nothing could be set and FixTexture failed twice per second.
 internal static class SailUrlPatch
 {
     private static ConfigEntry<KeyCode> key;
     private static Type sails;
     private static AccessTools.FieldRef<object, SkinnedMeshRenderer> sail;
+    private static AccessTools.FieldRef<object, Texture> original;
+    private static AccessTools.FieldRef<object, Texture2D> applied;
     private static bool opening;
 
     internal static void Configure(ConfigFile config) =>
@@ -24,6 +28,12 @@ internal static class SailUrlPatch
         var type = AccessTools.TypeByName("VikingSails.Patches.VikingShipURL")
                    ?? throw new TypeLoadException("VikingSails.Patches.VikingShipURL");
         sail = AccessTools.FieldRefAccess<SkinnedMeshRenderer>(type, "sailRenderer");
+        original = AccessTools.FieldRefAccess<Texture>(type, "origSailTexture");
+        applied = AccessTools.FieldRefAccess<Texture2D>(type, "lastAppliedTexture");
+        harmony.Patch(AccessTools.DeclaredMethod(type, "Awake") ?? throw new MissingMethodException(type.FullName, "Awake"),
+            postfix: new HarmonyMethod(typeof(SailUrlPatch), nameof(FindSail)));
+        harmony.Patch(AccessTools.DeclaredMethod(type, "UpdateTexture") ?? throw new MissingMethodException(type.FullName, "UpdateTexture"),
+            prefix: new HarmonyMethod(typeof(SailUrlPatch), nameof(KeepPattern)));
         foreach (var (method, prefix) in new[]
                  {
                      ("GetHoverText", nameof(HoverText)), ("GetHoverName", nameof(HoverName)), ("Interact", nameof(Interact))
@@ -46,6 +56,25 @@ internal static class SailUrlPatch
         opening = true;
         try { image.Interact(player, false, false); }
         finally { opening = false; }
+    }
+
+    private static void FindSail(MonoBehaviour __instance)
+    {
+        ref var renderer = ref sail(__instance);
+        if (renderer == null)
+            renderer = __instance.GetComponentsInChildren<SkinnedMeshRenderer>().FirstOrDefault(part => part.name == "Karve_Sail");
+        // Without a sail, the mod's timers only fill the log with errors.
+        if (renderer == null) __instance.CancelInvoke();
+    }
+
+    // With no image set, the mod puts back the texture the sail had when the ship loaded, which would erase the sail
+    // patterns of Balrond's Shipyard, applied later. What the sail shows right before its first image is kept instead.
+    private static bool KeepPattern(Component __instance)
+    {
+        var renderer = sail(__instance);
+        if (renderer == null) return false;
+        if (applied(__instance) == null) original(__instance) = renderer.material.GetTexture("_MainTex");
+        return true;
     }
 
     // Null for ships whose sail the mod cannot change.

@@ -1,0 +1,9 @@
+name: Scythe
+m_weight: 2
+m_name: $item_scythe
+m_description: >-
+  $item_scythe_description
+
+
+  <color=YELLOW>Requires Strength 38</color>
+damageModifiers: []

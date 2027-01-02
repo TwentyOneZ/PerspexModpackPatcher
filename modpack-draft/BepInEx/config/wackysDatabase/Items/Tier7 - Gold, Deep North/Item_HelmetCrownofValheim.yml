@@ -1,0 +1,9 @@
+name: HelmetCrownofValheim
+m_weight: 1
+m_name: $item_helmet_crown_of_valheim
+m_description: >-
+  $item_helmet_crown_of_valheim_description
+
+
+  <color=YELLOW>Requires Level 92</color>
+damageModifiers: []

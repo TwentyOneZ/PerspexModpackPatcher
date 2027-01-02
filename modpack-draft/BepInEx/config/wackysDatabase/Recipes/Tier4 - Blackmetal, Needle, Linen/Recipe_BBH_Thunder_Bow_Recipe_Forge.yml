@@ -1,0 +1,10 @@
+name: BBH_Thunder_Bow_Recipe_Forge
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- BlackMetal:15:8:True
+- LoxPelt:3:0:True
+- Needle:10:5:True
+- Coins:480:480:False

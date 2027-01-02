@@ -1,0 +1,9 @@
+name: HelmetLox
+m_weight: 1
+m_name: $item_helmet_lox
+m_description: >-
+  $item_helmet_lox_description
+
+
+  <color=YELLOW>Requires Dexterity 49</color>
+damageModifiers: []

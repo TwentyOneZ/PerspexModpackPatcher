@@ -1,6 +1,6 @@
 name: BMP_AdvanceMagicBook_Transmuted
 clonePrefabName: BMP_AdvanceMagicBook_Transmuted
-craftingStation: Scribe Table
+craftingStation: $pp_alchemy_table
 minStationLevel: 1
 maxStationLevelCap: 
 repairStation: 

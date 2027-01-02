@@ -1,0 +1,9 @@
+name: HelmetOdin
+m_weight: 1
+m_name: $item_helmet_odin
+m_description: >-
+  $item_helmet_odin_description
+
+
+  <color=YELLOW>Requires Dexterity 10</color>
+damageModifiers: []

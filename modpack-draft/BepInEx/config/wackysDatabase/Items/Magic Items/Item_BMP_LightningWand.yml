@@ -8,7 +8,7 @@ m_description: >-
   <color=YELLOW>Requires Intellect 8</color>
 
 
-  <color=YELLOW>Each level requires more Intellect to use. Only alchemists can make and upgrade it.</color>
+  <color=YELLOW>Each level requires more Intellect to use.</color>
 clonePrefabName: 
 mockName: 
 customIcon: 

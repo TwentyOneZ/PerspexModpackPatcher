@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace PerspexModpackPatcher;
 
-[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.53")]
+[BepInPlugin("twentyonez.perspex.patcher", "Perspex Modpack Patcher", "0.2.55")]
 [BepInDependency(MarketplaceQuestPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(TidyChestsPatch.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Jotunn.Main.ModGuid)]
@@ -38,7 +38,7 @@ public sealed class Patcher : BaseUnityPlugin
         AllowInWater = Config.Bind("Hearthstone", "AllowInWater", false, "Allow teleporting while in water.");
         registerFallbackItems = Config.Bind("Items", "RegisterFallbackItems", false,
             "Create basic slot trophies and Deathstone when WackysDatabase item definitions are not installed. Hearthstone and Marketstone are always registered.");
-        RepairPatch.CoinMultiplier = Config.Bind("Repair", "CoinMultiplier", 0.5f, "Fraction of the coins to craft the item used for a full repair, scaled by wear and by the durability gained with upgrades.");
+        RepairPatch.Configure(Config);
         TrophyXpPatch.Configure(Config);
         ExplorationPatch.Configure(Config);
         LegendsMageFrostPatch.Configure(Config);
@@ -52,7 +52,7 @@ public sealed class Patcher : BaseUnityPlugin
             if (type.Namespace == typeof(Patcher).Namespace && type.IsDefined(typeof(HarmonyPatch), false))
                 harmony.CreateClassProcessor(type).Patch();
         PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
-        Logger.LogInfo("Perspex Modpack Patcher 0.2.53 loaded");
+        Logger.LogInfo("Perspex Modpack Patcher 0.2.55 loaded");
     }
 
     private void OnDestroy() => harmony?.UnpatchSelf();
@@ -91,7 +91,12 @@ public sealed class Patcher : BaseUnityPlugin
         if (loaded.Contains("CycleChests") && loaded.Contains("AdventureBackpacks"))
             Install("Backpack and mouse wheel", () => BackpackScrollPatch.Install(harmony));
         if (loaded.Contains("MagicPlugin") && loaded.Contains("PotionsPlus") && loaded.Contains("EpicMMOSystem"))
+        {
             Install("Alchemist magic", () => AlchemistMagicPatch.Install(harmony));
+            Install("Transmute tab", () => TransmutationTab.Install(harmony));
+            if (Install("Transmuted equipment", () => TransmutationPatch.Install(harmony)))
+                Install("Transmuted colors", () => TransmutationVisuals.Install(harmony));
+        }
         if (loaded.Contains("MagicPlugin") && loaded.Contains("Jewelcrafting"))
             Install("Eitr jewelry", () => EitrJewelryPatch.Install(harmony));
         if (loaded.Contains("Jewelcrafting"))
@@ -138,11 +143,13 @@ public sealed class Patcher : BaseUnityPlugin
                 Install("Legends Rogue snatch", () => LegendsRogueSnatchPatch.Install(harmony));
                 Install("Legends Rogue", () => LegendsRogueDamagePatch.Install(harmony));
                 Install("Legends caster damage", () => LegendsCasterDamagePatch.Install(harmony));
+                Install("Legends shield bubbles", () => LegendsShieldBubble.Install(harmony));
                 Install("Legends Reactive Armor", () => LegendsReactiveArmorPatch.Install(harmony));
                 Install("Legends martial damage", () => LegendsMartialDamagePatch.Install(harmony));
                 Install("Dual wield balance", () => LegendsDualWieldBalancePatch.Install(harmony));
                 Install("Legends Metavoker motion", () => LegendsMetavokerMotionPatch.Install(harmony));
                 Install("Legends Warp", () => LegendsWarpPatch.Install(harmony));
+                Install("Legends Warp signal", () => LegendsWarpSignal.Install(harmony));
                 Install("Legends ally support", () => LegendsAllyPatch.Install(harmony));
                 Install("Legends hit marks", () => LegendsHitMarks.Install(harmony));
                 Install("Legends Venom", () => LegendsVenomPatch.Install(harmony));
@@ -185,6 +192,8 @@ public sealed class Patcher : BaseUnityPlugin
         }
         if (loaded.Contains("ValheimVehicles"))
             Install("Vehicle pieces in the build menu", () => VehicleBuildMenuPatch.Install(harmony));
+        if (loaded.Contains("TargetPortal"))
+            Install("Portal map", ExplorationPatch.AllowPortalMap);
         if (loaded.Contains("AdvancedPortals") && loaded.Contains("StonePortal"))
             Install("Queen's portal", () => QueenPortalPatch.Install(harmony));
         if (loaded.Contains("AutomaticFuel"))
@@ -193,10 +202,13 @@ public sealed class Patcher : BaseUnityPlugin
             Install("Sail image key", () => SailUrlPatch.Install(harmony));
         if (loaded.Contains("SkillFloors"))
             Install("Skill floors", () => SkillFloorsPatch.Install(harmony));
+        if (loaded.Contains("PotionsPlus"))
+            Install("Alchemy and death", () => AlchemyDeathPatch.Install(harmony));
         if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(TidyChestsPatch.Guid))
             Install("Tidy Chests marks", () => TidyChestsPatch.Install(harmony));
         Install("Ship alerts", () => ShipAlertPatch.Install(harmony));
         Install("Boss armor", () => BossArmorPatch.Install(harmony));
+        Install("Coin drop limit", () => CoinDropPatch.Install(harmony));
         if (loaded.Contains("LootBox"))
             Install("Loot box armor", () => LootBoxArmorPatch.Install(harmony));
         if (loaded.Contains("Groups"))

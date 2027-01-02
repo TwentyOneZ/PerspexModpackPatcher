@@ -12,6 +12,13 @@ internal static class LegendsFenringPatch
     private const string CooldownName = "SE_VL_Shapeshift_CD";
     private static readonly int FormHash = FormName.GetStableHashCode();
     private static readonly int CooldownHash = CooldownName.GetStableHashCode();
+    private static readonly int[] AbilityCooldowns =
+    {
+        "SE_VL_Ability1_CD".GetStableHashCode(), "SE_VL_Ability2_CD".GetStableHashCode(),
+        "SE_VL_Ability3_CD".GetStableHashCode()
+    };
+    private static readonly float[,] readyAt = new float[2, 3]; // [0 = Druid, 1 = Fenring, slot]
+    private static Player cooldownOwner;
     private static bool canDoubleJump = true;
 
     internal static void Install(Harmony harmony)
@@ -53,7 +60,7 @@ internal static class LegendsFenringPatch
         if (!transformed && !(player.IsBlocking() && VL_Utility.Ability2_Input_Down)) return true;
         if (!transformed)
         {
-            ChangeForm(player, false);
+            ChangeForm(player);
             return false;
         }
         if (player.IsOnGround()) canDoubleJump = true;
@@ -71,7 +78,7 @@ internal static class LegendsFenringPatch
                 animation?.SetTrigger("jump");
             }
         }
-        if (VL_Utility.Ability2_Input_Down && player.IsBlocking()) ChangeForm(player, false);
+        if (VL_Utility.Ability2_Input_Down && player.IsBlocking()) ChangeForm(player);
         else if (VL_Utility.Ability1_Input_Down) Class_Ranger.Process_Input(player);
         else if (VL_Utility.Ability2_Input_Down) Class_Valkyrie.Process_Input(player);
         else if (VL_Utility.Ability3_Input_Down) Class_Berserker.Process_Input(player, ref unusedAltitude);
@@ -127,39 +134,72 @@ internal static class LegendsFenringPatch
         ValheimLegends.ValheimLegends.Ability3_Name = "Dash";
     }
 
-    private static void ChangeForm(Player player, bool forced)
+    // Both forms share Legends' three ability slots. Each form keeps its own cooldowns, which go on while it is away.
+    // Called after NameCooldowns, because a cooldown takes the ability's name when it is created.
+    private static void SwapCooldowns(Player player, int leaving)
+    {
+        if (cooldownOwner != player)
+        {
+            cooldownOwner = player;
+            Array.Clear(readyAt, 0, readyAt.Length);
+        }
+        var effects = player.GetSEMan();
+        for (var slot = 0; slot < 3; slot++)
+        {
+            var hash = AbilityCooldowns[slot];
+            readyAt[leaving, slot] = 0f;
+            if (effects.GetStatusEffect(hash) is { } active)
+            {
+                readyAt[leaving, slot] = Time.time + active.GetRemaningTime();
+                effects.RemoveStatusEffect(hash, true);
+            }
+            var remaining = readyAt[1 - leaving, slot] - Time.time;
+            if (remaining <= 0f) continue;
+            StatusEffect cooldown = slot switch
+            {
+                0 => ScriptableObject.CreateInstance<SE_Ability1_CD>(),
+                1 => ScriptableObject.CreateInstance<SE_Ability2_CD>(),
+                _ => ScriptableObject.CreateInstance<SE_Ability3_CD>()
+            };
+            cooldown.m_ttl = remaining;
+            effects.AddStatusEffect(cooldown);
+        }
+    }
+
+    // The form lasts until the player leaves it. Its cooldown starts on leaving.
+    private static void ChangeForm(Player player)
     {
         if (ObjectDB.instance != null) Register(ObjectDB.instance);
         var effects = player.GetSEMan();
         var transformed = effects.HaveStatusEffect(FormHash);
-        var cost = VL_Utility.GetDefenderCost;
-        if (!forced && !transformed && effects.HaveStatusEffect(CooldownHash))
-        {
-            player.Message(MessageHud.MessageType.TopLeft, "Can't shapeshift again yet.");
-            return;
-        }
-        if (!forced && !transformed && player.GetStamina() < cost)
-        {
-            player.Message(MessageHud.MessageType.TopLeft, $"Not enough stamina: ({player.GetStamina():0.#}/{cost:0.#})");
-            return;
-        }
-        if (!transformed || forced)
-        {
-            var cooldown = ScriptableObject.CreateInstance<PerspexShapeshiftCooldown>();
-            cooldown.m_ttl = (forced ? 180f : 30f) * VL_GlobalConfigs.g_CooldownModifer *
-                             LegendsEconomyPatch.Reduction(LevelSystem.Instance.getParameter(Parameter.Intellect));
-            if (forced && effects.HaveStatusEffect(CooldownHash)) effects.RemoveStatusEffect(CooldownHash, false);
-            effects.AddStatusEffect(cooldown);
-        }
-        if (!forced && !transformed) player.UseStamina(cost);
         if (transformed)
         {
             effects.RemoveStatusEffect(FormHash, false);
             ValheimLegends.ValheimLegends.isChargingDash = false;
             canDoubleJump = true;
+            var cooldown = ScriptableObject.CreateInstance<PerspexShapeshiftCooldown>();
+            cooldown.m_ttl = 10f * VL_GlobalConfigs.g_CooldownModifer *
+                             LegendsEconomyPatch.Reduction(LevelSystem.Instance.getParameter(Parameter.Intellect));
+            effects.AddStatusEffect(cooldown);
         }
-        else effects.AddStatusEffect(ScriptableObject.CreateInstance<PerspexFenringForm>());
+        else
+        {
+            if (effects.HaveStatusEffect(CooldownHash))
+            {
+                player.Message(MessageHud.MessageType.TopLeft, "Can't shapeshift again yet.");
+                return;
+            }
+            var cost = VL_Utility.GetDefenderCost;
+            if (player.GetStamina() < cost)
+            {
+                player.Message(MessageHud.MessageType.TopLeft, $"Not enough stamina: ({player.GetStamina():0.#}/{cost:0.#})");
+                return;
+            }
+            player.UseStamina(cost);
+            effects.AddStatusEffect(ScriptableObject.CreateInstance<PerspexFenringForm>());
+        }
         ValheimLegends.ValheimLegends.NameCooldowns();
+        SwapCooldowns(player, transformed ? 1 : 0);
         var icons = ValheimLegends.ValheimLegends.abilitiesStatus;
         if (icons != null)
         {
@@ -174,15 +214,6 @@ internal static class LegendsFenringPatch
         if (prefab != null) UnityEngine.Object.Instantiate(prefab, player.transform.position, Quaternion.identity);
         prefab = ZNetScene.instance?.GetPrefab("sfx_wraith_death");
         if (prefab != null) UnityEngine.Object.Instantiate(prefab, player.transform.position, Quaternion.identity);
-    }
-
-    internal static void Exhausted(Player player)
-    {
-        if (player == Player.m_localPlayer && player.GetSEMan().HaveStatusEffect(FormHash))
-        {
-            player.Message(MessageHud.MessageType.TopLeft, "Ran out of Eitr to sustain shapeshifting.");
-            ChangeForm(player, true);
-        }
     }
 }
 
@@ -203,17 +234,17 @@ internal sealed class PerspexFenringForm : StatusEffect
     private static readonly int Chest = "ArmorCultistChest".GetStableHashCode();
     private static readonly int Legs = "ArmorCultistLegs".GetStableHashCode();
     private static readonly int Shoulder = "CapeCultist".GetStableHashCode();
+    private static readonly AccessTools.FieldRef<Player, float> EitrRegenTimer =
+        AccessTools.FieldRefAccess<Player, float>("m_eitrRegenTimer");
     private float healTimer;
-    private float sustainTimer = 30f;
     private float visualTimer;
     private bool visualApplied;
-    private bool initialized;
 
     public PerspexFenringForm()
     {
         name = LegendsFenringPatch.FormName;
         m_name = "Shapeshift: Fenring";
-        m_tooltip = "Increased movement, health and stamina regeneration. Reduced fall damage. Consumes Eitr to sustain.";
+        m_tooltip = "Increased movement, health and stamina regeneration. Reduced fall damage. Eitr does not regenerate.";
         var item = ZNetScene.instance?.GetPrefab("TrophyFenring")?.GetComponent<ItemDrop>();
         if (item != null) m_icon = item.m_itemData.GetIcon();
     }
@@ -235,7 +266,6 @@ internal sealed class PerspexFenringForm : StatusEffect
         var level = LevelSystem.Instance;
         var skill = player.GetSkills().GetSkillLevel(ValheimLegends.ValheimLegends.AlterationSkill);
         var power = skill * (1f + Mathf.Clamp(level.getAddCriticalChance() / 40f + level.getAddMagicDamage() / 80f, 0f, 0.5f));
-        if (!initialized) { initialized = true; sustainTimer *= 1f + power / 150f; }
         healTimer -= dt;
         if (healTimer <= 0f)
         {
@@ -244,14 +274,8 @@ internal sealed class PerspexFenringForm : StatusEffect
             player.Heal(strength * (1f - player.GetHealthPercentage()));
             player.AddStamina(strength * (1f - player.GetStaminaPercentage()));
         }
-        sustainTimer -= dt;
-        if (sustainTimer <= 0f)
-        {
-            sustainTimer = 1f;
-            var cost = 1f / (1f + power / 150f);
-            if (!player.HaveEitr(cost)) { LegendsFenringPatch.Exhausted(player); return; }
-            player.UseEitr(cost);
-        }
+        // Eitr does not come back in this form. A zero in ModifyEitrRegen is not enough: armor and Intellect are added later.
+        EitrRegenTimer(player) = player.m_eitrRegenDelay;
         visualTimer -= dt;
         if (visualTimer <= 0f) { visualTimer = 0.2f; ApplyVisual(); }
         base.UpdateStatusEffect(dt);
@@ -261,12 +285,6 @@ internal sealed class PerspexFenringForm : StatusEffect
     {
         speed *= 1.1f;
         base.ModifySpeed(baseSpeed, ref speed, character, dir);
-    }
-
-    public override void ModifyEitrRegen(ref float eitrRegen)
-    {
-        eitrRegen = 0f;
-        base.ModifyEitrRegen(ref eitrRegen);
     }
 
     public override bool CanAdd(Character character) => character is Player &&

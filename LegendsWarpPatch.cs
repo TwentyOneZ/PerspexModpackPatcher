@@ -21,6 +21,8 @@ internal static class LegendsWarpPatch
     private static Vector3 target;
     private static float checkAt;
 
+    internal static bool Charging => charging && ValheimLegends.ValheimLegends.isChanneling;
+
     internal static void Install(Harmony harmony)
     {
         var update = AccessTools.Method(typeof(ValheimLegends.ValheimLegends)

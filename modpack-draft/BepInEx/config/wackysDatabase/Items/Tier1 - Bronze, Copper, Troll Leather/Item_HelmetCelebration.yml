@@ -1,0 +1,9 @@
+name: HelmetCelebration
+m_weight: 3
+m_name: $item_helmet_celebration
+m_description: >-
+  $item_helmet_celebration_description
+
+
+  <color=YELLOW>Requires Level 8</color>
+damageModifiers: []

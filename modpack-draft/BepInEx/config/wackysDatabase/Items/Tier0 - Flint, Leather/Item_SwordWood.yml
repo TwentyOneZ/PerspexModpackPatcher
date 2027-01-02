@@ -1,0 +1,11 @@
+name: SwordWood
+m_weight: 0.8
+m_name: $item_sword_wood
+m_description: >-
+  $item_sword_wood_description
+
+
+  <color=YELLOW>Requires Strength 2</color>
+
+  <color=YELLOW>Requires Dexterity 2</color>
+damageModifiers: []

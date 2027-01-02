@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using BepInEx.Configuration;
 using HarmonyLib;
 using TMPro;
@@ -10,11 +12,37 @@ namespace PerspexModpackPatcher;
 
 internal static class RepairPatch
 {
-    internal static ConfigEntry<float> CoinMultiplier;
+    // Coins to craft an item of each biome, from the Meadows to the Deep North. They tell the biome of an item.
+    private static readonly int[] BiomeCoins = { 30, 60, 120, 240, 480, 960, 1820, 3840 };
+    private static readonly float[] DefaultPrices = { 0.075f, 0.3f, 0.5f, 0.7f, 1f, 1.25f, 2.5f, 3f };
+    private static ConfigEntry<string> pricePerPoint;
+    private static ConfigEntry<float> wornShare, priceMultiplier;
+    private static float[] prices = DefaultPrices;
     [ThreadStatic] private static bool repairing;
     [ThreadStatic] private static ItemDrop.ItemData selected;
     [ThreadStatic] private static int selectedCost;
     private static string repairTooltip;
+
+    internal static void Configure(ConfigFile config)
+    {
+        pricePerPoint = config.Bind("Repair", "CoinsPerDurability",
+            string.Join(", ", DefaultPrices.Select(price => price.ToString(CultureInfo.InvariantCulture))),
+            "Coins to repair one point of durability, for items of each biome: Meadows, Black Forest, Swamp, Mountain, Plains, Mistlands, Ashlands, Deep North. Needs all eight numbers.");
+        wornShare = config.Bind("Repair", "ArmorPriceShare", 0.2f,
+            "Share of the price per point charged for armor, capes and accessories, which have about five times the durability of a weapon.");
+        priceMultiplier = config.Bind("Repair", "PriceMultiplier", 1f, "Multiplies the price of every repair. 0 makes repairs free.");
+        pricePerPoint.SettingChanged += (_, _) => prices = ParsePrices(pricePerPoint.Value);
+        prices = ParsePrices(pricePerPoint.Value);
+    }
+
+    private static float[] ParsePrices(string text)
+    {
+        var parsed = new List<float>();
+        foreach (var part in text.Split(','))
+            if (float.TryParse(part.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var price) && price >= 0f)
+                parsed.Add(price);
+        return parsed.Count == BiomeCoins.Length ? parsed.ToArray() : DefaultPrices;
+    }
 
     [HarmonyPatch(typeof(InventoryGui), "RepairOneItem")]
     private static class RepairScope
@@ -89,8 +117,8 @@ internal static class RepairPatch
         }
     }
 
-    // A full repair costs a fraction of the coins to craft the item, growing only with the
-    // durability its upgrades add: each point of durability costs the same at every level.
+    // Each point of durability repaired has a price, set by the biome of the item. An upgraded item costs more to repair
+    // only because it has more durability. Items crafted without coins are repaired for free.
     internal static int CoinsNeeded(ItemDrop.ItemData item)
     {
         var maxDurability = item.GetMaxDurability();
@@ -106,9 +134,19 @@ internal static class RepairPatch
         var wear = Mathf.Clamp01(1f - item.m_durability / maxDurability);
         // Shared values, so the blacksmith's durability bonus does not raise the price.
         var shared = item.m_shared;
-        var growth = shared.m_maxDurability > 0f
-            ? 1f + Mathf.Max(0, item.m_quality - 1) * shared.m_durabilityPerLevel / shared.m_maxDurability
-            : 1f;
-        return Mathf.Max(0, Mathf.RoundToInt(baseCoins * growth * wear * CoinMultiplier.Value));
+        var points = wear * (shared.m_maxDurability + Mathf.Max(0, item.m_quality - 1) * shared.m_durabilityPerLevel);
+        return Price(baseCoins, points, IsWorn(shared.m_itemType));
     }
+
+    private static int Price(int craftCoins, float points, bool worn)
+    {
+        if (craftCoins <= 0) return 0;
+        var biome = 0;
+        while (biome + 1 < BiomeCoins.Length && craftCoins >= BiomeCoins[biome + 1]) biome++;
+        return Mathf.Max(0, Mathf.RoundToInt(points * prices[biome] * (worn ? wornShare.Value : 1f) * priceMultiplier.Value));
+    }
+
+    private static bool IsWorn(ItemDrop.ItemData.ItemType type) => type is ItemDrop.ItemData.ItemType.Helmet
+        or ItemDrop.ItemData.ItemType.Chest or ItemDrop.ItemData.ItemType.Legs or ItemDrop.ItemData.ItemType.Shoulder
+        or ItemDrop.ItemData.ItemType.Utility or ItemDrop.ItemData.ItemType.Trinket;
 }

@@ -1,0 +1,9 @@
+name: Recipe_HelmetCrownOfValheim
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- Gold:5:3:True
+- CrownJewel:1:0:True
+- Coins:3840:3840:False

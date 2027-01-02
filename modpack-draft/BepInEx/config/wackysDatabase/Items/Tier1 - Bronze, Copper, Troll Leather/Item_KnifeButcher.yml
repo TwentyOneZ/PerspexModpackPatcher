@@ -1,0 +1,9 @@
+name: KnifeButcher
+m_weight: 0.3
+m_name: $item_knife_butcher
+m_description: >-
+  $item_knife_butcher_description
+
+
+  <color=YELLOW>Requires Dexterity 8</color>
+damageModifiers: []

@@ -1,0 +1,9 @@
+name: BackpackAshlands
+m_weight: 2
+m_name: $vapok_mod_item_backpack_ashlands
+m_description: >-
+  $vapok_mod_item_backpack_ashlands_description
+
+
+  <color=YELLOW>Requires Level 80</color>
+damageModifiers: []

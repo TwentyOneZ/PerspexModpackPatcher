@@ -1,0 +1,11 @@
+name: Recipe_Battleaxe_SkullSplittur
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- Iron:30:15:True
+- YggdrasilWood:15:5:True
+- Eitr:10:0:True
+- Upgrader5Weapon:1:0:False
+- Coins:960:960:False

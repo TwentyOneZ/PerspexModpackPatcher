@@ -42,5 +42,6 @@
     <Reference Include="EpicMMOSystem"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\PerspexModpack\BepInEx\plugins\WackyMole-WackyEpicMMOSystem\EpicMMOSystem.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Jewelcrafting"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\PerspexModpack\BepInEx\plugins\Smoothbrain-Jewelcrafting\Jewelcrafting.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="MyriadJewels"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\PerspexModpack\BepInEx\plugins\Myriad-MyriadJewels\MyriadJewels.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TidyChests"><HintPath>C:\Data\Spellbook\Gale Data\valheim\profiles\PerspexModpack\BepInEx\plugins\Muindor-TidyChests\TidyChests\TidyChests.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

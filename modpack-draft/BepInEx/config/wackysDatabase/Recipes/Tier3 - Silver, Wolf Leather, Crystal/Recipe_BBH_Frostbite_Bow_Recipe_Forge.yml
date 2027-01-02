@@ -1,0 +1,10 @@
+name: BBH_Frostbite_Bow_Recipe_Forge
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- FineWood:10:0:True
+- Obsidian:15:8:True
+- WolfPelt:4:2:True
+- Coins:240:240:False

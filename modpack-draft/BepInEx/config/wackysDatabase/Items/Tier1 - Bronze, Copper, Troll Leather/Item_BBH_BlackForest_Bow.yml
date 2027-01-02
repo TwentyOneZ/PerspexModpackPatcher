@@ -1,0 +1,9 @@
+name: BBH_BlackForest_Bow
+m_weight: 1.5
+m_name: $item_bow_blackforest
+m_description: >-
+  $item_bow_blackforest_description
+
+
+  <color=YELLOW>Requires Dexterity 21</color>
+damageModifiers: []

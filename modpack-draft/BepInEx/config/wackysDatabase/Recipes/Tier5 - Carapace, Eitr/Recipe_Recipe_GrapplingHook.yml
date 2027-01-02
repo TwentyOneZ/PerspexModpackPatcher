@@ -1,0 +1,11 @@
+name: Recipe_GrapplingHook
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- YggdrasilWood:10:5:True
+- Eitr:10:4:True
+- Mandible:4:1:True
+- Hook:1:1:True
+- Coins:960:960:False

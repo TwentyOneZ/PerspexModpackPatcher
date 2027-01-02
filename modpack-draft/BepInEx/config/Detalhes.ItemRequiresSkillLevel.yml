@@ -1468,12 +1468,6 @@
     BlockEquip: true
     EpicMMO: true
     ExhibitionName: 
-  - Skill: Alchemy
-    Level: 1
-    BlockCraft: true
-    BlockEquip: false
-    EpicMMO: false
-    ExhibitionName: 
 - PrefabName: BMP_FrostArm
   Requirements:
   - Skill: Intellect
@@ -1522,12 +1516,6 @@
     BlockEquip: true
     EpicMMO: true
     ExhibitionName: 
-  - Skill: Alchemy
-    Level: 1
-    BlockCraft: true
-    BlockEquip: false
-    EpicMMO: false
-    ExhibitionName: 
 - PrefabName: BMP_LightBelt
   Requirements:
   - Skill: Level
@@ -1559,12 +1547,6 @@
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
-    ExhibitionName: 
-  - Skill: Alchemy
-    Level: 1
-    BlockCraft: true
-    BlockEquip: false
-    EpicMMO: false
     ExhibitionName: 
 - PrefabName: BMP_ModersInheritence
   Requirements:
@@ -1613,12 +1595,6 @@
     BlockCraft: false
     BlockEquip: true
     EpicMMO: true
-    ExhibitionName: 
-  - Skill: Alchemy
-    Level: 1
-    BlockCraft: true
-    BlockEquip: false
-    EpicMMO: false
     ExhibitionName: 
 - PrefabName: BMP_SeekerBruteTotem
   Requirements:
@@ -4616,3 +4592,221 @@
     BlockEquip: true
     EpicMMO: true
     ExhibitionName: Endurance
+- PrefabName: ArmorLoxChest
+  Requirements:
+  - Skill: Agility
+    Level: 54
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+- PrefabName: ArmorLoxLegs
+  Requirements:
+  - Skill: Agility
+    Level: 51
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+- PrefabName: HelmetLox
+  Requirements:
+  - Skill: Agility
+    Level: 49
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+- PrefabName: BattleaxeBlackmetal
+  Requirements:
+  - Skill: Strength
+    Level: 54
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+- PrefabName: BattleaxeSkullSplittur
+  Requirements:
+  - Skill: Strength
+    Level: 69
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+- PrefabName: CapeOdin
+  Requirements:
+  - Skill: Level
+    Level: 8
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+- PrefabName: HelmetOdin
+  Requirements:
+  - Skill: Agility
+    Level: 10
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+- PrefabName: HelmetCelebration
+  Requirements:
+  - Skill: Level
+    Level: 8
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+- PrefabName: HelmetFishingHat
+  Requirements:
+  - Skill: Level
+    Level: 8
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+- PrefabName: HelmetCrownofValheim
+  Requirements:
+  - Skill: Level
+    Level: 92
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+- PrefabName: KnifeButcher
+  Requirements:
+  - Skill: Agility
+    Level: 8
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+- PrefabName: Scythe
+  Requirements:
+  - Skill: Strength
+    Level: 38
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+- PrefabName: Shovel
+  Requirements:
+  - Skill: Strength
+    Level: 80
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+- PrefabName: ShieldRoots
+  Requirements:
+  - Skill: Agility
+    Level: 26
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+- PrefabName: SwordWood
+  Requirements:
+  - Skill: Strength
+    Level: 2
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+  - Skill: Agility
+    Level: 2
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+- PrefabName: SledgeAnchor
+  Requirements:
+  - Skill: Strength
+    Level: 30
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+- PrefabName: BBH_BlackForest_Bow
+  Requirements:
+  - Skill: Agility
+    Level: 21
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+- PrefabName: BBH_Bonemaw_Bow
+  Requirements:
+  - Skill: Agility
+    Level: 34
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+- PrefabName: BBH_Frostbite_Bow
+  Requirements:
+  - Skill: Agility
+    Level: 51
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+- PrefabName: BBH_Thunder_Bow
+  Requirements:
+  - Skill: Agility
+    Level: 60
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+- PrefabName: BBH_Seeker_Bow
+  Requirements:
+  - Skill: Agility
+    Level: 70
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+- PrefabName: BBH_Eitr_Bow
+  Requirements:
+  - Skill: Agility
+    Level: 72
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+  - Skill: Intellect
+    Level: 72
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+- PrefabName: BBH_Surtling_Bow
+  Requirements:
+  - Skill: Agility
+    Level: 80
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: Dexterity
+  - Skill: Intellect
+    Level: 30
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+- PrefabName: BackpackAshlands
+  Requirements:
+  - Skill: Level
+    Level: 80
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 
+- PrefabName: BackpackDeepNorth
+  Requirements:
+  - Skill: Level
+    Level: 94
+    BlockCraft: false
+    BlockEquip: true
+    EpicMMO: true
+    ExhibitionName: 

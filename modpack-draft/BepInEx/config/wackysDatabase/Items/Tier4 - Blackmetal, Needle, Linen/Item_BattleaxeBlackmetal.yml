@@ -1,0 +1,9 @@
+name: BattleaxeBlackmetal
+m_weight: 2.5
+m_name: $item_battleaxe_blackmetal
+m_description: >-
+  $item_battleaxe_blackmetal_description
+
+
+  <color=YELLOW>Requires Strength 54</color>
+damageModifiers: []

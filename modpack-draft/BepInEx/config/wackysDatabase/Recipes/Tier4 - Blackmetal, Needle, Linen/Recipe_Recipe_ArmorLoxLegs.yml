@@ -1,0 +1,11 @@
+name: Recipe_ArmorLoxLegs
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- LoxPelt:5:3:True
+- BoneFragments:8:4:True
+- Root:2:1:True
+- Upgrader4Armor:1:0:False
+- Coins:480:480:False

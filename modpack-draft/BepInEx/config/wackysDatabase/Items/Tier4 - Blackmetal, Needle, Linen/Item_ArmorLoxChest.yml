@@ -1,0 +1,9 @@
+name: ArmorLoxChest
+m_weight: 5
+m_name: $item_chest_lox
+m_description: >-
+  $item_chest_lox_description
+
+
+  <color=YELLOW>Requires Dexterity 54</color>
+damageModifiers: []

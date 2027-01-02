@@ -1,0 +1,9 @@
+name: BBH_Seeker_Bow
+m_weight: 1.5
+m_name: $item_bow_seeker
+m_description: >-
+  $item_bow_seeker_description
+
+
+  <color=YELLOW>Requires Dexterity 70</color>
+damageModifiers: []

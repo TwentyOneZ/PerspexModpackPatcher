@@ -1,0 +1,10 @@
+name: Recipe_HelmetOdin
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- LeatherScraps:10:5:True
+- Coal:4:2:True
+- Upgrader1Armor:1:0:False
+- Coins:60:60:False

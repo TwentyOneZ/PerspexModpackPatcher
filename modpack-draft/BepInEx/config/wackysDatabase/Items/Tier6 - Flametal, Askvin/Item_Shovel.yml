@@ -1,0 +1,9 @@
+name: Shovel
+m_weight: 2
+m_name: $item_snowshovel
+m_description: >-
+  $item_snowshovel_description
+
+
+  <color=YELLOW>Requires Strength 80</color>
+damageModifiers: []

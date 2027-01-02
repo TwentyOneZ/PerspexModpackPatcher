@@ -1,0 +1,9 @@
+name: BackpackDeepNorth
+m_weight: 2
+m_name: $vapok_mod_item_backpack_deepnorth
+m_description: >-
+  $vapok_mod_item_backpack_deepnorth_description
+
+
+  <color=YELLOW>Requires Level 94</color>
+damageModifiers: []

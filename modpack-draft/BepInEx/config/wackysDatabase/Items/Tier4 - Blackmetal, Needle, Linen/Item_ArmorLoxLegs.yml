@@ -1,0 +1,9 @@
+name: ArmorLoxLegs
+m_weight: 5
+m_name: $item_legs_lox
+m_description: >-
+  $item_legs_lox_description
+
+
+  <color=YELLOW>Requires Dexterity 51</color>
+damageModifiers: []

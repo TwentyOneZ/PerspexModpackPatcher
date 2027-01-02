@@ -1,0 +1,11 @@
+name: Recipe_HelmetFenrir
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- WolfHairBundle:20:5:True
+- WolfPelt:2:4:True
+- TrophyCultist:1:0:True
+- Upgrader3Armor:1:0:False
+- Coins:240:240:False

@@ -1,0 +1,11 @@
+name: BBH_Eitr_Bow_Recipe_MageTable
+clonePrefabName: NO
+amount: 1
+disabled: false
+requireOnlyOneIngredient: false
+reqs:
+- YggdrasilWood:10:4:True
+- Eitr:20:8:True
+- BlackCore:1:0:True
+- Wisp:3:0:True
+- Coins:960:960:False
